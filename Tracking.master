@@ -1,0 +1,169 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Tracking.master.cs" Inherits="Tracking" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <meta charset="utf-8" />
+    <title>Dashboard - <%=ApplicationName %> Haryana Bijli Vitran Nigam</title>
+    <meta name="description" content="This is page-header (.page-header &gt; h1)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--basic styles-->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="themes/font-awesome/css/font-awesome.min.css" />
+    <!--[if IE 7]>
+		  <link rel="stylesheet" href="themes/font-awesome/css/font-awesome-ie7.min.css" />
+		<![endif]-->
+    <!--fonts-->
+    <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:400,300" />
+    <!--ace styles-->
+    <link rel="stylesheet" href="themes/css/w8.min.css" />
+    <link rel="stylesheet" href="themes/css/w8-responsive.min.css" />
+    <link rel="stylesheet" href="themes/css/w8-skins.min.css" />
+    <link href="Consumer/css/user-page-css.css" rel="stylesheet" type="text/css" />
+    <!--[if lte IE 8]>
+		  <link rel="stylesheet" href="../themes/css/ace-ie.min.css" />
+		<![endif]-->
+    <!--inline styles if any-->
+    <script language="javascript" type="text/javascript">
+        function showTooltip(div, title, desc) {
+            div.style.display = 'inline';
+            div.style.position = 'absolute';
+            div.style.width = '170';
+            div.style.backgroundColor = '#EFFCF0';
+            div.style.border = 'dashed 1px black';
+            div.style.padding = '10px';
+
+        }
+
+        function hideTooltip(div) {
+            div.style.display = 'none';
+        }
+    </script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body style="background: #fff;">
+    <div id="dvloading" style="display: none; height: 100%; position: fixed; width: 100%;
+        z-index: 1000;">
+        <div style="margin: 175px 0 0 705px;">
+            <img id="imgLoader" src="../bootstrap/img/processing.gif" />
+            <strong>loading....</strong></div>
+    </div>
+    <form id="form1" runat="server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server">
+    </asp:ScriptManager>
+    <div>
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            <div id="dvHiddenValues">
+                <!-- Hidden Area -->
+                <asp:HiddenField ID="hdnType" ClientIDMode="Static" runat="server" />
+                <asp:HiddenField ID="hdnUserCode" ClientIDMode="Static" runat="server" />
+            </div>
+            <div class="navbar navbar-inverse">
+                <div class="navbar-inner">
+                    <div class="container-fluid">
+                        <a href="javascript:void(0);" class="brand"><small><i class="icon-unlock-alt"></i><%=ApplicationName %>
+                            Haryana Bijli Vitran Nigam </small></a>
+                        <!--/.brand-->
+                        <ul class="nav ace-nav pull-right">
+                            <li class="grey" style="padding: 12px 3px;"><a title="See Detail" data-toggle="dropdown"
+                                class="dropdown-toggle" href="javascript:void(0);"><i class="icon-tasks"></i><span
+                                    id="NewMessage" class="badge badge-grey">0</span> </a>
+                                <ul class="pull-right dropdown-navbar dropdown-menu dropdown-caret dropdown-closer">
+                                    <li class="nav-header"><i class="icon-ok"></i>Check Records </li>
+                                    <li><a onclick="return ShowNewMessage();" href="javascript:void(0);">
+                                        <div class="clearfix">
+                                            <span class="pull-left">New Message</span> <span class="pull-right icon-pen"></span>
+                                        </div>
+                                    </a></li>
+                                    <li><a href="javascript:void(0);" onclick="return ShowAllMessage();">See all message's
+                                        <i class="icon-arrow-right"></i></a></li>
+                                </ul>
+                            </li>
+                            <li><a id="lnkUserLastLogin" href="javascript:void(0);" style="color: #FFF; font-size: 16px; text-align: right;">
+                                Last Login : <span id="spnLastLogin" runat="server"></span></a></li>
+                            <li class="light-blue user-profile"><a data-toggle="dropdown" href="javascript:void(0);"
+                                class="user-menu dropdown-toggle">
+                                <img class="nav-user-photo" src="../themes/images/user.png" alt="Jason's Photo" />
+                                <span id="user_info"><small>Welcome,</small>
+                                    <%=UserName %>
+                                </span><i class="icon-caret-down"></i></a>
+                                <ul class="pull-right dropdown-menu dropdown-yellow dropdown-caret dropdown-closer"
+                                    id="user_menu">
+                                    <%--<li><a href="javascript:void(0);"><i class="icon-cog"></i>Settings </a></li>
+                                    <li><a href="javascript:void(0);"><i class="icon-user"></i>Profile </a></li>
+                                    <li class="divider"></li>--%>
+                                    <li><a href="Login.aspx"><i class="icon-off"></i>Logout </a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <!--/.w8-nav-->
+                    </div>
+                    <!--/.container-fluid-->
+                </div>
+                <!--/.navbar-inner-->
+            </div>
+            <div class="container-fluid" id="main-container">
+                <a id="menu-toggler" href="javascript:void(0);"><span></span></a>
+                <div id="main-content user-page" class="clearfix">
+                    <div id="breadcrumbs">
+                        <ul class="breadcrumb pull-left">
+                            <li><i class="icon-home"></i><a id="lnkhome" runat="server" href="javascript:void(0);">Home</a> <span
+                                class="divider"><i class="icon-angle-right"></i></span></li>
+                            <li class="active"><i class="icon-dashboard"></i><a runat="server" id="lnkReports" href="javascript:void(0);">Reports</a></li>
+                            <li class="active"></li>
+                        </ul>
+                        <!--.breadcrumb-->
+                    </div>
+                    <div id="page-content" class="clearfix">
+                        <!----------------------- content area ---------------------->
+                        <asp:ContentPlaceHolder ID="dvPageContent" runat="server">
+                        </asp:ContentPlaceHolder>
+                        <!----------------------- content area ---------------------->
+                    </div>
+                    <!--/#page-content-->
+                    <div id="ace-settings-container">
+                        <div class="btn btn-app btn-mini btn-warning" id="ace-settings-btn">
+                            <i class="icon-cog"></i>
+                        </div>
+                        <div id="ace-settings-box">
+                            <div>
+                                <div class="pull-left">
+                                    <select id="skin-colorpicker" class="hidden">
+                                        <option data-class="default" value="#438EB9">#438EB9</option>
+                                        <option data-class="skin-1" value="#222A2D">#222A2D</option>
+                                        <option data-class="skin-2" value="#C6487E">#C6487E</option>
+                                        <option data-class="skin-3" value="#D0D0D0">#D0D0D0</option>
+                                    </select>
+                                </div>
+                                <span>&nbsp; Choose Skin</span>
+                            </div>
+                            <div>
+                                <input type="checkbox" class="ace-checkbox-2" id="ace-settings-header" />
+                                <label class="lbl" for="ace-settings-header">
+                                    Fixed Header</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" class="ace-checkbox-2" id="ace-settings-sidebar" />
+                                <label class="lbl" for="ace-settings-sidebar">
+                                    Fixed Sidebar</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!--/#ace-settings-container-->
+                </div>
+                <!--/#main-content-->
+            </div>
+        </asp:ContentPlaceHolder>
+        <a id="dlink" style="display: none;"></a>
+    </div>
+    <!--basic scripts-->
+    <script defer="defer" src="bootstrap/js/bootstrap.min.js"></script>
+    <script defer="defer" src="themes/js/jquery-ui-1.10.3.custom.min.js"></script>
+    <script defer="defer" src="themes/js/w8-elements.min.js"></script>
+    <script defer="defer" src="themes/js/w8.min.js"></script>
+    <!--inline scripts related to this page-->
+    </form>
+</body>
+</html>

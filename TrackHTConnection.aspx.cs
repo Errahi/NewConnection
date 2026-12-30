@@ -1,0 +1,1839 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data.SqlClient;
+using System.Data;
+using System.Configuration;
+using Microsoft.ApplicationBlocks.Data;
+
+public partial class TrackHTConnection : System.Web.UI.Page
+{
+    public String UserName = "";
+    public String strData = "";
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Page.IsPostBack == false)
+        {
+            if (Request.QueryString.Count > 0)
+            {
+                GetConnectionDetailByConsumerID(Request.QueryString["NO"].ToString());
+                //txtEFormNo.Text = Request.QueryString["NO"].ToString();
+            }
+        }
+    }
+    protected void btnTrackConnection_Click(object sender, EventArgs e)
+    {
+        //GetConnectionDetailByConsumerID(txtEFormNo.Text);
+    }
+
+    private void GetConnectionDetailByConsumerID(String ApplicationNumber)
+    {
+        SqlConnection con = new SqlConnection();
+
+        if (Session["AreaType"].ToString() == "1")
+        {
+            string Databasename = ConfigurationManager.ConnectionStrings["cnnew"].ToString();
+            con = new SqlConnection(Databasename);
+
+        }
+        else if (Session["AreaType"].ToString() == "2")
+        {
+            string Databasename = ConfigurationManager.ConnectionStrings["cnnewdh"].ToString();
+            con = new SqlConnection(Databasename);
+
+
+        }
+
+
+        try
+        {
+            if (con.State == ConnectionState.Closed || con.State == ConnectionState.Broken)
+            {
+                con.Open();
+            }
+            SqlParameter[] Params = {   new SqlParameter("@ApplicationNumber", ApplicationNumber)
+                                  };
+
+            DataSet ds = SqlHelper.ExecuteDataset(con, CommandType.StoredProcedure, "TrackConnectionsByEFormNumber", Params);
+
+            string progressSatus = "InProcess";
+            string style = "color:gray;";
+
+
+            String Message = "Document approval pending.";
+            String Docs = "<div class='mid-code'></div>";
+
+            String FeeMessage = "Application fee approval pending.";
+            String feedocs = "<div class='mid-code'></div>";
+            String feeAccepted = "code";
+
+            String applicationMessage = "";
+            String applicationDocs = "";
+
+            String LoadSanctionMessge = "Sanctioning of load is pending";
+            String LoadSanctionDocs = "<div class='mid-code'></div>";
+            String LoadSanctionAccepted = "code";
+
+            // New Added
+            String LoadSanctionSDOMessge = "Load sanctioning is pending";
+            String LoadSanctionSDODocs = "<div class='mid-code'></div>";
+            String LoadSanctionSDOAccepted = "code";
+
+            String LoadSanctionDivisionMessge = "Load sanctioning is pending";
+            String LoadSanctionDivisionDocs = "<div class='mid-code'></div>";
+            String LoadSanctionDivisionAccepted = "code";
+
+            //String LoadSanctionCircleMessge = "Load sanctioning is pending";
+            //String LoadSanctionCircleDocs = "<div class='mid-code'></div>";
+            //String LoadSanctionCircleAccepted = "code";
+
+            // New Added End
+
+            String loadApprovedMessage = "Issue demand notice approval pending";
+            String LoadApprovedDocs = "<div class='mid-code'></div>";
+            String LoadApprovedAccepted = "code";
+
+            String MeterInstallMessage = "Installation approval pending.";
+            String MeterInstallDocs = "<div class='mid-code'></div>";
+            String MeterInstallAccepted = "code";
+
+            String FeasibilityClearanceMessage = "Demand notice payment approval pending.";
+            String FeasibilityClearanceDocs = "<div class='mid-code'></div>";
+            String FeasibilityClearanceAccepted = "code";
+
+            String ConnectionApprovedMessage = "Connection approved";
+            String ConnectionApprovedDocs = "<div class='mid-code'></div>";
+            String ConnectionApprovedAccepted = "code";
+
+            String TestReportApprovedMessage = "Test report approval pending.";
+            String TestReportApprovedDocs = "<div class='mid-code'></div>";
+            String TestReportApprovedAccepted = "code";
+
+            String SCOGenerateApprovedMessage = "SCO Generate approval pending.";
+            String SCOGenerateApprovedDocs = "<div class='mid-code'></div>";
+            String SCOGenerateApprovedAccepted = "code";
+
+            // New Added [21-02-2014]
+            String FENigamApprovedMessage = "Field Execution By Nigam approval pending.";
+            String FENigamApprovedDocs = "<div class='mid-code'></div>";
+            String FENigamApprovedAccepted = "code";
+
+            // New Added [06-12-2013]
+            String FWDMPMessage = "Foward to M&P approval pending.";
+            String FWDMPDocs = "<div class='mid-code'></div>";
+            String FWDMPAccepted = "code";
+
+            String documentAccepted = "code";
+            String applicationAccepted = "code";
+            String sectionBy = "SDO";
+
+            String SanctionOfLoadBy = String.Empty;
+            String FeasClearenceSectionby = String.Empty;
+
+            String UserPic = "";
+            String UploadPhoto = "";
+            if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                int intApplicationId = Convert.ToInt32(ds.Tables[0].Rows[0]["ID"].ToString());
+                var k = 1;
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                {
+                    // Remarks
+                    DataSet dsRemarks = SqlHelper.ExecuteDataset(con, CommandType.StoredProcedure, "sp_UHBVN_GetRemarksByApplicaitonID", new SqlParameter("@ApplicationId", ds.Tables[0].Rows[i]["ID"]));
+                    // Get Document Count
+                    DataSet dsDocument = SqlHelper.ExecuteDataset(con, CommandType.StoredProcedure, "sp_UHBVN_GetDocumentCount", new SqlParameter("@ApplicationId", ds.Tables[0].Rows[i]["ID"]));
+
+                    DataTable DocMessage = dsRemarks.Tables[0];
+                    DocMessage.DefaultView.RowFilter = "MessageId='1' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtDocMessageView = DocMessage.DefaultView;
+                    dtDocMessageView.Sort = "ID DESC";
+                    DocMessage = dtDocMessageView.ToTable();
+
+                    DataTable dtAppStatus = dsRemarks.Tables[0];
+                    dtAppStatus.DefaultView.RowFilter = "MessageId='2' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtAppStatusView = dtAppStatus.DefaultView;
+                    dtAppStatusView.Sort = "ID DESC";
+                    dtAppStatus = dtAppStatusView.ToTable();
+                    //dtAppStatus = dtAppStatus.DefaultView.ToTable();
+
+                    DataTable dtAppFee = dsRemarks.Tables[0];
+                    dtAppFee.DefaultView.RowFilter = "MessageId='3' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtFeeMessageView = dtAppFee.DefaultView;
+                    dtFeeMessageView.Sort = "ID DESC";
+                    dtAppFee = dtFeeMessageView.ToTable();
+
+                    DataTable dtSanctionLoad = dsRemarks.Tables[0];
+                    dtSanctionLoad.DefaultView.RowFilter = "MessageId='4' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtSanLoadMessageView = dtSanctionLoad.DefaultView;
+                    dtSanLoadMessageView.Sort = "ID DESC";
+                    dtSanctionLoad = dtSanLoadMessageView.ToTable();
+
+                    DataTable dtLoadApprove = dsRemarks.Tables[0];
+                    dtLoadApprove.DefaultView.RowFilter = "MessageId='5' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtLoadApproveMessageView = dtLoadApprove.DefaultView;
+                    dtLoadApproveMessageView.Sort = "ID DESC";
+                    dtLoadApprove = dtLoadApproveMessageView.ToTable();
+
+                    DataTable dtFeasClearance = dsRemarks.Tables[0];
+                    dtFeasClearance.DefaultView.RowFilter = "MessageId='6' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtFeasClearMessageView = dtFeasClearance.DefaultView;
+                    dtFeasClearMessageView.Sort = "ID DESC";
+                    dtFeasClearance = dtFeasClearMessageView.ToTable();
+
+                    // ConnectionFeasible ----> SDO Meter Install
+                    DataTable dtConnFeas = dsRemarks.Tables[0];
+                    dtConnFeas.DefaultView.RowFilter = "MessageId='7' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnFeasMessageView = dtConnFeas.DefaultView;
+                    dtConnFeasMessageView.Sort = "ID DESC";
+                    dtConnFeas = dtConnFeasMessageView.ToTable();
+
+                    DataTable dtConnApprove = dsRemarks.Tables[0];
+                    dtConnApprove.DefaultView.RowFilter = "MessageId='8' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnAppMessageView = dtConnApprove.DefaultView;
+                    dtConnAppMessageView.Sort = "ID DESC";
+                    dtConnApprove = dtConnAppMessageView.ToTable();
+
+                    // LoadSanction (SDO)  [MessageId=9]
+                    DataTable dtLSSDOMessage = dsRemarks.Tables[0];
+                    dtLSSDOMessage.DefaultView.RowFilter = "MessageId='9' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnLSSDOAppMessageView = dtLSSDOMessage.DefaultView;
+                    dtConnLSSDOAppMessageView.Sort = "ID DESC";
+                    dtLSSDOMessage = dtConnLSSDOAppMessageView.ToTable();
+
+                    // LoadSanction (XEN - Division)  [MessageId=10]
+                    DataTable dtLSDivisionMessage = dsRemarks.Tables[0];
+                    dtLSDivisionMessage.DefaultView.RowFilter = "MessageId='10' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnLSDivisionAppMessageView = dtLSDivisionMessage.DefaultView;
+                    dtConnLSDivisionAppMessageView.Sort = "ID DESC";
+                    dtLSDivisionMessage = dtConnLSDivisionAppMessageView.ToTable();
+
+                    // LoadSanction (Circle)  [MessageId=11]
+                    DataTable dtLSCircleMessage = dsRemarks.Tables[0];
+                    dtLSCircleMessage.DefaultView.RowFilter = "MessageId='11' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnLSCircleMessageAppMessageView = dtLSCircleMessage.DefaultView;
+                    dtConnLSCircleMessageAppMessageView.Sort = "ID DESC";
+                    dtLSCircleMessage = dtConnLSCircleMessageAppMessageView.ToTable();
+
+                    // TestReport  [MessageId=12]
+                    DataTable dtTestReportMessage = dsRemarks.Tables[0];
+                    dtTestReportMessage.DefaultView.RowFilter = "MessageId='12' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnTestReportMessageAppMessageView = dtTestReportMessage.DefaultView;
+                    dtConnTestReportMessageAppMessageView.Sort = "ID DESC";
+                    dtTestReportMessage = dtConnTestReportMessageAppMessageView.ToTable();
+
+                    // SCO Generate  [MessageId=13]
+                    DataTable dtsCOGenerateMessage = dsRemarks.Tables[0];
+                    dtsCOGenerateMessage.DefaultView.RowFilter = "MessageId='13' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnSCOGenAppMessageView = dtsCOGenerateMessage.DefaultView;
+                    dtConnSCOGenAppMessageView.Sort = "ID DESC";
+                    dtsCOGenerateMessage = dtConnSCOGenAppMessageView.ToTable();
+
+                    // FWD to M&P  [MessageId=14]
+                    DataTable dtFWDMPMessage = dsRemarks.Tables[0];
+                    dtFWDMPMessage.DefaultView.RowFilter = "MessageId='14' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtConnFWDMPMessageView = dtFWDMPMessage.DefaultView;
+                    dtConnFWDMPMessageView.Sort = "ID DESC";
+                    dtFWDMPMessage = dtConnFWDMPMessageView.ToTable();
+
+                    // New Added Field Execution By Nigam  [MessageId=15]
+                    DataTable dtFENigamMessage = dsRemarks.Tables[0];
+                    dtFENigamMessage.DefaultView.RowFilter = "MessageId='15' AND ApplicationFormId =" + ds.Tables[0].Rows[i]["ID"] + "";
+                    DataView dtFENigamMessageMessageView = dtFENigamMessage.DefaultView;
+                    dtFENigamMessageMessageView.Sort = "ID DESC";
+                    dtFENigamMessage = dtFENigamMessageMessageView.ToTable();
+
+                    strData += "<div class='new-conection'>";
+
+                    strData += "<div class='pull-right'> <div>";
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>E-Form No. :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["ApplicationNumber"] + "</span></div>";
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Applicant Name :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["Name"] + "</span></div>";
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Email ID :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["EmailID"] + "</span></div>";
+                    strData += "</div>";
+
+                    strData += "<div>";
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Phone Number :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["PhoneNumberPermanent"] + "</span></div>";
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Connection Load :</strong></span>&nbsp;<span class='textlabel ApploadValue'>" + ds.Tables[0].Rows[i]["ConnectedLoad"] + " " + ds.Tables[0].Rows[i]["ConnectedLoadType"] + "</span></div>"; //" " + ds.Tables[0].Rows[i]["ConnectedLoadType"] +
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Contract Demand  :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["ConnectedLoadKWKVA"] + " " + ds.Tables[0].Rows[i]["ConnectedLoadKWKVAType"] + "</span></div>"; //Voltage Required  [VoltageType]
+                    strData += "</div>";
+
+                    strData += "<div>";
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Applied Date :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["Date"] + "</span></div>";
+                    strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>A&A Form Date :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["ApplicationApprovedDate"] + "</span></div>";
+                    //strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Voltage Required :</strong></span>&nbsp;<span class='textlabel'>" + ds.Tables[0].Rows[i]["VoltageRequired"] + " " + ds.Tables[0].Rows[i]["VoltageType"] + "</span></div>";
+
+                    strData += "</div>";
+
+                    string caption = "Days Left";
+                    Int32 DaysLeft = Convert.ToInt32(ds.Tables[0].Rows[i]["DaysLeft"]);
+                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["Approved"]) != 2)
+                    {
+                        if (Convert.ToInt32(ds.Tables[0].Rows[i]["DaysLeft"]) < 0)
+                        {
+                            caption = "OverDays";
+                            DaysLeft = (-1) * DaysLeft;
+                        }
+
+                    }
+
+                    strData += "<div>";
+                    
+                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["Approved"]) != 2)
+                    {
+                        strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>Days Pass :</strong></span>&nbsp;<span style='color:green;' class='textlabel'>" + ds.Tables[0].Rows[i]["DaysPass"] + "</span></div>";
+                        strData += "<div class='pull-left detailarea'><span class='textlabel'><strong>" + caption + " :</strong></span>&nbsp;<span style='color:red;' class='textlabel'>" + DaysLeft + "</span></div>";
+                    }
+                    strData += "</div>";
+
+                    strData += "<div class='clearfix'></div>";
+                    // ********************************************  Button Details *****************************************
+
+                    // strData += "<div style='margin-left:600px;margin-top:-14px;' class='pull-left'><a href='PrintConnectionReport.aspx?RType=NewCon&&ID=" + ds.Tables[0].Rows[i]["ID"] + "' id='" + ds.Tables[0].Rows[i]["ID"] + "' style='text-decoration:none;width:100px;margin-right:4px;' class='btn btn-mini btn-danger no-radius'>Print</a><a id='" + ds.Tables[0].Rows[i]["ID"] + "' href='javascript:void(0);' onclick='return HistoryDetail(this);' style='text-decoration:none;width:40px;' class='btn btn-mini btn-danger no-radius'>History</a> <a class='btn btn-mini btn-danger no-radius' style='text-decoration:none;margin:top:5px;' onclick='return GetLatestMessages(this);' href='javascript:void(0);' id='" + ds.Tables[0].Rows[i]["ID"] + "' Count='" + UnreadMessages + "'> Unread Messages " + spanUnreadMessages + "</a></div><div></div>";
+                    strData += "<div style='margin-left:900px;margin-top:3px;' class='pull-left'><a target='_blank' href='ConnectionPrintPDF.aspx?RType=0&&RegNum=" + ds.Tables[0].Rows[i]["ID"] + "' id='" + ds.Tables[0].Rows[i]["ID"] + "' style='text-decoration:none;width:100px;margin-right:4px;' class='btn btn-mini btn-danger no-radius'>Print</a></div><div></div>";
+                    strData += "</div>";
+                    strData += "<div class='clearfix'></div></div>";
+
+                    String DocRemarks = "No Remarks.", AppStatusRemarks = "No Remarks.", AppFeeRemarks = "No Remarks.", SanctionLoadRemarks = "No Remarks.", LoadApproveRemarks = "No Remarks.",
+                                        FeasClearanceRemarks = "No Remarks.", MeterInstallRemarks = "No Remarks.", ConnectionApproveRemarks = "No Remarks.";
+                    // New Added
+                    String LSSDORemarks = "No Remarks.", LSDivisionRemarks = "No Remarks.", LSCircleRemarks = "No Remarks.", TestReportRemarks = "No Remarks.",
+                                            SCOGenerateRemarks = "No Remarks.", FWDMPGenerateRemarks = "No Remarks.", FENigamRemarks = "No Remarks.";
+
+                    if (DocMessage.Rows.Count > 0)
+                    {
+                        DocRemarks = DocMessage.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtAppStatus.Rows.Count > 0)
+                    {
+                        AppStatusRemarks = dtAppStatus.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtAppFee.Rows.Count > 0)
+                    {
+                        AppFeeRemarks = dtAppFee.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtSanctionLoad.Rows.Count > 0)
+                    {
+                        SanctionLoadRemarks = dtSanctionLoad.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtLoadApprove.Rows.Count > 0)
+                    {
+                        LoadApproveRemarks = dtLoadApprove.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtFeasClearance.Rows.Count > 0)
+                    {
+                        FeasClearanceRemarks = dtFeasClearance.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtConnFeas.Rows.Count > 0)
+                    {
+                        MeterInstallRemarks = dtConnFeas.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtConnApprove.Rows.Count > 0)
+                    {
+                        ConnectionApproveRemarks = dtConnApprove.Rows[0]["Remarks"].ToString();
+                    }
+                    // New Added
+                    if (dtLSSDOMessage.Rows.Count > 0)
+                    {
+                        LSSDORemarks = dtLSSDOMessage.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtLSDivisionMessage.Rows.Count > 0)
+                    {
+                        LSDivisionRemarks = dtLSDivisionMessage.Rows[0]["Remarks"].ToString();
+                    }
+                    if (dtLSCircleMessage.Rows.Count > 0)
+                    {
+                        LSCircleRemarks = dtLSCircleMessage.Rows[0]["Remarks"].ToString();
+                    }
+                    // New Added Test Report  Remarks
+                    if (dtTestReportMessage.Rows.Count > 0)
+                    {
+                        TestReportRemarks = dtTestReportMessage.Rows[0]["Remarks"].ToString();
+                    }
+                    // SCO Generate Remarks
+                    if (dtsCOGenerateMessage.Rows.Count > 0)
+                    {
+                        SCOGenerateRemarks = dtsCOGenerateMessage.Rows[0]["Remarks"].ToString();
+                    }
+                    // New Added Forward to M&P Remarks
+                    if (dtFWDMPMessage.Rows.Count > 0)
+                    {
+                        FWDMPGenerateRemarks = dtFWDMPMessage.Rows[0]["Remarks"].ToString();
+                    }
+                    // New Added Field Execution By Nigam Remarks
+                    if (dtFENigamMessage.Rows.Count > 0)
+                    {
+                        FENigamRemarks = dtFENigamMessage.Rows[0]["Remarks"].ToString();
+                    }
+
+
+                    // ******************************************** Applicaiton Approval Changes To Issue Application Fee *******************************************                    
+                    if (ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "1")
+                    {
+                        applicationMessage = "<div class='center app_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+
+                    }
+                    else if (ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "2")
+                    {
+                        //applicationMessage = "<div class='center app_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ApplicationApprovedDate"] + ")</label></div></div>";
+                        applicationMessage = "<a  href='javascript:void(0);' id='lnkApplicationVerify' class='updateStatus center' onclick='return ShowIssueApplicationStatus(this);' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ApplicationApprovedDate"] + ")</label></div></div></a>";
+
+                    }
+                    else if (ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "3")
+                    {
+                        applicationMessage = "<div class='center app_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+
+                    }
+
+                    // Connection Load is < 50 then SDO Sanction of Load  [Load Approve] [OfficeType=3] [SDO A11]  [<=50] changes [<500 SDO A11] Handle by SDO
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 500)
+                    {
+                        if (Convert.ToString(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == "1")
+                        {
+                            LoadSanctionMessge = "<div class='center la_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == "2")
+                        {
+                            //LoadSanctionMessge = "<div class='center status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SanctionLoadApprovedDate"] + ")</label></div></div>";
+                            LoadSanctionMessge = "<a  href='javascript:void(0);' id='lnkSanctionLoad' class='updateStatus center' onclick='return ShowLoadSanctionDetails(this);' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SanctionLoadApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == "3")
+                        {
+                            LoadSanctionMessge = "<div class='center la_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div></a>";
+                        }
+                    }
+                    //if Connection Load  >50 and <=500 then Division [OfficeType=5] [XEN/OP   AmbalaCantt] Changes to [>500 and <=2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 500 && Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 2000)
+                    {
+                        if (Convert.ToString(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == "1")
+                        {
+                            LoadSanctionMessge = "<div class='center la_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == "2")
+                        {
+                            //LoadSanctionMessge = "<div class='center app_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SanctionLoadApprovedDate"] + ")</label></div></div>";
+                            LoadSanctionMessge = "<a  href='javascript:void(0);' id='lnkSanctionLoad' class='updateStatus center' onclick='return ShowLoadSanctionDetails(this);' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SanctionLoadApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == "3")
+                        {
+                            LoadSanctionMessge = "<div class='center la_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //if Connection Load  >500 then Circle  [SE/OP  SCAmbala]  Changes to  [>2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 2000)
+                    {
+                        //if (Convert.ToString(ds.Tables[0].Rows[i]["DocumentStatus"]) == "2" && ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["LSSDOStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["LSDivisionStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "1" && Session["CircleOffice"].ToString() == ds.Tables[0].Rows[i]["CircleCode"].ToString() && Convert.ToInt32(Session["OfficeType"]) == 4)
+                        if (ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "1")
+                        {
+                            LoadSanctionMessge = "<div class='center la_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "2")
+                        {
+                            //LoadSanctionMessge = "<div class='status-bar la_area progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SanctionLoadApprovedDate"] + ")</label></div></div>";
+                            LoadSanctionMessge = "<a  href='javascript:void(0);' id='lnkSanctionLoad' class='updateStatus center' onclick='return ShowLoadSanctionDetails(this);' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SanctionLoadApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "3")
+                        {
+                            LoadSanctionMessge = "<div class='center la_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+
+                    // ************************* Load Approval  // Change   Issue Demand Notice   [OfficeType=3]  [<=50] changes [<500 SDO A11] ************************************ 
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 500)
+                    {
+                        if (ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "1")
+                        {
+                            loadApprovedMessage = "<div class='center dn_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["LoadApproved"]) == "2")
+                        {
+                            //loadApprovedMessage = "<div class='center status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "' class='app_area'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["LoadApprovedDate"] + ")</label></div></div>";
+                            loadApprovedMessage = "<a id='lnkLoadApprove' href='javascript:void(0)' onclick='return DemandNoticeDetails(this);' OfficeType='3' class='center updateStatusDN' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["LoadApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["LoadApproved"]) == "3")
+                        {
+                            loadApprovedMessage = "<div class='center dn_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //if Connection Load  >50 and <=500 then Division [OfficeType=5] [XEN/OP   AmbalaCantt] Changes to [>500 and <=2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 500 && Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 2000)
+                    {
+                        if (ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "1")
+                        {
+                            loadApprovedMessage = "<div class='center dn_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["LoadApproved"]) == "2")
+                        {
+                            //loadApprovedMessage = "<div class='center dn_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "' class='app_area'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["LoadApprovedDate"] + ")</label></div></div>";
+                            loadApprovedMessage = "<a id='lnkLoadApprove' href='javascript:void(0)' onclick='return DemandNoticeDetails(this);' OfficeType='3' class='center updateStatusDN' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["LoadApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["LoadApproved"]) == "3")
+                        {
+                            loadApprovedMessage = "<div class='center dn_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //if Connection Load  >500 then Circle  [SE/OP  SCAmbala]  Changes to  [>2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 2000)
+                    {
+                        if (ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "1")
+                        {
+                            loadApprovedMessage = "<div class='center dn_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["LoadApproved"]) == "2")
+                        {
+                            //loadApprovedMessage = "<div class='center dn_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["LoadApprovedDate"] + ")</label></div></div>";
+                            loadApprovedMessage = "<a id='lnkLoadApprove' href='javascript:void(0)' onclick='return DemandNoticeDetails(this);' OfficeType='3' class='center updateStatusDN' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["LoadApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["LoadApproved"]) == "3")
+                        {
+                            loadApprovedMessage = "<div class='center dn_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+
+                    // ************************* Connection Feasibility Clearance   // Change  Demand Notice Payment Verification  [OfficeType=3]  [<=50] changes [<500 SDO A11] ************************************
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 500)
+                    {
+                        if (ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "2" && ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "1")
+                        {
+                            FeasibilityClearanceMessage = "<a id='lnkConnFeasibleApprove' href='javascript:void(0)' onclick='return ComplianceOfDN(this)' regNum='" + ds.Tables[0].Rows[i]["RegistrationNumber"] + "' status='3' dir='" + ds.Tables[0].Rows[i]["ID"] + "' uname='" + ds.Tables[0].Rows[i]["Name"] + "' fenStatus='" + ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() + "' ceiStatus='" + ds.Tables[0].Rows[i]["CERequestStatus"].ToString() + "' load='" + ds.Tables[0].Rows[i]["ConnectedLoad"].ToString() + "' AppId='" + ds.Tables[0].Rows[i]["ID"] + "'  ><div class='center dnv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div></a>";// "<div class='center dnv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                            //FeasibilityClearanceMessage = "<a id='lnkConnFeasibleApprove' href='javascript:void(0)' onclick='return updateStatusDNPV(this);' class='center updateStatusDNPV' regNum='" + ds.Tables[0].Rows[i]["RegistrationNumber"] + "' status='3' dir='" + ds.Tables[0].Rows[i]["ID"] + "' uname='" + ds.Tables[0].Rows[i]["Name"] + "' fenStatus='" + ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() + "' ceiStatus='" + ds.Tables[0].Rows[i]["CERequestStatus"].ToString() + "' load='" + ds.Tables[0].Rows[i]["ConnectedLoad"].ToString() + "'><div class='dnv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div></a>";
+
+                        }
+                        else if (ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "1")
+                        {
+                            FeasibilityClearanceMessage = "<div class='center dn_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }                        
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == "2")
+                        {
+                            //FeasibilityClearanceMessage = "<div class='center dnv_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ConnFeasibilityApprovedDate"] + ")</label></div></div>";
+                            FeasibilityClearanceMessage = "<a id='lnkConnFeasibleApprove' href='javascript:void(0)' onclick='return ComplianceOfDN(this);' class='center updateStatusDNPV'  AppId='" + intApplicationId + "'><div class='center dnv_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ConnFeasibilityApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == "3")
+                        {
+                            FeasibilityClearanceMessage = "<div class='center dnv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'></div>Rejected</div>";
+                        }
+
+                    }
+                    //if Connection Load  >50 and <=500 then Division [OfficeType=5] [XEN/OP   AmbalaCantt] Changes to [>500 and <=2000]
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 500 && Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 2000)
+                    {
+                        if (ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "1")
+                        {
+                            FeasibilityClearanceMessage = "<div class='center dnv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == "2")
+                        {
+                            //FeasibilityClearanceMessage = "<div class='center dnv_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ConnFeasibilityApprovedDate"] + ")</label></div></div>";
+                            FeasibilityClearanceMessage = "<a id='lnkConnFeasibleApprove' href='javascript:void(0)' onclick='return ComplianceOfDN(this);' class='center updateStatusDNPV'  AppId='" + intApplicationId + "'><div class='center dnv_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ConnFeasibilityApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == "3")
+                        {
+                            FeasibilityClearanceMessage = "<div class='center dnv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+
+                    }
+                    //if Connection Load  >500 then Circle  [SE/OP  SCAmbala]  Changes to  [>2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 2000)
+                    {
+
+                        if (ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "1")
+                        {
+                            FeasibilityClearanceMessage = "<div class='center dnv_area status-bar pending-status'><div class='app_area' id='" + ds.Tables[0].Rows[i]["ID"] + "'></div>Pending</div>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == "2")
+                        {
+                            //FeasibilityClearanceMessage = "<div class='center dnv_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ConnFeasibilityApprovedDate"] + ")</label></div></div>";
+                            FeasibilityClearanceMessage = "<a id='lnkConnFeasibleApprove' href='javascript:void(0)' onclick='return ComplianceOfDN(this);' class='center updateStatusDNPV'  AppId='" + intApplicationId + "'><div class='center dnv_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["ConnFeasibilityApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (Convert.ToString(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == "3")
+                        {
+                            FeasibilityClearanceMessage = "<div class='center dnv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+
+                    }
+
+                    // ************************* New Added Test Report Verification [OfficeType=3] [<=50] changes [<500 SDO A11] ************************************
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 500)
+                    {
+                        if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "1")
+                        {
+                            TestReportApprovedMessage = "<div class='center trv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "2")
+                        {
+                            //TestReportApprovedMessage = "<div class='center trv_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["TestReportApprovedDate"] + ")</label></div></div>";
+                            TestReportApprovedMessage = "<a id='lnkTestReportApprove' href='javascript:void(0)'  onclick='return VerificationOfTestReport(this);' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["TestReportApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "3")
+                        {
+                            TestReportApprovedMessage = "<div class='center trv_area status-bar pending-status'><div class='app_area' id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //if Connection Load  >50 and <=500 then Division [OfficeType=5] [XEN/OP   AmbalaCantt] Changes to [>500 and <=2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 500 && Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 2000)
+                    {
+                        if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "1")
+                        {
+                            TestReportApprovedMessage = "<div class='center trv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "2")
+                        {
+                            //TestReportApprovedMessage = "<div class='center trv_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["TestReportApprovedDate"] + ")</label></div></div>";
+                            TestReportApprovedMessage = "<a id='lnkTestReportApprove' href='javascript:void(0)'  onclick='return VerificationOfTestReport(this);' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["TestReportApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "3")
+                        {
+                            TestReportApprovedMessage = "<div class='center trv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //if Connection Load  >500 then Circle  [SE/OP  SCAmbala]  Changes to  [>2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 2000)
+                    {
+                        if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "1")
+                        {
+                            TestReportApprovedMessage = "<div class='center trv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "2")
+                        {
+                            //TestReportApprovedMessage = "<div class='center trv_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["TestReportApprovedDate"] + ")</label></div></div>";
+                            TestReportApprovedMessage = "<a id='lnkTestReportApprove' href='javascript:void(0)'  onclick='return VerificationOfTestReport(this);' AppId='" + intApplicationId + "'><div class='center app_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["TestReportApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "3")
+                        {
+                            TestReportApprovedMessage = "<div class='center trv_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+
+                    // NEW ADDED FIELD EXECUTION BY NIGAM OR CONSUMER SELF EXECUTION   ["FieldExecutionStatus"]=1 , ["FieldExecutionStatus"]=2 Not Required
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 1)
+                    {
+                        if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1")
+                        {
+                            FENigamApprovedMessage = "<div class='center fen_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "2")
+                        {
+                            //FENigamApprovedMessage = "<div class='center fen_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FEByNigamApprovedDate"] + ")</label></div></div>";
+                            FENigamApprovedMessage = "<a id='lnkFENigamApprove' href='javascript:void(0)' onclick='return CompletionOfFieldWork(this);' class='center fen_area updateStatusFENigam' AppId='" + intApplicationId + "'><div class='center fen_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FEByNigamApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3")
+                        {
+                            FENigamApprovedMessage = "<div class='center fen_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //FIELD EXECUTION BY NIGAM ["FieldExecutionStatus"]=1 [Load >50] Changes to [Load >500] ["FieldExecutionStatus"]=2 Not Required
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 1)
+                    {
+                        if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1")
+                        {
+                            FENigamApprovedMessage = "<div class='center fen_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "2")
+                        {
+                            //FENigamApprovedMessage = "<div class='center status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FEByNigamApprovedDate"] + ")</label></div></div>";
+                            FENigamApprovedMessage = "<a id='lnkFENigamApprove' href='javascript:void(0)' onclick='return CompletionOfFieldWork(this);' class='center fen_area updateStatusFENigam' AppId='" + intApplicationId + "'><div class='center fen_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FEByNigamApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3")
+                        {
+                            FENigamApprovedMessage = "<div class='center fen_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+
+                    //// ************************* SDO Approve Meter Install  [Installation & ChiefElectrical] [Load <=50]  Changes to [Load <=5000] ************************************
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 1 && Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                    {
+                        if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "1")
+                        {
+                            MeterInstallMessage = "<div class='center mtr_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "2")
+                        {
+                            //MeterInstallMessage = "<div class='center mtr_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FinalApprovalDate"] + ")</label></div></div>";
+                            MeterInstallMessage = "<a  href='javascript:void(0)' id='lnkCEIApproval' onclick='return DetialOfNocFromCEI(this);' class='center mtr_area' status='7' OfficeType='3'AppId='" + intApplicationId + "'><div class='center mtr_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FinalApprovalDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "3")
+                        {
+                            MeterInstallMessage = "<div class='center mtr_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //FIELD EXECUTION BY NIGAM ["FieldExecutionStatus"]=2 Not Required and CEI Requied
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 2 && Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                    {
+                        if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "1")
+                        {
+                            MeterInstallMessage = "<div class='center mtr_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "2")
+                        {
+                            //MeterInstallMessage = "<div class='center mtr_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FinalApprovalDate"] + ")</label></div></div>";
+                            MeterInstallMessage = "<a  href='javascript:void(0)' id='lnkCEIApproval' onclick='return DetialOfNocFromCEI(this);' class='center mtr_area' status='7' OfficeType='3'AppId='" + intApplicationId + "'><div class='center mtr_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FinalApprovalDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "3")
+                        {
+                            MeterInstallMessage = "<div class='center mtr_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    // Compulsory for load > 50  [&& Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0] [Load >50]  Changes to Compulsory for [Load >5000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 5000)
+                    {
+                        if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "1")
+                        {
+                            MeterInstallMessage = "<div class='center mtr_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "2")
+                        {
+                            //MeterInstallMessage = "<div class='center mtr_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FinalApprovalDate"] + ")</label></div></div>";
+                            MeterInstallMessage = "<a  href='javascript:void(0)' id='lnkCEIApproval' onclick='return DetialOfNocFromCEI(this);' class='center mtr_area' status='7' OfficeType='3'AppId='" + intApplicationId + "'><div class='center mtr_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FinalApprovalDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "3")
+                        {
+                            MeterInstallMessage = "<div class='center mtr_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>"; ;
+                        }
+                    }
+
+                    // ************************* New Added SCO Generate  [<=5000] Nigam AND CEI not required  ************************************
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 2 && Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) == 0)
+                    {
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "2")
+                        {
+                            //SCOGenerateApprovedMessage = "<div class='center sco_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div>";
+                            SCOGenerateApprovedMessage = "<a id='lnkSCOGenerateApprove' href='javascript:void(0)' onclick='return IssueServiceConnectionOrder(this);' class='center sco_area updateStatusSCOGen' AppId='" + intApplicationId + "'><div class='center sco_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    // SCO Genrate Nigam Reqired And CEI not required
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 1 && Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) == 0)
+                    {
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "2")
+                        {
+                            //SCOGenerateApprovedMessage = "<div class='center sco_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div>";
+                            SCOGenerateApprovedMessage = "<a id='lnkSCOGenerateApprove' href='javascript:void(0)' onclick='return IssueServiceConnectionOrder(this);' class='center sco_area updateStatusSCOGen' AppId='" + intApplicationId + "'><div class='center sco_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    // SCO Genrate CEI required and Nigam not Reqired  
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 2 && Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                    {
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "2")
+                        {
+                            //SCOGenerateApprovedMessage = "<div class='center sco_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div>";
+                            SCOGenerateApprovedMessage = "<a id='lnkSCOGenerateApprove' href='javascript:void(0)' onclick='return IssueServiceConnectionOrder(this);' class='center sco_area updateStatusSCOGen' AppId='" + intApplicationId + "'><div class='center sco_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    // SCO Genrate CEI required and Nigam not Reqired  
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 5000 && Convert.ToInt32(ds.Tables[0].Rows[i]["FieldExecutionStatus"]) == 1 && Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                    {
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "2")
+                        {
+                            //SCOGenerateApprovedMessage = "<div class='center sco_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div>";
+                            SCOGenerateApprovedMessage = "<a id='lnkSCOGenerateApprove' href='javascript:void(0)' onclick='return IssueServiceConnectionOrder(this);' class='center sco_area updateStatusSCOGen' AppId='" + intApplicationId + "'><div class='center sco_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+                    //if Connection Load  >500 then Circle  [SE/OP  SCAmbala]  Changes to  [>2000] Both CEI and Nigam Required
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 5000)
+                    {
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "2")
+                        {
+                            //SCOGenerateApprovedMessage = "<div class='center sco_area status-bar progress-status'><center><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></center></div>";
+                            SCOGenerateApprovedMessage = "<a id='lnkSCOGenerateApprove' href='javascript:void(0)' onclick='return IssueServiceConnectionOrder(this);' class='center sco_area updateStatusSCOGen' AppId='" + intApplicationId + "'><div class='center sco_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["SCOGenerateApprovedDate"] + ")</label></div></div></a>";
+                        }
+                        else if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            SCOGenerateApprovedMessage = "<div class='center sco_area status-bar pending-status'><div class='app_area' id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                        }
+                    }
+
+                    // Connection Release
+                    if (ds.Tables[0].Rows[i]["Approved"].ToString() == "1")
+                    {
+                        ConnectionApprovedMessage = "<div class='center rel_area status-bar pending-status'><div class='app_area' id='" + ds.Tables[0].Rows[i]["ID"] + "'>Pending</div></div>";
+                    }
+                    else if (ds.Tables[0].Rows[i]["Approved"].ToString() == "2")
+                    {
+                        //ConnectionApprovedMessage = "<div class='center rel_area status-bar progress-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FApprovedDate"] + ")</label></div></div>";
+                        ConnectionApprovedMessage = "<a id='lnkMPApproved'  href='javascript:void(0)' class='center lnkConnApprove' onclick='return ReleaseConnection(this);' AppId='" + intApplicationId + "'><div class='center rel_area status-bar progress-status'><div>Approved <label style='padding-top:12px;color:black'>(" + ds.Tables[0].Rows[i]["FApprovedDate"] + ")</label></div></div></a>";
+                    }
+                    else if (ds.Tables[0].Rows[i]["Approved"].ToString() == "3")
+                    {
+                        ConnectionApprovedMessage = "<div class='center rel_area status-bar pending-status'><div id='" + ds.Tables[0].Rows[i]["ID"] + "'>Rejected</div></div>";
+                    }
+
+                    string DocFeeDays = "";
+                    string SectLoadDays = "";
+                    string DemandNoticeDays = ""; // Issue DN
+                    string FeasabilityDays = ""; // Verification DN
+                    string TestReportDays = ""; // Verfication of Test Report
+                    string FENigamDays = "";    // Field Execution Work Days
+                    string CEIDays = "";        // CEI Days
+                    string SCODays = "";        // Issue of Service Connection Order Days
+                    string ApproveDays = "";    // Connection Release Days
+
+                    // ************************* Progress Bar ************************************
+                    strData += "<table class='table table-bordered table-condensed'>";
+                    strData += "<tbody><tr class='field-area'>";
+                    strData += "<td><div class='heading-txt'>Activity Detail</div><div class='conndays-txt btn-info'>Time Line</div><div class='status-bar center btn-info'>Status</div></td>";
+
+                    String officeType = "0";
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 500)      //load<=50  changes to [<=500 SDO A11]
+                    {
+                        officeType = "3";
+                    }
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 500 && Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 2000)  // Load >50 and <=500  [XEN/OP   AmbalaCantt] Changes to [>500 and <=2000]
+                    {
+                        officeType = "5";
+                    }
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 2000) // Load >500 Changes to  [>2000 and <=5000]
+                    {
+                        officeType = "4";
+                    }
+
+                    if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 500)  //load<=50  changes to [<=500 SDO A11]
+                    {
+                        FeasClearenceSectionby = "SDO";
+
+                        // Document , Application Status , Application Fee Verification
+                        //if (ds.Tables[0].Rows[i]["DocumentStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["DocumentStatus"].ToString() == "3" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "3" || ds.Tables[0].Rows[i]["ApplicationFeeStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationFeeStatus"].ToString() == "3")
+                        if (ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "3")
+                        {
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) >= 0 && Convert.ToInt32(ds.Tables[0].Rows[i]["DocumentUploadedStatus"]) == 0)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["DOCFeeDays"] + " Days)</div>"; //colspan='3'
+                            }
+                            else if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) >= 0 && Convert.ToInt32(ds.Tables[0].Rows[i]["DocumentUploadedStatus"]) == 1)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) + " Days Left)</div>";//colspan='3'
+                            }
+                            else if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) < 0)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) * (-1) + " Overdays)</div>";//colspan='3'
+                            }
+                        }
+                        else
+                        {
+                            DocFeeDays = "<div class='conndays-txt'></div>"; //colspan='3'
+                        }
+
+                        // Load Sanction
+                        if (ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["SectLoadDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["ApplicationStatus"]) == 2)//ApplicationFeeStatus
+                                {
+                                    str = "Left";
+                                }
+                                SectLoadDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SectLoadDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                SectLoadDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["SectLoadDays"]) * (-1) + " OverDays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            SectLoadDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Issue Demand Notice
+                        if (ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "1" || ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["DemandNoticeDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                DemandNoticeDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["DemandNoticeDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                DemandNoticeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DemandNoticeDays"]) * (-1) + " OverDays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            DemandNoticeDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Compliance of DN Days
+                        if (ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "1" || ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["LoadApproved"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                FeasabilityDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["FeasabilityDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                FeasabilityDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) * (-1) + " OverDays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            FeasabilityDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Verification of Test Report
+                        if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["TestRptDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                TestReportDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["TestRptDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                TestReportDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["TestRptDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            TestReportDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Field Execution by Nigam [FieldExecutionStatus=1] or Consumer Self Execution [FieldExecutionStatus=2]
+                        if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2")
+                        {
+                            // Consumer Self Execution
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2") { FeasClearenceSectionby = "Consumer"; }
+
+                            if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3")
+                            {
+                                String str = "";
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["FENigamDays"]) >= 0)
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["TestReportStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    FENigamDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["FENigamDays"] + " Days" + str + ")</div>";
+                                }
+                                else
+                                {
+                                    FENigamDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["FENigamDays"]) * (-1) + " Overdays)</div>";
+                                }
+                            }
+                            else
+                            {
+                                // Consumer Self Execution
+                                if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2") { FeasClearenceSectionby = "Consumer"; }
+                                FENigamDays = "<div class='conndays-txt'></div>";
+                            }
+                        }
+
+                        // Installation Changed to Installation & Chief Electrical
+                        if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                        {
+                            if (ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "3")
+                            {
+                                String str = "";
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["InstallationDays"]) >= 0)
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["FEByNigamStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    CEIDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["InstallationDays"] + " Days" + str + ")</div>";
+                                }
+                                else
+                                {
+                                    CEIDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["InstallationDays"]) * (-1) + " Overdays)</div>";
+                                }
+                            }
+                            else
+                            {
+                                CEIDays = "<div class='conndays-txt'></div>";
+                            }
+                        }
+
+                        // Verification of SCO Generate
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["SCODays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["FinalApprovalStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    SCODays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SCODays"] + " Days" + str + ")</div>";
+                                }
+                                else
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["FEByNigamStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    SCODays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SCODays"] + " Days" + str + ")</div>";
+                                }
+                            }
+                            else
+                            {
+                                SCODays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["SCODays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            SCODays = "<div class='conndays-txt'></div>";
+                        }
+
+
+                        //M&P Admin
+                        if (ds.Tables[0].Rows[i]["Approved"].ToString() == "1" || ds.Tables[0].Rows[i]["Approved"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["ApproveDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["SCOGenerateStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                ApproveDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["ApproveDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                ApproveDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["ApproveDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            ApproveDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Document Verificaiton
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>Docs Acceptance / Issue Fee / Fee Verification.</div>";//Docs Verification
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' class='" + documentAccepted + " doc_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + Docs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + Message + "</div>";
+                        //strData += "</div></div></td>";
+                        // Application Verification
+                        k = k + 1;
+                        //strData += "<td><div class='heading-txt'>Issue Application Fee</div>";
+                        strData += "<td><div class='heading-txt'>Submission of A&A Form Details</div>";
+                        strData += "<div class='conndays-txt'></div>";//" + DocFeeDays + "
+                        strData += "" + applicationMessage + "";
+                        strData += "</td>";
+                        // Application Fee Verification
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>App Fee Veri.</div>";
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='3' class='" + feeAccepted + " fee_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + feedocs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + FeeMessage + "</div>";
+                        //strData += "</div></div></td>";
+                        k = k + 1;
+                        // Load Sanction 
+                        // strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='" + officeType + "' class='" + LoadSanctionAccepted + " la_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + LoadSanctionDocs + "";
+
+                        strData += "<td><div class='heading-txt'>Fill Load Sanction Details</div>";
+                        strData += "<div class='conndays-txt'></div>";//"" + SectLoadDays + "";
+                        strData += "" + LoadSanctionMessge + "";
+                        strData += "</td>";
+                        // Issue Demand Notice 
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Fill Demand Notice Details</div>";
+                        strData += "" + DemandNoticeDays + "";
+                        strData += "" + loadApprovedMessage + "";
+                        strData += "</td>";
+                        // Demand Notice Payment Verification
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Compliance of D.N </div>";
+                        strData += "<div class='conndays-txt'></div>";//"" + FeasabilityDays + "";
+                        strData += "" + FeasibilityClearanceMessage + "";// "<a id='lnkConnFeasibleApprove' onclick='return ComplianceOfDN(this)' regNum='" + ds.Tables[0].Rows[i]["RegistrationNumber"] + "' status='3' dir='" + ds.Tables[0].Rows[i]["ID"] + "' uname='" + ds.Tables[0].Rows[i]["Name"] + "' fenStatus='" + ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() + "' ceiStatus='" + ds.Tables[0].Rows[i]["CERequestStatus"].ToString() + "' load='" + ds.Tables[0].Rows[i]["ConnectedLoad"].ToString() + "' AppId='" + ds.Tables[0].Rows[i]["ID"] + "'  >" + FeasibilityClearanceMessage + "</a>";
+                        strData += "</td>";
+
+                        // TestReport Added
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Verification of Test Report</div>";
+                        strData += "" + TestReportDays + "";
+                        strData += "" + TestReportApprovedMessage + "";
+                        strData += "</td>";
+
+                        // Field Execution By Nigam  ["FieldExecutionStatus"] == 1 Requierd , ["FieldExecutionStatus"]=2 Not Required
+                        String FEBy = "Status For Field Exc. By Nigam"; //String FEBy = "FE/Application For CEI"; //Field Exc By Nigam
+                        if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "1")
+                        {
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2" && (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3"))
+                            {
+                                FEBy = "Status For Consumer Self Exec."; FENigamApprovedMessage = "Consumer Self Execution is pending by : <span> " + ds.Tables[0].Rows[i]["Name"].ToString() + "</span>";
+                            }
+                            else if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "2")
+                            {
+                                FEBy = "Status For Consumer Self Exec"; FENigamApprovedMessage = "Consumer Self Execution is done by : <span> " + ds.Tables[0].Rows[i]["Name"].ToString() + "</span>";
+                            }
+                            k = k + 1;
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) == 0 && ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "1")
+                            {
+                                FEBy = "Status For Field Exc. By Nigam";
+                            }
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                            {
+                                strData += "<td><div class='heading-txt'>Completion of Field Work</div>";
+                                strData += "" + FENigamDays + "";
+                                strData += "" + FENigamApprovedMessage + "";
+                                strData += "</td>";
+                            }
+                        }
+
+                        // SDO Approve Mtr. Install [Installtion] [Installation & Chief Electrical]
+                        if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                        {
+                            k = k + 1;
+                            strData += "<td><div class='heading-txt'>Detail of NOC from CEI</div>";
+                            strData += "<div class='conndays-txt'></div>";//"" + CEIDays + "";
+                            strData += "" + MeterInstallMessage + "";
+                            strData += "</td>";
+                        }
+
+                        // SCO Generate  Added
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Issue Service Connection Order</div>";
+                        strData += "" + SCODays + "";
+                        strData += "" + SCOGenerateApprovedMessage + "";
+                        strData += "</td>";
+
+                        // Connection Approved M&P
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Release Connection</div>";
+                        strData += "" + ApproveDays + "";
+                        strData += "" + ConnectionApprovedMessage + "";
+                        strData += "</td>";
+
+                        strData += " </tr></tbody></table><hr/>";
+                    }
+                    // ConnectedLoad > 50 and  ConnectedLoad <=500   [XEN/OP   AmbalaCantt] Changes to [>500 and <=2000]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 500 && Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) <= 2000)
+                    {
+                        SanctionOfLoadBy = "Division";
+                        FeasClearenceSectionby = "SDO";
+
+                        // Document , Application Status , Application Fee Verification
+
+                        //if (ds.Tables[0].Rows[i]["DocumentStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["DocumentStatus"].ToString() == "3" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "3" || ds.Tables[0].Rows[i]["ApplicationFeeStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationFeeStatus"].ToString() == "3")
+                        if (ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "3")
+                        {
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) >= 0 && Convert.ToInt32(ds.Tables[0].Rows[i]["DocumentUploadedStatus"]) == 0)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["DOCFeeDays"] + " Days)</div>"; //colspan='3'
+                            }
+                            else if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) >= 0 && Convert.ToInt32(ds.Tables[0].Rows[i]["DocumentUploadedStatus"]) == 1)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) + " Days Left)</div>";
+                            }
+                            else if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) < 0)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            DocFeeDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Load Sanction
+                        if (ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["SectLoadDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["ApplicationStatus"]) == 2)//ApplicationFeeStatus
+                                {
+                                    str = "Left";
+                                }
+                                SectLoadDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SectLoadDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                SectLoadDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["SectLoadDays"]) * (-1) + " OverDays)</div>";// colspan='2'
+                            }
+                        }
+                        else
+                        {
+                            SectLoadDays = "<div class='conndays-txt'></div>";// colspan='2'
+                        }
+
+                        // Issue Demand Notice
+                        if (ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "1" || ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["DemandNoticeDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                DemandNoticeDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["DemandNoticeDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                DemandNoticeDays += "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DemandNoticeDays"]) * (-1) + " OverDays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            DemandNoticeDays += "<div class='conndays-txt'></div>";
+                        }
+
+                        // Compliance of DN Days
+                        if (ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "1" || ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["LoadApproved"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                FeasabilityDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["FeasabilityDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                FeasabilityDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) * (-1) + " OverDays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            FeasabilityDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Verification of Test Report
+                        if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["TestRptDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                TestReportDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["TestRptDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                TestReportDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["TestRptDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            TestReportDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Field Execution by Nigam [FieldExecutionStatus=1] or Consumer Self Execution [FieldExecutionStatus=2]
+                        if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            // Consumer Self Execution
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2") { FeasClearenceSectionby = "Consumer"; }
+
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["FENigamDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["TestReportStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                FENigamDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["FENigamDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                FENigamDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["FENigamDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            // Consumer Self Execution
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2") { FeasClearenceSectionby = "Consumer"; }
+                            FENigamDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Installation Changed to Installation & Chief Electrical  CEI
+                        if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0 && ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["InstallationDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["FEByNigamStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                CEIDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["InstallationDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                CEIDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["InstallationDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                            {
+                                CEIDays = "<div class='conndays-txt'></div>";
+                            }
+                        }
+
+                        // SCO Generate 
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["FinalApprovalStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    SCODays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SCODays"] + " Days" + str + ")</div>";
+                                }
+                                else
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["FEByNigamStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    SCODays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SCODays"] + " Days" + str + ")</div>";
+                                }
+                            }
+                            else
+                            {
+                                SCODays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            SCODays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // M&P Admin
+                        if (ds.Tables[0].Rows[i]["Approved"].ToString() == "1" || ds.Tables[0].Rows[i]["Approved"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["ApproveDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["SCOGenerateStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                ApproveDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["ApproveDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                ApproveDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["ApproveDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            ApproveDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Document Verificaiton
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>Docs Acceptance / Issue Fee / Fee Verification.</div>";//Verification
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' class='" + documentAccepted + " doc_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + Docs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + Message + "</div>";
+                        //strData += "</div></div></td>";
+                        // Application Verification
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Submission of A&A Form Details</div>";
+                        strData += "<div class='conndays-txt'></div>";//" + DocFeeDays + "
+                        strData += "" + applicationMessage + "";
+                        strData += "</td>";
+                        // Application Fee Verification
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>App Fee Veri.</div>";
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='3' class='" + feeAccepted + " fee_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + feedocs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + FeeMessage + "</div>";
+                        //strData += "</div></div></td>";
+                        // New Added Load Sanction   SDO
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>FWD (SDO)</div>"; //Sanctioning of Load
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='3' class='" + LoadSanctionSDOAccepted + " lssdo_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + LoadSanctionSDODocs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + LoadSanctionSDOMessge + " </div>";
+                        //strData += "</div></div></td>";
+
+                        // Load Sanction  Load Approve / Connection Feasibile [Load Approve]
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Fill Load Sanction Details</div>";
+                        strData += "<div class='conndays-txt'></div>";//"" + SectLoadDays + "";
+                        strData += "" + LoadSanctionMessge + "";
+                        strData += "</td>";
+                        // Demand Notice [ OfficeType='3' ]
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Fill Demand Notice Details</div>";
+                        strData += "" + DemandNoticeDays + "";
+                        strData += "" + loadApprovedMessage + "";
+                        strData += "</td>";
+                        // Demand Notice Payment Verification
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Compliance of D.N </div>";
+                        strData += "<div class='conndays-txt'></div>";//"" + FeasabilityDays + "";
+                        strData += "" + FeasibilityClearanceMessage + "";
+                        strData += "</td>";
+
+                        // TestReport Added
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Verification of Test Report</div>";
+                        strData += "" + TestReportDays + "";
+                        strData += "" + TestReportApprovedMessage + "";
+                        strData += "</td>";
+
+                        // Field Execution By Nigam  Added
+                        String FEBy = "Status For Field Exc. By Nigam";  //String FEBy = "FE/Application For CEI";//Field Exc By Nigam
+                        if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "1")
+                        {
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2" && (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3"))
+                            {
+                                FEBy = "Status For Consumer Self Exec."; FENigamApprovedMessage = "Consumer Self Execution is pending by : <span> " + ds.Tables[0].Rows[i]["Name"].ToString() + "</span>";
+                            }
+                            else if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "2")
+                            {
+                                FEBy = "Status For Consumer Self Exec."; FENigamApprovedMessage = "Consumer Self Execution is done by : <span> " + ds.Tables[0].Rows[i]["Name"].ToString() + "</span>";
+                            }
+                            k = k + 1;
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) == 0 && ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "1")
+                            {
+                                FEBy = "Status For Field Exc. By Nigam";
+                            }
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                            {
+                                strData += "<td><div class='heading-txt'>Completion of Field Work</div>";
+                                strData += "" + FENigamDays + "";
+                                strData += "" + FENigamApprovedMessage + "";
+                                strData += "</td>";
+                            }
+                        }
+
+                        // SDO Approve Mtr. Install [Installtion]
+                        if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                        {
+                            k = k + 1;
+                            strData += "<td><div class='heading-txt'>Detail of NOC from CEI</div>";
+                            strData += "<div class='conndays-txt'></div>";//"" + CEIDays + "";
+                            strData += "" + MeterInstallMessage + "";
+                            strData += "</td>";
+                        }
+
+                        // SCO Generate  Added
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Issue Service Connection Order</div>";
+                        strData += "" + SCODays + "";
+                        strData += "" + SCOGenerateApprovedMessage + "";
+                        strData += "</td>";
+
+                        // Connection Approved M&P
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Release Connection</div>";
+                        strData += "" + ApproveDays + "";
+                        strData += "" + ConnectionApprovedMessage + "";
+                        strData += "</td>";
+
+                        strData += " </tr></tbody></table><hr/>";
+                    }
+                    // ConnectedLoad > 500 Changes to  [>2000 and <=5000]  [in this >2000 no between conditions]
+                    else if (Convert.ToUInt64(ds.Tables[0].Rows[i]["ConnectedLoad"]) > 2000)
+                    {
+                        FeasClearenceSectionby = "SDO";
+                        SanctionOfLoadBy = "Circle";
+
+                        // Document , Application Status , Application Fee Verification
+                        //if (ds.Tables[0].Rows[i]["DocumentStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["DocumentStatus"].ToString() == "3" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "3" || ds.Tables[0].Rows[i]["ApplicationFeeStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationFeeStatus"].ToString() == "3")
+                        if (ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["ApplicationStatus"].ToString() == "3")
+                        {
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) >= 0 && Convert.ToInt32(ds.Tables[0].Rows[i]["DocumentUploadedStatus"]) == 0)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["DOCFeeDays"] + " Days)</div>"; //colspan='3'
+                            }
+                            else if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) >= 0 && Convert.ToInt32(ds.Tables[0].Rows[i]["DocumentUploadedStatus"]) == 1)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) + " Days Left)</div>";//colspan='3'
+                            }
+                            else if (Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) < 0)
+                            {
+                                DocFeeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DOCFeeDays"]) * (-1) + " Overdays)</div>"; //colspan='3'
+                            }
+                        }
+                        else
+                        {
+                            DocFeeDays = "<div class='conndays-txt'></div>"; //colspan='3'
+                        }
+
+                        // Load Sanction
+                        if (ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["SanctionLoadStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["SectLoadDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["ApplicationStatus"]) == 2)//ApplicationFeeStatus
+                                {
+                                    str = "Left";
+                                }
+                                SectLoadDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SectLoadDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                //strData += "<th>" + SanctionOfLoadBy + "(SE)<br/>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["SectLoadDays"]) * (-1) + " OverDays)</th>";// colspan='3'
+                                SectLoadDays = "<div class='conndays-txt'>" + Convert.ToInt32(ds.Tables[0].Rows[i]["SectLoadDays"]) * (-1) + " OverDays)</div>";// colspan='3'
+                            }
+                        }
+                        else
+                        {
+                            // strData += "<th>" + SanctionOfLoadBy + "(SE)</th>";// colspan='3'
+                            SectLoadDays = "<div class='conndays-txt'></div>";// colspan='3'
+                        }
+
+                        // Issue Demand Notice
+                        if (ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "1" || ds.Tables[0].Rows[i]["LoadApproved"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["DemandNoticeDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["SanctionLoadStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                DemandNoticeDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["DemandNoticeDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                DemandNoticeDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["DemandNoticeDays"]) * (-1) + " OverDays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            DemandNoticeDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Compliance of DN Days
+                        if (ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "1" || ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["LoadApproved"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                FeasabilityDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["FeasabilityDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                FeasabilityDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["FeasabilityDays"]) * (-1) + " OverDays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            FeasabilityDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Verification of Test Report
+                        if (ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["TestReportStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["TestRptDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["ConnectionFeasibilityClearance"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                TestReportDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["TestRptDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                TestReportDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["TestRptDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            TestReportDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Field Execution by Nigam [FieldExecutionStatus=1] or Consumer Self Execution [FieldExecutionStatus=2]
+                        if (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            // Consumer Self Execution
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2") { FeasClearenceSectionby = "Consumer"; }
+
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["FENigamDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["TestReportStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                FENigamDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["FENigamDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                FENigamDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["FENigamDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            // Consumer Self Execution
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2") { FeasClearenceSectionby = "Consumer"; }
+                            FENigamDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Installation Changed to Installation & Chief Electrical
+                        if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0 && ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FinalApprovalStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["InstallationDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["FEByNigamStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                CEIDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["InstallationDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                CEIDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["InstallationDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                            {
+                                CEIDays = "<div class='conndays-txt'></div>";
+                            }
+                        }
+
+                        // Verification of SCO Generate
+                        if (ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["SCOGenerateStatus"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["SCODays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["FinalApprovalStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    SCODays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SCODays"] + " Days" + str + ")</div>";
+                                }
+                                else
+                                {
+                                    if (Convert.ToInt32(ds.Tables[0].Rows[i]["FEByNigamStatus"]) == 2)
+                                    {
+                                        str = "Left";
+                                    }
+                                    SCODays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["SCODays"] + " Days" + str + ")</div>";
+                                }
+                            }
+                            else
+                            {
+                                SCODays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["SCODays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            SCODays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // M&P Admin
+                        if (ds.Tables[0].Rows[i]["Approved"].ToString() == "1" || ds.Tables[0].Rows[i]["Approved"].ToString() == "3")
+                        {
+                            String str = "";
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["ApproveDays"]) >= 0)
+                            {
+                                if (Convert.ToInt32(ds.Tables[0].Rows[i]["SCOGenerateStatus"]) == 2)
+                                {
+                                    str = "Left";
+                                }
+                                ApproveDays = "<div class='conndays-txt'>(" + ds.Tables[0].Rows[i]["ApproveDays"] + " Days" + str + ")</div>";
+                            }
+                            else
+                            {
+                                ApproveDays = "<div class='conndays-txt'>(" + Convert.ToInt32(ds.Tables[0].Rows[i]["ApproveDays"]) * (-1) + " Overdays)</div>";
+                            }
+                        }
+                        else
+                        {
+                            ApproveDays = "<div class='conndays-txt'></div>";
+                        }
+
+                        // Document Verificaiton
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>Docs Acceptance / Issue Fee / Fee Verification.</div>";
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' class='" + documentAccepted + " doc_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + Docs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + Message + "</div>";
+                        //strData += "</div></div></td>";
+                        // Application Verification
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Submission of A&A Form Details</div>";
+                        strData += "<div class='conndays-txt'></div>";//" + DocFeeDays + "
+                        strData += "" + applicationMessage + "";
+                        strData += "</td>";
+                        // Application Fee Verification
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>App Fee Veri.</div>";
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='3' class='" + feeAccepted + " fee_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + feedocs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + FeeMessage + "</div>";
+                        //strData += "</div></div></td>";
+                        // New Added Load Sanction   SDO
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>FWD (SDO)</div>"; //Sanctioning of Load
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='3' class='" + LoadSanctionSDOAccepted + " lssdo_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + LoadSanctionSDODocs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + LoadSanctionSDOMessge + " </div>";
+                        //strData += "</div></div></td>";
+                        // Load Sanction  XEN [Division]
+                        //k = k + 1;
+                        //strData += "<td><div class='heading-txt'>FWD (XEN)</div>"; //Sanctioning of Load
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='5' class='" + LoadSanctionDivisionAccepted + " lsxen_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + LoadSanctionDivisionDocs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + LoadSanctionDivisionMessge + " </div>";
+                        //strData += "</div></div></td>";
+                        //// Load Sanction  SE [Circle]
+                        //k = k + 1;
+                        //strData += "<li><div class='heading'>FWD (SE)</div>"; //Sanctioning of Load
+                        //strData += "<div class='bar_area'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='4' class='" + LoadSanctionCircleAccepted + " lsse_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + LoadSanctionCircleDocs + "";
+                        //strData += "</div> </center><div style='display:none' id='t" + k + "'><div style='padding-left:10; padding-right:5'>" + LoadSanctionCircleMessge + " </div>";
+                        //strData += "</div></div></li>";
+
+                        // Load Sanction Changes SE [Connection Feasibile/Load Approve] Planning Division  Changes [Load Approve] 
+                        //strData += "<div class='status-bar'> <center> <div id='" + ds.Tables[0].Rows[i]["ID"] + "' OfficeType='9' class='" + LoadSanctionAccepted + " la_area' onMouseOut='hideTooltip(t" + k + ")' onMouseOver='showTooltip(t" + k + ")'>" + LoadSanctionDocs + "";
+
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Fill Load Sanction Details</div>";
+                        strData += "<div class='conndays-txt'></div>";//"" + SectLoadDays + "";
+                        strData += "" + LoadSanctionMessge + "";
+                        strData += "</td>";
+                        // Issue Demand Notice [ OfficeType='3' ]
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Fill Demand Notice Details</div>";
+                        strData += "" + DemandNoticeDays + "";
+                        strData += "" + loadApprovedMessage + "";
+                        strData += "</td>";
+                        // Demand Notice Payment Verification
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Compliance of D.N </div>";
+                        strData += "<div class='conndays-txt'></div>";//"" + FeasabilityDays + "";
+                        strData += "" + FeasibilityClearanceMessage + "";
+                        strData += "</td>";
+
+                        // TestReport Added
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Verification of Test Report</div>";
+                        strData += "" + TestReportDays + "";
+                        strData += "" + TestReportApprovedMessage + "";
+                        strData += "</td>";
+
+                        // Field Execution By Nigam  Added
+                        String FEBy = "Status For Field Exc. By Nigam";  //String FEBy = "FE/Application For CEI";//Field Exc By Nigam
+                        if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "1")
+                        {
+                            if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2" && (ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "1" || ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "3"))
+                            {
+                                FEBy = "Status For Consumer Self Exec."; FENigamApprovedMessage = "Consumer Self Execution is pending by : <span> " + ds.Tables[0].Rows[i]["Name"].ToString() + "</span>";
+                            }
+                            else if (ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "2" && ds.Tables[0].Rows[i]["FEByNigamStatus"].ToString() == "2")
+                            {
+                                FEBy = "Status For Consumer Self Exec."; FENigamApprovedMessage = "Consumer Self Execution is done by : <span> " + ds.Tables[0].Rows[i]["Name"].ToString() + "</span>";
+                            }
+                            k = k + 1;
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) == 0 && ds.Tables[0].Rows[i]["FieldExecutionStatus"].ToString() == "1")
+                            {
+                                FEBy = "Status For Field Exc. By Nigam";
+                            }
+
+                            if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                            {
+                                strData += "<td><div class='heading-txt'>Completion of Field Work</div>";
+                                strData += "" + FENigamDays + "";
+                                strData += "" + FENigamApprovedMessage + "";
+                                strData += "</td>";
+                            }
+                        }
+
+                        // SDO Approve Mtr. Install [Installtion]
+                        if (Convert.ToInt32(ds.Tables[0].Rows[i]["CERequestStatus"]) != 0)
+                        {
+                            k = k + 1;
+                            strData += "<td><div class='heading-txt'>Detail of NOC from CEI</div>";
+                            strData += "<div class='conndays-txt'></div>";//"" + CEIDays + "";
+                            strData += "" + MeterInstallMessage + "";
+                            strData += "</td>";
+                        }
+
+                        // SCO Generate  Added
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Issue Service Connection Order</div>";
+                        strData += "" + SCODays + "";
+                        strData += "" + SCOGenerateApprovedMessage + "";
+                        strData += "</td>";
+
+                        // Connection Approved M&P
+                        k = k + 1;
+                        strData += "<td><div class='heading-txt'>Release Connection</div>";
+                        strData += "" + ApproveDays + "";
+                        strData += "" + ConnectionApprovedMessage + "";
+                        strData += "</td>";
+
+                        strData += " </tr></tbody></table><hr/>";
+                    }
+
+                    k++;
+                }
+            }
+            else
+            {
+                strData += "<center> <h4> No Record Found.</h4></center>";
+                lblDemandNoticeMessage.Visible = false;
+            }
+            dvHTConnectionTracking.Visible = true;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.ToString());
+        }
+        finally
+        {
+            con.Close();
+        }
+    }
+}
