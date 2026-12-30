@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script type="text/javascript" src="js/jquery-1.3.2.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            GetData();
+        })
+
+        function GetData() {
+            var xml_data = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><PullURIRequest xmlns:ns2='http://tempuri.org/' ver='1.0' ts='YYYYMM-DDThh:mm:ss+/-nn:nn' txn='' orgId='' keyhash='sha256(key+ts)'><DocDetails txn=''><URI>testt.in.gov.kerala.edistrict-A001116301471-420</URI><UDF1>Rakesh Kumar</UDF1><UDF2>Manoj Kumar</UDF2><UDF3>Prabhat Singh</UDF3></DocDetails></PullURIRequest>";
+            var obj = { xml: xml_data };
+            $.ajax({
+                type: "POST",
+                url: "WebService.asmx/GetData",
+                data: JSON.stringify(obj),
+                contentType: "application/json; charset=utf-8",
+                dataType: "xml",
+                success: function (msg) {
+                    //var data = eval('(' + msg.d + ')');
+                    $("#sResponse").hide();
+                    $("#jsonResponse").hide();
+                    $("#sprocessResult").hide();
+                    //$("#jsonDiv").html(data);
+                    //alert(msg);
+                    //$("#jsonDiv").text(msg);
+                    $("#jsonDiv").text("<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" + msg.childNodes[0].outerHTML + "");
+                    //alert(msg.childNodes[0].outerHTML);
+                }
+            });
+        }
+
+//        function testJson() {
+//            $.ajax({
+//                type: "POST",
+//                url: "WebService.asmx/TestJSON",
+//                data: "{}",
+//                contentType: "application/json; charset=utf-8",
+//                dataType: "json",
+//                success: function (msg) {
+//                    $("#jsonResponse").html(msg);
+//                    var data = eval('(' + msg.d + ')');
+//                    var t = "<table border=1><tr>" +
+//                      "<td> <strong>Name</strong></td> <td> " +
+//                      "<strong>Company</strong></td> <td> " +
+//                      "<strong>Address</strong></td> <td> " +
+//                      "<strong>Phone</strong></td> <td> " +
+//                      "<strong>Country</strong></td></tr> ";
+//                    jQuery.each(data, function (rec) {
+//                        t = t + " <tr><td> " + this.Name + "</td><td> " +
+//                            this.Company + "</td> <td> " + this.Address +
+//                             "</td><td> " + this.Phone + "</td><td> " + this.Country + "</td></tr> ";
+//                    });
+
+//                    t = t + " </table> ";
+//                    $("#jsonDiv").html(t);
+//                },
+//                error: function (msg) {
+
+//                }
+
+//            });
+//        };
+
+
+//        function testXml() {
+//            var xml_string = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><PullURIRequest xmlns:ns2='http://tempuri.org/' ver='1.0' ts='YYYYMM-DDThh:mm:ss+/-nn:nn' txn='' orgId='' keyhash='sha256(key+ts)'><DocDetails txn=''><UID>Ashish Sharma</UID><UDF1>Rakesh Kumar</UDF1><UDF2>Manoj Kumar</UDF2><UDF3>Prabhat Singh</UDF3></DocDetails></PullURIRequest>";
+//            var obj = { xml: xml_string };
+//            $.ajax({
+//                type: "POST",
+//                url: "WebService.asmx/TestXML",
+//                data: JSON.stringify(obj),
+//                contentType: "application/json; charset=utf-8",
+//                dataType: "xml",
+//                success: function (msg) {
+//                    $("#sResponse").hide();
+//                    $("#jsonResponse").hide();
+//                    $("#sprocessResult").hide();
+//                    //alert(msg);
+//                    //$("#jsonDiv").text(msg);
+//                    $("#jsonDiv").text(msg.childNodes[0].outerHTML);
+//                    //alert(msg.childNodes[0].outerHTML);
+//                }
+//            });
+//        };
+
+    </script>
+
+</head>
+<body>
+    <p>
+       <!-- <input id="testjson" type="button" value="Test JSON Call" onclick="testJson()" />-->
+       <!-- <input id="testxml" type="button" value="Test XML Call" onclick="testXml()" />
+        
+    </p>
+    <br />
+    <strong id="sResponse" runat="server">Message Response</strong>
+    <br />
+    <div id="jsonResponse" runat="server"  style="display:block;"></div>
+    <br />
+    <strong id="sprocessResult" runat="server">Processed Result</strong>
+    <br />-->
+    <div id="jsonDiv" runat="server" style="display:block;"></div>
+</body>
+</html>

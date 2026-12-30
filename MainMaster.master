@@ -1,0 +1,1107 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MainMaster.master.cs" Inherits="MainMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<%@ Register Assembly="AT.Web.UI.Controls" Namespace="AT.Web.UI.Controls" TagPrefix="at" %>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Dashboard -
+        <%=ApplicationName%>
+        Haryana Bijli Vitran Nigam</title>
+    <meta name="description" content="This is page-header (.page-header &gt; h1)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--basic styles-->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="themes/font-awesome/css/font-awesome.min.css" />
+    <!--[if IE 7]>
+		  <link rel="stylesheet" href="themes/font-awesome/css/font-awesome-ie7.min.css" />
+		<![endif]-->
+    <!--page specific plugin styles-->
+    <link rel="stylesheet" href="themes/css/prettify.css" />
+    <!--fonts-->
+    <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:400,300" />
+    <!--ace styles-->
+    <link rel="stylesheet" href="themes/css/w8.min.css" />
+    <link rel="stylesheet" href="themes/css/w8-responsive.min.css" />
+    <link rel="stylesheet" href="themes/css/w8-skins.min.css" />
+    <link href="bootstrap/css/table.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        /* jQuery lightBox plugin - Gallery style */
+        #gallery
+        {
+            background-color: #444;
+            padding: 10px;
+            width: 520px;
+        }
+        #gallery ul
+        {
+            list-style: none;
+        }
+        #gallery ul li
+        {
+            display: inline;
+        }
+        #gallery ul img
+        {
+            border: 5px solid #3e3e3e;
+            border-width: 5px 5px 20px;
+        }
+        #gallery ul a:hover img
+        {
+            border: 5px solid #fff;
+            border-width: 5px 5px 20px;
+            color: #fff;
+        }
+        #gallery ul a:hover
+        {
+            color: #fff;
+        }
+        
+        
+        .scrollup
+        {
+            background: url("images/icon_gototop.png") no-repeat scroll 0 0 transparent;
+            bottom: 20px;
+            display: none;
+            height: 40px;
+            position: fixed;
+            right: 20px;
+            text-indent: -9999px;
+            width: 40px;
+            border: 0px;
+        }
+        .web_dialog_overlay
+        {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: #000000;
+            opacity: .15;
+            filter: alpha(opacity=15);
+            -moz-opacity: .15;
+            z-index: 101;
+            display: none;
+        }
+        .web_dialog
+        {
+            display: none;
+            position: fixed;
+            width: 380px;
+            height: 150px;
+            top: 50%;
+            left: 50%;
+            margin-left: -190px;
+            margin-top: -100px;
+            background-color: #ffffff;
+            border: 2px solid #336699;
+            padding: 0px;
+            z-index: 102;
+            font-family: Verdana;
+            font-size: 10pt;
+        }
+        .web_dialog_title
+        {
+            border-bottom: solid 2px #336699;
+            background-color: #336699;
+            padding: 4px;
+            color: White;
+            font-weight: bold;
+        }
+        .web_dialog_title a
+        {
+            color: White;
+            text-decoration: none;
+        }
+        .align_right
+        {
+            text-align: right;
+        }
+        
+        .LabelClass
+        {
+            font-family: Bookman Old Style;
+            color: #000000;
+            font-size: 16px;
+            font-weight: normal;
+        }
+        /*  Toop tip color*/
+        .tooltip-inner
+        {
+            background-color: #438EB9;
+        }
+    </style>
+</head>
+<body>
+    <at:SessionKeepAlive ID="SessionKeepAlive1" runat="server" />
+    <div id="dvloading" style="display: none; height: 100%; position: fixed; width: 100%;
+        z-index: 1000;">
+        <div style="margin: 175px 0 0 705px;">
+            <img id="imgLoader" src="bootstrap/img/processing.gif" />
+            <strong>loading....</strong></div>
+    </div>
+    <form id="form1" runat="server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server">
+    </asp:ScriptManager>
+    <div id="dvHiddenValues">
+        <!-- Hidden Area -->
+        <asp:HiddenField ID="hdnType" ClientIDMode="Static" runat="server" />
+        <asp:HiddenField ID="hdnUserCode" ClientIDMode="Static" runat="server" />
+        <asp:HiddenField ID="hdnCompCode" ClientIDMode="Static" runat="server" />
+    </div>
+    <div class="navbar navbar-inverse">
+        <div class="navbar-inner">
+            <div class="container-fluid">
+                <small class="brand">
+                    <%--<img alt="" style="height: 50px; width: 50px; margin-right: 5px;" src="bootstrap/img/HVPNLOGO.jpg">--%>
+                    <%=Logo%>
+                    <%=ApplicationName%>
+                    Haryana Bijli Vitran Nigam </small>
+                <!--/.brand-->
+                <ul class="nav ace-nav pull-right">
+                    <li><a id="lnkUserLastLogin" href="javascript:void(0);" style="color: #FFF; text-align: right;
+                        display: none;">Last Login : <span id="spnLastLogin" runat="server"></span></a>
+                    </li>
+                    <li id="liCompReport" onmouseover="CaptionTooltip(this);" data-toggle="tooltip" data-placement="bottom"
+                        title="Comparsion report based on different search criteria"><a id="A1" href="ComparsionReport.aspx"
+                            style="color: #FFF; text-align: right;">Comparsion Report</a></li>
+                    <li id="liConsInfo" onmouseover="CaptionTooltip(this);" data-toggle="tooltip" data-placement="bottom"
+                        title="Export consumer based on different search criteria"><a id="lnkConsumerINfo"
+                            href="javascript:void(0);" style="color: #FFF; text-align: right;">Consumer Info</a></li>
+                    <li id="liSearch" onmouseover="CaptionTooltip(this);" data-toggle="tooltip" data-placement="bottom"
+                        title="Search consumer based on different criteria"><a id="lnkSearch" href="javascript:void(0);"
+                            style="color: #FFF; text-align: right;">Search</a></li>
+                    <!-- New Connection Notifications -->
+                    <li id="liNewConnection" class="info" style="padding: 12px 3px;" onmouseover="CaptionTooltip(this);"
+                        data-toggle="tooltip" data-placement="bottom" title="See HT connections MIS Report">
+                        <a title="See Detail" data-toggle="dropdown" class="dropdown-toggle" href="javascript:void(0);">
+                            <i class="icon-tasks"></i><span id="spnConnectionCount" style="color: green; margin-right: 5px;"
+                                class="badge badge-grey"></span><span id="spnHTMISReport" class="badge badge-grey"
+                                    style="background-color: #DD4477 !important;">HT-Connection MIS</span>
+                        </a>
+                        <%-- <ul id="Ul1" class="pull-right dropdown-navbar dropdown-menu dropdown-caret dropdown-closer">
+                            <li class="nav-header"><i class="icon-ok"></i>Check Records </li>
+                            <li><a href="javascript:void(0);" id="A1" onclick="return GetReSubmittedDocuments();">
+                                <div class="clearfix">
+                                    <span class="pull-left"><i class="btn btn-mini no-hover btn-info  icon-circle-arrow-down">
+                                    </i>Document Re-Submitted</span></div>
+                            </a></li>
+                            <li><a href="javascript:void(0);" id="lnkDocPendingConn" onclick="return GetDocPendingConnections();">
+                                <div class="clearfix">
+                                    <span class="pull-left"><i class="btn btn-mini no-hover btn-info  icon-circle-arrow-down">
+                                    </i>Document Pending Connection</span></div>
+                            </a></li>
+                            <li><a href="javascript:void(0)" onclick="return NewConnection();" style="text-decoration: none;"
+                                id="lnkSeeAllConnection">See all Connection <i class="icon-arrow-right"></i></a>
+                                <div class="clearfix">
+                                </div>
+                            </li>
+                        </ul>--%>
+                    </li>
+                    <li id="liWorkProgress" class="grey" style="padding: 12px 3px;" onmouseover="CaptionTooltip(this);"
+                        data-toggle="tooltip" data-placement="bottom" title="Work assigned progress status">
+                        <a onclick="return GetLiveWorkProgess();" title="Work Progress" data-toggle="dropdown"
+                            class="dropdown-toggle" href="javascript:void(0);"><i class="icon-tasks"></i><span
+                                id="spanWorkProgress" class="badge badge-grey">4</span> </a>
+                        <ul id="liveWorkProgress" class="pull-right dropdown-navbar dropdown-menu dropdown-caret dropdown-closer">
+                            <%--<li class="nav-header"><i class="icon-ok"></i>Check Records </li>
+                           
+                            <li><a onclick="return GetReportForExportData();" href="javascript:void(0);">
+                                <div class="clearfix">
+                                    <span class="pull-left">Export Report Schedule</span> <span class="pull-right icon-pen">
+                                    </span>
+                                </div>
+                            </a></li>--%>
+                        </ul>
+                    </li>
+                    <li id="liNotificationData" class="purple" style="padding: 0px 3px;" onmouseover="CaptionTooltip(this);"
+                        data-toggle="tooltip" data-placement="bottom" title="See work assigned notifications">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown"><i class="icon-bell-alt icon-only icon-animated-bell">
+                        </i><span class="badge badge-important">0</span> Assigned Work</a>
+                        <ul class="pull-right dropdown-navbar navbar-pink dropdown-menu dropdown-caret dropdown-closer">
+                            <li class="nav-header"><i class="icon-warning-sign"></i>0 Notifications</li><li><a
+                                href="javascript:void(0);" onclick="GetAllNotificationDetail(1)">
+                                <div class="clearfix">
+                                    <span class="pull-left"><i class="btn btn-mini no-hover btn-info  icon-circle-arrow-right">
+                                    </i>Started</span><span class="pull-right badge badge-pink">0</span></div>
+                            </a></li>
+                            <li><a href="javascript:void(0);" onclick="GetAllNotificationDetail(2)">
+                                <div class="clearfix">
+                                    <span class="pull-left"><i class="btn btn-mini no-hover btn-pink  icon-circle-arrow-down">
+                                    </i>InProcess</span><span class="pull-right badge badge-info">0</span></div>
+                            </a></li>
+                            <li><a href="javascript:void(0);" onclick="GetAllNotificationDetail(3)">
+                                <div class="clearfix">
+                                    <span class="pull-left"><i class="btn btn-mini no-hover btn-danger  icon-circle-arrow-up">
+                                    </i>Pending</span><span class="pull-right badge badge-important">1</span></div>
+                            </a></li>
+                            <li><a href="javascript:void(0);" onclick="GetAllNotificationDetail(4)">
+                                <div class="clearfix">
+                                    <span class="pull-left"><i class="btn btn-mini no-hover  btn-success icon-ok-sign"></i>
+                                        Completed</span><span class="pull-right badge badge-success">0</span></div>
+                            </a></li>
+                            <li><a href="javascript:void(0);" onclick="GetAllNotificationDetail(5)" id="lnkSeeAllNotifications">
+                                See all notifications <i class="icon-arrow-right"></i></a></li>
+                        </ul>
+                    </li>
+                    <li id="liWelcome" class="light-blue user-profile"><a data-toggle="dropdown" href="javascript:void(0);"
+                        class="user-menu dropdown-toggle">
+                        <img class="nav-user-photo" src="themes/images/user.png" alt="Jason's Photo" />
+                        <span id="user_info"><small>Welcome,</small>
+                            <%=UserName%>
+                        </span><i class="icon-caret-down"></i></a>
+                        <ul class="pull-right dropdown-menu dropdown-yellow dropdown-caret dropdown-closer"
+                            id="user_menu">
+                            <%--<!-- Append Data Here By OfficeType -->
+                            <li id="RIBTarget"><a class="reports" href="RibTarget.aspx"><i class="icon-book"></i>
+                                RIB Target</a></li>
+                            <li id="FeederWiseRibTarget"><a class="reports" href="FeederWiseRibTarget.aspx"><i
+                                class="icon-hand-right"></i>Feeder Wise Rib Target Beta </a></li>
+                            <li id="SubStationReading"><a class="reports" href="SubStationReading.aspx"><i class="icon-hand-right">
+                            </i>Sub-Station Reading</a></li>
+                            <li id="ReceiveUnit"><a class="reports" href="FederReading.aspx"><i class="icon-tint">
+                            </i>Receive Unit </a></li>
+                            <li id="Ledger"><a class="reports" href="Ledger.aspx"><i class="icon-shopping-cart">
+                            </i>Ledger</a></li><li id="Feeder"><a class="reports" href="Feeder.aspx"><i class=" icon-user">
+                            </i>Feeder</a></li>
+                            <li id="lblPendingdataReport"><a class="reports" href="PendingDataReport.aspx"><i
+                                class=" icon-user"></i>Pending Data Report</a></li>
+                            <li id="lblSubDivisionWiseReceiveUnit"><a class="reports" href="SubdivisionReceiveUnit.aspx">
+                                <i class=" icon-user"></i>SubDivision Wise Receive Unit</a></li>
+                            <li id="lnkEnergyLoss"><a class="reports" href="EnergyLoss.aspx"><i class=" icon-user">
+                            </i>Energy Loss Report</a></li>
+                            <li><a href="login.aspx"><i class="icon-off"></i>Logout </a></li>--%>
+                        </ul>
+                    </li>
+                </ul>
+                <!--/.w8-nav-->
+            </div>
+            <!--/.container-fluid-->
+        </div>
+        <!--/.navbar-inner-->
+    </div>
+    <div class="container-fluid" id="main-container">
+        <a id="menu-toggler" href="javascript:void(0);"><span></span></a>
+        <div id="sidebar">
+            <div id="Bindmenu">
+                <!--/.nav-list-->
+            </div>
+            <div id="sidebar-collapse">
+                <i class="icon-double-angle-left"></i>
+            </div>
+        </div>
+        <div id="main-content" class="clearfix">
+            <div id="breadcrumbs">
+                <div class="pull-left">
+                    <%--  <span style="margin-left: 10px;"><a id="ankds" rel="popover" data-placement="top"
+                        data-original-title="What is your Current cycle" data-trigger="hover" runat="server"
+                        href="javascript:void(0);"><strong>DS :</strong> (Feb-March)</a></span> <span style="margin-left: 20px;">
+                            <a id="a2" runat="server" rel="popover" data-placement="top" data-trigger="hover"
+                                href="javascript:void(0);"><strong>NDS :</strong> (Feb-March)</a></span>
+                    <span style="margin-left: 20px;"><a id="a3" runat="server" rel="popover" data-placement="top"
+                        data-trigger="hover" href="javascript:void(0);"><strong>AP :</strong> (Feb)</a></span>
+                    <span style="margin-left: 20px;"><a id="a4" runat="server" rel="popover" data-placement="top"
+                        data-trigger="hover" href="javascript:void(0);"><strong>LT :</strong> (Feb)</a></span>
+                    <span style="margin-left: 20px;"><a id="a5" runat="server" rel="popover" data-placement="top"
+                        data-trigger="hover" href="javascript:void(0);"><strong>WW/SL :</strong> (Feb)</a></span>--%>                    
+                </div>
+                <div id="dvNotificationMessage" class="pull-left" style="display:none; width:900px;margin-right: 50px;">
+                    <marquee behavior="scroll" direction="left">
+                        <span style="color:#000; font-size:18px; font-weight:bold;">Data of Following RAPDRP towns : Ambala Cant, Cheeka, Gharaunda, Gohana, Jhajjar, Kaithal, Kalka, Karnal, Pehowa, Shahbad, Sonipat is updated till july 2015. Other towns data is updated till august 2015.</span>
+                 </marquee>
+                </div>
+                <div class="pull-right" style="margin-top: 5px;">
+                    <button id="btnUpdateddata" type="button" class="btn btn-success" style="height: 35px;
+                        display: none; margin-bottom: 10px; margin-right: 20px;">
+                        <i class="icon-share-alt"></i><span class="hidden-phone">Updated Data</span>
+                    </button>
+                    <select style="width: 150px;" id="ddlSession">
+                        <option value="107">2015-16</option>
+                        <option selected="selected" value="106">2014-15</option>
+                        <option value="105">2013-14</option>
+                        <option value="102">2012-13</option>
+                        <option value="101">2011-12</option>
+                    </select></div>
+                <input id="hdnsession" runat="server" type="hidden" value="0" />
+            </div>
+            <div id="page-content" class="clearfix">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+                <asp:Label Style="text-align: center" ID="Label1" runat="server" Text="Label" Font-Bold="True"
+                    Visible="false" Width="98%" Font-Overline="False" BorderStyle="Groove"></asp:Label>
+            </div>
+            <!--/#page-content-->
+            <div id="ace-settings-container">
+                <div class="btn btn-app btn-mini btn-warning" id="ace-settings-btn">
+                    <i class="icon-cog"></i>
+                </div>
+                <div style="width: 260px;" id="ace-settings-box">
+                    <table style="visibility: hidden; display: none;">
+                        <tr>
+                            <td width="136px">
+                                Current Reading date:
+                            </td>
+                            <td>
+                                <asp:TextBox ID="txtStartDate" ClientIDMode="Static" runat="server" Width="100px"></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Last Reading date:
+                            </td>
+                            <td>
+                                <asp:TextBox ID="txtLastReadingDate" ClientIDMode="Static" runat="server" Width="100px"></asp:TextBox>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <a id="btnSet" class="btn btn-small btn-danger no-radius icon-share-alt hidden-phone">
+                                    Set</a> <a id="BtnReset" class="btn btn-small btn-danger no-radius icon-share-alt hidden-phone">
+                                        Reset</a>
+                            </td>
+                        </tr>
+                    </table>
+                    <a id="atc" href='ShowReport.aspx?RType=AT'><i class='icon-double-angle-right'></i><span>
+                        AT & C Losses</span></a><br />
+                    <a id="Billed" href='TemplateReport.aspx?RType=AT'><i class='icon-double-angle-right'>
+                    </i><span>Template Report</span></a><br />
+                    <a href='ComparsionReport.aspx'><i class='icon-double-angle-right'></i><span>Comparision
+                        Report</span></a><br />
+                    <a href='ShowReport.aspx?RType=HERC'><i class='icon-double-angle-right'></i><span>HERC
+                        Report</span></a>
+                    <br />
+                    <a title='Slab Wise Report' href='ShowReport.aspx?RType=SLAB'><i class='icon-double-angle-right'>
+                    </i><span>Slab Wise Report</span> </a>
+                    <br />
+                    <a href='ShowReport.aspx?RType=LL'><i class='icon-double-angle-right'></i><span>Feeder
+                        Wise Line Lossess</span></a><br />
+                    <a href='SDLineLossReport.aspx'><i class='icon-double-angle-right'></i><span>SubDivision
+                        Wise Line Lossess Report</span></a><br />
+                    <%-- <a id="A3" class="btn btn-small btn-danger no-radius icon-share-alt hidden-phone">
+                                        Reset</a>--%>
+                    <%-- <div>
+                        <div class="pull-left">
+                            <select id="skin-colorpicker" class="hidden">
+                                <option data-class="default" value="#438EB9">#438EB9</option>
+                                <option data-class="skin-1" value="#222A2D">#222A2D</option>
+                                <option data-class="skin-2" value="#C6487E">#C6487E</option>
+                                <option data-class="skin-3" value="#D0D0D0">#D0D0D0</option>
+                            </select>
+                        </div>
+                        <span>&nbsp; Choose Skin</span>
+                    </div>
+                    <div>
+                        <input type="checkbox" class="ace-checkbox-2" id="ace-settings-header" />
+                        <label class="lbl" for="ace-settings-header">
+                            Fixed Header</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" class="ace-checkbox-2" id="ace-settings-sidebar" />
+                        <label class="lbl" for="ace-settings-sidebar">
+                            Fixed Sidebar</label>
+                    </div>--%>
+                </div>
+            </div>
+            <!--/#ace-settings-container-->
+        </div>
+        <!--/#main-content-->
+        <!-- Assign Work Detail -->
+        <div id="dvAssingWorkModal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="btn btn-minier btn-danger pull-right"
+                    data-dismiss="modal" aria-hidden="true">
+                    ×</button>
+                <h4 class="smaller white" style="text-align: left;">
+                    <i class="icon-list"></i>Assign Work
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div id="dvWorkAssignLoader" style="display: none; margin-left: 120px; margin-bottom: 10px;
+                    margin-top: -6px;">
+                    <img id="imgSaving" style="margin-left: 350px;" src="bootstrap/img/loading.png" />
+                    <strong>Saving....</strong>
+                </div>
+                <table id="tblAssingWork" style="width: 100%">
+                    <tr>
+                        <td>
+                            Due Date
+                        </td>
+                        <td>
+                            <input readonly="readonly" style="width: 150px !important" type="text" id="txtDueDate"
+                                placeholder="dd/mm/yyyy" data-calendar="true" />
+                        </td>
+                        <td>
+                            Status
+                        </td>
+                        <td>
+                            <select id="ddlWorkStatus">
+                                <option value="1">Started</option>
+                            </select>
+                        </td>
+                        <td>
+                            Assigned To
+                        </td>
+                        <td>
+                            <select id="ddlAssingedTo">
+                                <option value="0">Select some option</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            Remarks
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="6">
+                            <textarea id="txtRemarks" name="textarea" style="width: 500px;" cols="10" rows="5"
+                                class="jqte-test"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" colspan="6">
+                            <button id="btnAssignWork" style="padding-bottom: 10px;" class="btn btn-small btn-danger no-radius"
+                                type="button">
+                                <i class="icon-share-alt"></i><span>Assign Work</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <!-- See Task Detail -->
+        <div id="dvTaskDetail" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="btn btn-minier btn-danger pull-right"
+                    data-dismiss="modal" aria-hidden="true">
+                    ×</button>
+                <h4 class="smaller white" style="text-align: left;">
+                    <i class="icon-list"></i>Work Assigned Detail <span style="margin-left: 20px;"><strong>
+                        Work Status</strong></span> : <span id='spStatus'></span><span style="margin-left: 10px;">
+                            <strong>Progress : </strong></span><span id='spProgress'></span><span style="margin-left: 20px;">
+                                <strong>Due Date : </strong></span><span id='spDueDate'></span>
+                </h4>
+            </div>
+            <div class="modal-body" style="height: 350px;">
+                <div id="dvAssignedWorkDetail" style="margin-top: 10px;">
+                    <%--      <h4 style="text-align: center;" class="smaller lighter green">
+                        <i class="icon-list alert-success"></i><span style="color: Green">Work Detail </span>
+                    </h4>--%>
+                    <div id="dvAssigWorkDetail" style="margin-top: 10px;">
+                    </div>
+                    <div id="dvUpdatedWorkDetail" style="display: none; margin-top: 10px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!---------SHow All Notificaitons Details----------------------------------->
+        <div id="dvAllNotifications" class="modal hide fade" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="close btnNotification" data-dismiss="modal"
+                    aria-hidden="true">
+                    ×</button>
+                <h3 id="H3">
+                    <span style="color: #fff;">Notifications</span>
+                </h3>
+            </div>
+            <div class="modal-body">
+                <table id="tblFilterRecord" width="100%">
+                    <tr>
+                        <td style="width: 280px;">
+                            <label>
+                                From (%)
+                                <input id="inpFromPer" tabindex="1" class="OnlyNumbers" maxlength="2" type="text"
+                                    style="width: 50%; margin-left: 20px;" /></label>
+                        </td>
+                        <td style="width: 280px;">
+                            <label>
+                                To (%)
+                                <input id="inpToPer" tabindex="2" class="OnlyNumbers" maxlength="3" type="text" style="width: 50%;
+                                    margin-left: 20px;" />
+                            </label>
+                        </td>
+                        <td style="width: 230px;">
+                            <label>
+                                Status
+                                <select id="ddlFilterStatus" tabindex="3" style="width: 120px; margin-left: 20px;">
+                                    <option value="0">Select some option</option>
+                                    <option value="5">ALL</option>
+                                    <option value="1">Started</option>
+                                    <option value="2">InProcess</option>
+                                    <option value="3">Pending</option>
+                                    <option value="4">Completed</option>
+                                </select>
+                            </label>
+                        </td>
+                        <td colspan="6" align="left" style="margin-left: 10px;">
+                            <button id="btnSearch" onclick="return GetWorkDetailByParameter();" class="btn btn-small btn-danger no-radius"
+                                type="button">
+                                <i class="icon-share-alt"></i><span class="hidden-phone">Search</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+                <div id="dvWorkDetailLoader" style="display: none; margin-left: 75px; margin-bottom: 10px;">
+                    <img id="img4" style="margin-left: 350px;" src="bootstrap/img/loading.png" />
+                    <strong>loading....</strong>
+                </div>
+                <div id="dvAllContentNotification" style="margin-top: 20px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0);" id="btnNotiyClose" class="btn" data-dismiss="modal">Close</a>
+            </div>
+        </div>
+        <!-- Update Work Detail -->
+        <div id="dvUpdateWorkDetail" class="modal hide fade" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" style="height: 410px !important;" aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="close" data-dismiss="modal" aria-hidden="true">
+                    ×</button>
+                <h4 class="smaller white" style="text-align: left;">
+                    <i class="icon-list"></i>Update Work Detail
+                </h4>
+            </div>
+            <div id="dvWorkUpdateLoader" style="display: none; margin-left: 110px; margin-bottom: 10px;
+                margin-top: 187px; position: absolute; z-index: 100">
+                <img id="img1" style="margin-left: 350px;" src="bootstrap/img/loading.gif" />
+                <strong>saving....</strong>
+            </div>
+            <div class="modal-body">
+                <table id="tblUpdateWorkDetail" style="width: 100%">
+                    <tr>
+                        <td>
+                            Complete Status (%)
+                        </td>
+                        <td>
+                            <input type="text" id="inpCompleteStatus" value="" maxlength="3" class="numbersOnly" />
+                        </td>
+                        <td>
+                            Work Status
+                        </td>
+                        <td>
+                            <select id="ddlWorkProgress">
+                                <option value="1">Started</option>
+                                <option value="2">InProcess</option>
+                                <option value="3">Pending</option>
+                                <option value="4">Completed</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            Remarks
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="6">
+                            <textarea id="txtUpdateRemarks" name="textarea" style="width: 500px;" cols="10" rows="5"
+                                class="jqte-test"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" colspan="6">
+                            <button id="btnUpdateWorkStatusDetail" onclick="return UpdateWorkStatusDetail();"
+                                class="btn btn-small btn-danger no-radius" type="button">
+                                <i class="icon-share-alt"></i><span class="hidden-phone">Update Work Detail</span>
+                            </button>
+                            <input type="hidden" id='inpuAssignWorkId' value="0" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <!---------Show Full Task Details----------------------------------->
+        <div id="dvSeeFullTaskDetail" class="modal hide fade" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="close" data-dismiss="modal" aria-hidden="true">
+                    ×</button>
+                <h3 id="H5">
+                    <span style="color: #fff;">Work Detail</span>
+                </h3>
+            </div>
+            <div class="modal-body">
+                <h4 class="smaller white" style="text-align: left;">
+                    <i class="icon-list"></i>Description :
+                </h4>
+                <div id="dvFullWorkDetail" style="margin-top: 10px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0);" class="btn" data-dismiss="modal">Close</a>
+            </div>
+        </div>
+        <!---------Show Export Report Schedule Details----------------------------------->
+        <div id="dvExportReportSchedute" class="modal hide fade" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="close" data-dismiss="modal" aria-hidden="true">
+                    ×</button>
+                <h3 id="H6">
+                    <i class="icon-list"></i><span style="color: #fff;">Data Export Detail</span>
+                </h3>
+            </div>
+            <div class="modal-body">
+                <h4 style="text-align: center;" class="smaller lighter green">
+                    <i class="icon-list alert-success"></i><span style="color: Green">Export Data Schedule
+                        Detail</span>
+                </h4>
+                <div id="dvExportReportScheduteData" style="margin-top: 10px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0);" class="btn" data-dismiss="modal">Close</a>
+            </div>
+        </div>
+        <!-- Get ReSubmitted Documents -->
+        <div id="dvReSubmittedDocs" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="close" data-dismiss="modal" aria-hidden="true">
+                    ×</button>
+                <h3 id="H1">
+                    <i class="icon-list"></i><span style="color: #fff;">Re-Submission Document's</span>
+                </h3>
+            </div>
+            <div class="modal-body">
+                <h4 style="text-align: center;" class="smaller lighter green">
+                    <i class="icon-list alert-success"></i><span style="color: Green">Re-Submitted Documents
+                        Detail</span>
+                </h4>
+                <div id="dvReSubmission" style="margin-top: 10px; height: 300px; overflow-y: auto;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0);" class="btn" data-dismiss="modal">Close</a>
+            </div>
+        </div>
+        <!-- Get Documents Pending Connections -->
+        <div id="dvDocPendingConnections" class="modal hide fade" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" style="color: Red;" class="close" data-dismiss="modal" aria-hidden="true">
+                    ×</button>
+                <h3 id="H2">
+                    <i class="icon-list"></i><span style="color: #fff;">Document Pending Connection's Detail</span>
+                </h3>
+            </div>
+            <div class="modal-body">
+                <div id="dvDocumentPendingDetails" style="margin-top: 10px; height: 300px; overflow-y: auto;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0);" class="btn" data-dismiss="modal">Close</a>
+            </div>
+        </div>
+        <!-- Change Password -->
+        <div id="dvChangePassword" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" class="btn btn-minier btn-danger pull-right" data-dismiss="modal"
+                    aria-hidden="true">
+                    ×</button>
+                <h3 id="H4">
+                    <i class="icon-list"></i><span style="color: #fff;">Change Password</span>
+                </h3>
+            </div>
+            <div class="modal-body">
+                <center>
+                    <i class="alert-Msg"></i><span class="red">Fields marked with asterik (*) sign are compulsory.</span></center>
+                <table id="tblChangePassword" class="table table-bordered table-condensed table-hover">
+                    <tr>
+                        <td>
+                            Enter Current Password
+                        </td>
+                        <td>
+                            <input type="password" id="inpCurrentPwd" class="input-large form-control" maxlength="10"
+                                placeholder="enter current password" onkeypress="return CheckField(this);" /><span
+                                    class="red">*</span>
+                        </td>
+                        <td colspan="2">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Enter New Password
+                        </td>
+                        <td>
+                            <input type="password" id="inpNewPwd" class="input-large form-control" maxlength="10"
+                                placeholder="enter new password" onkeypress="return CheckField(this);" /><span class="red">*</span>
+                        </td>
+                        <td>
+                            Confirm New Password
+                        </td>
+                        <td>
+                            <input type="password" id="inpConfirmPwd" class="input-large form-control" maxlength="10"
+                                placeholder="confirm new password" onkeypress="return CheckField(this);" /><span
+                                    class="red">*</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <label class="red" style="display: none;" id="lblMessage">
+                            </label>
+                            <label id="updloader" style="display: none;">
+                                Updating &nbsp;
+                                <img alt="" src="bootstrap/img/ajax-loader.gif" /></label>
+                        </td>
+                        <td colspan="2">
+                            <button id="btnUpdatePassword" type="button" onclick="return UpdatePassword();" class="btn btn-small btn-success no-radius pull-right"
+                                style="margin-right: 10px;">
+                                <i class="icon-share-alt"></i><span class="hidden-phone">Update Password</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0);" class="btn" data-dismiss="modal">Close</a>
+            </div>
+        </div>
+    </div>
+    <a id="dlink" style="display: none;"></a>
+    <input type="hidden" id="hdntaskid" value="0" />
+   
+    <div>
+        <a class="scrollup" href="javascript:void(0);">Scroll</a>
+    </div>
+    <!-- Text Editor CSS -->
+    <link href="texteditor/jquery-te-1.4.0.css" rel="stylesheet" type="text/css" />
+    <!-- End Text Editor CSS -->
+    <!-- Date Picker js -->
+    <link href="bootstrap/css/jquery-ui.css" rel="stylesheet" type="text/css" />
+    <!--basic scripts-->
+    <script defer="defer" src="Scripts/jquery-1.8.3.min.js" type="text/javascript"></script>
+    <script defer="defer" src="bootstrap/js/jquery-ui.js" type="text/javascript"></script>
+    <script defer="defer" src="texteditor/jquery-te-1.4.0.min.js" type="text/javascript"></script>   
+    <script defer="defer" type="text/javascript" src="bootstrap/js/bootstrap.min.js"></script>
+    <script defer="defer" type="text/javascript" src="themes/js/jquery-ui-1.10.3.custom.min.js"></script>
+    <script defer="defer" type="text/javascript" src="themes/js/jquery.ui.touch-punch.min.js"></script>
+    <script defer="defer" type="text/javascript" src="themes/js/jquery.slimscroll.min.js"></script>
+    <script defer="defer" type="text/javascript" src="themes/js/jquery.easy-pie-chart.min.js"></script>
+    <script defer="defer" type="text/javascript" src="themes/js/jquery.sparkline.min.js"></script>
+    <!--w8 scripts-->
+    <script defer="defer" type="text/javascript" src="themes/js/w8-elements.min.js"></script>
+    <script defer="defer" type="text/javascript" src="themes/js/w8.min.js"></script>
+    <!-- End of Date Picker js -->
+    <!--inline scripts related to this page-->
+    <script defer="defer" src="Scripts/Dashboard/MainMaster.js" type="text/javascript"></script>
+    <%--<script defer="defer" src="Scripts/Dashboard/BindMenu.js" type="text/javascript"></script>--%>
+    <script src="bootstrap/js/bootstrap-tooltip.js" type="text/javascript"></script>
+    <%--  <script src="bootstrap/js/bootstrap-popover.js" type="text/javascript"></script>--%>
+    <!-- Bind Dashboard Data -->
+    <script type="text/javascript">
+        //$.fn.modal.Constructor.prototype.enforceFocus = function () { };
+        window.history.forward();
+        jQuery(document).ready(function ($) {
+
+            if ($('#hdnUserCode').val() == "100") { $('#dvNotificationMessage').show(); } else { $('#dvNotificationMessage').hide(); }
+            // User Welcome Menu show hide
+            $('li#liWelcome').mouseover(function () { $(this).find('ul#user_menu').show(); });
+            $('li#liWelcome').mouseout(function () { $(this).find('ul#user_menu').hide(); });
+
+            // hdnCompCode=102 then remove all menus list except Defaulter list,Summary
+            if ($('#hdnCompCode').val() == 102) {
+                var s = document.createElement("script");
+                s.type = "text/javascript";
+                s.src = "Scripts/Dashboard/OtherUserMenuList.js";
+                // Use any selector
+                $("head").append(s);
+                $('ul li#liCompReport').remove();
+                $('ul li#liNewConnection').remove();
+                $('ul li#liWorkProgress').remove();
+                $('ul li#liNotificationData').remove();
+            }
+            else {
+                var s = document.createElement("script");
+                s.type = "text/javascript";
+                s.src = "Scripts/Dashboard/BindMenu.js";
+                // Use any selector
+                $("head").append(s);
+            }
+
+            if ($("#hdnUserCode").val() == '131532' || $("#hdnUserCode").val() == '131533' || $("#hdnUserCode").val() == '131534') {
+                $("#A1").hide();
+            }
+
+            // For Mobile Application 
+            if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                // some code..
+                $('div.filterData').hide();
+
+                $('#dvloading img').removeAttr('style');
+
+                $('#dvSummaryLoader img').removeAttr('style');
+                $('#dvConsumerLoader img').removeAttr('style');
+                $('#dvBillingLoader img').removeAttr('style');
+
+                $('#dvMCOPDCOlaoder img').removeAttr('style');
+
+                $('#loadingLWEList img').removeAttr('style');
+
+            }
+            else {
+
+            }
+            var date = new Date();
+            var currentMonth = date.getMonth();
+            var currentDate = date.getDate();
+            var currentYear = date.getFullYear();
+
+            jQuery("#txtUpdateRemarks").jqte();
+            jQuery("#txtRemarks").jqte();
+
+            jQuery('#txtDueDate').datepicker({ beforeShow: function (input, inst) {
+                $('#ui-datepicker-div')[$(input).is('[data-calendar="false"]') ? 'addClass' : 'removeClass']('hide-calendar');
+            }, dateFormat: 'dd/mm/yy', minDate: '0'
+            });
+            jQuery('#txtLastReadingDate').datepicker({ dateFormat: 'dd/mm/yy', changeMonth: true, changeYear: true, maxDate: new Date(currentYear, currentMonth, currentDate) });
+            jQuery('#txtStartDate').datepicker({ dateFormat: 'dd/mm/yy', changeMonth: true, changeYear: true, maxDate: new Date(currentYear, currentMonth, currentDate) });
+
+            $('.scrollup').click(function () {
+                jQuery("html, body").animate({ scrollTop: 0 }, 800);
+                return false;
+            });
+
+            $("#btnClose").click(function (e) {
+                HideDialog();
+                e.preventDefault();
+            });
+            $("#btnCloseOK").click(function (e) {
+                HideDialog();
+                e.preventDefault();
+            });
+
+            $("#btnok").click(function (e) {
+                HideDialog();
+                e.preventDefault();
+            });
+
+            $('#ddlSession').change(function () {
+                var selectedvalue = $('#ddlSession').val();
+                $('#hdnsession').val(selectedvalue);
+
+            });
+
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) {
+                    $('.scrollup').fadeIn();
+                } else {
+                    $('.scrollup').fadeOut();
+                }
+            });
+
+            $("#btnSet").click(function () {
+                var splitstartdate = $('#txtStartDate').val().split('/');
+                var splitEnddate = $('#txtLastReadingDate').val().split('/');
+                if ($('#txtStartDate').val() != "" && validate_date($('#txtStartDate').val()) == false) {
+                    alert('Please enter a valid Current date.');
+                    $('#txtStartDate').val('');
+                    $('#txtStartDate').focus();
+                }
+                else if ($('#txtLastReadingDate').val() != "" && validate_date($('#txtLastReadingDate').val()) == false) {
+                    alert('Please enter a valid Last date.');
+                    $('#txtLastReadingDate').val('');
+                    $('#txtLastReadingDate').focus();
+                }
+
+                else if ($('#txtStartDate').val() == "") {
+                    alert("Enter Current Reading Date");
+                }
+                else if ($('#txtLastReadingDate').val() == "") {
+                    alert("Enter Last Reading Date");
+                }
+                //                else if (splitstartdate[2].toString() > splitEnddate[2].toString() || splitstartdate[1].toString() > splitEnddate[1].toString() || splitstartdate[0].toString() > splitEnddate[0].toString()) {
+                //                    alert("Current Reading Date Should be less then to Last Reading Date")
+                //                }
+
+                else if ((parseInt(splitstartdate[2].toString()) > parseInt(splitEnddate[2].toString()))) {
+                    alert("Current Reading Date Should be less then to Last Reading Date");
+                }
+                else if ((parseInt(splitstartdate[1].toString()) > parseInt(splitEnddate[1].toString())) && ((parseInt(splitstartdate[2].toString()) == parseInt(splitEnddate[2].toString())))) {
+                    alert("Current Reading Date Should be less then to Last Reading Date");
+                }
+                else {
+                    $("#hdnStartDate").val($('#txtStartDate').val());
+                    $("#hdnLastdate").val($('#txtLastReadingDate').val());
+                    $("#hdnSearchType").val('1');
+                    $("#btn").click();
+                    $("#btnView").click();
+                }
+
+            });
+
+            $("#BtnReset").click(function () {
+                $("#hdnStartDate").val('');
+                $("#hdnLastdate").val('');
+                $("#hdnSearchType").val('0');
+                $("#txtStartDate").val('');
+                $("#txtLastReadingDate").val('');
+            });
+
+            $('.alphanumeric').keyup(function () {
+                var initVal = $(this).val();
+                outputVal = initVal.replace(/[^0-9a-z-, A-Z]/g, "");
+                if (initVal != outputVal) {
+                    $(this).val(outputVal);
+                }
+            });
+
+            $('.numbersOnly').keydown(function (e) {
+                if (e.shiftKey || e.ctrlKey || e.altKey) {
+                    e.preventDefault();
+                } else {
+                    var key = e.keyCode;
+                    if (!((key == 8) || (key == 46) || (key >= 35 && key <= 40) || (key >= 48 && key <= 57) || (key >= 96 && key <= 105))) {
+                        e.preventDefault();
+                    }
+                }
+            });
+            $('.OnlyNumbers').keyup(function (e) {
+                var initVal = $(e.target).val();
+                outputVal = initVal.replace(/[^0-9]/, "");
+                if (initVal != outputVal) {
+                    $(e.target).val(outputVal);
+                }
+            });
+        });
+
+
+        function validate_date(txtDate) {
+            var currVal = txtDate;
+            if (currVal == '')
+                return false;
+
+            var rxDatePattern = /^(\d{1,2})(\/|-)(\d{1,2})(\/|-)(\d{4})$/; //Declare Regex
+            var dtArray = currVal.match(rxDatePattern); // is format OK?
+
+            if (dtArray == null)
+                return false;
+
+            //Checks for mm/dd/yyyy format.
+            dtMonth = dtArray[3];
+            dtDay = dtArray[1];
+            dtYear = dtArray[5];
+
+            if (dtMonth < 1 || dtMonth > 12)
+                return false;
+            else if ((dtDay < 1 || dtDay > 31 || dtArray[1].length != 2))
+                return false;
+            else if ((dtMonth == 4 || dtMonth == 6 || dtMonth == 9 || dtMonth == 11) && dtDay == 31)
+                return false;
+            else if (dtMonth == 2) {
+                var isleap = (dtYear % 4 == 0 && (dtYear % 100 != 0 || dtYear % 400 == 0));
+                if (dtDay > 29 || (dtDay == 29 && !isleap))
+                    return false;
+            }
+            return true;
+        }
+
+        function show() {
+            ShowDialog(false);
+            e.preventDefault();
+        }
+        function ShowDialog(modal) {
+            $("#overlay").show();
+            $("#dialog").fadeIn(0);
+
+            if (modal) {
+                $("#overlay").unbind("click");
+            }
+            else {
+                $("#overlay").click(function (e) {
+                    HideDialog();
+                });
+            }
+        }
+
+        $('#btnUpdateddata').click(function () {
+            window.location = "ShowConsumerFeederReport.aspx?RType=EDU";
+        });
+
+
+
+        function HideDialog() {
+            $("#overlay").hide();
+            $("#dialog").fadeOut(300);
+        }
+
+        jQuery(function ($) {
+            jQuery('.dialogs,.comments').slimScroll({
+                height: '287px'
+            });
+
+            jQuery('#Bindmenu').slimScroll({
+                height: '1200px'
+            });
+
+
+            jQuery('#tasks').sortable();
+            jQuery('#tasks').disableSelection();
+            jQuery('#tasks input:checkbox').removeAttr('checked').on('click', function () {
+                if (this.checked) jQuery(this).closest('li').addClass('selected');
+                else jQuery(this).closest('li').removeClass('selected');
+            });
+
+            var oldie = jQuery.browser.msie && jQuery.browser.version < 9;
+            jQuery('.easy-pie-chart.percentage').each(function () {
+                var $box = jQuery(this).closest('.infobox');
+                var barColor = jQuery(this).data('color') || (!$box.hasClass('infobox-dark') ? $box.css('color') : 'rgba(255,255,255,0.95)');
+                var trackColor = barColor == 'rgba(255,255,255,0.95)' ? 'rgba(255,255,255,0.25)' : '#E2E2E2';
+                var size = parseInt($(this).data('size')) || 50;
+                jQuery(this).easyPieChart({
+                    barColor: barColor,
+                    trackColor: trackColor,
+                    scaleColor: false,
+                    lineCap: 'butt',
+                    lineWidth: parseInt(size / 10),
+                    animate: oldie ? false : 1000,
+                    size: size
+                });
+            })
+
+            jQuery('.sparkline').each(function () {
+                var $box = jQuery(this).closest('.infobox');
+                var barColor = !$box.hasClass('infobox-dark') ? $box.css('color') : '#FFF';
+                jQuery(this).sparkline('html', { tagValuesAttribute: 'data-values', type: 'bar', barColor: barColor, chartRangeMin: $(this).data('min') || 0 });
+            });
+
+
+            var d1 = [];
+            for (var i = 0; i < Math.PI * 2; i += 0.5) {
+                d1.push([i, Math.sin(i)]);
+            }
+
+            var d2 = [];
+            for (var i = 0; i < Math.PI * 2; i += 0.5) {
+                d2.push([i, Math.cos(i)]);
+            }
+
+            var d3 = [];
+            for (var i = 0; i < Math.PI * 2; i += 0.2) {
+                d3.push([i, Math.tan(i)]);
+            }
+        });
+
+        // Toggle SideBar Menu
+        function ToggleSlow(data) {
+            $(data).next().toggle('fast');
+
+        }
+        function CaptionTooltip(data) {
+            $(data).tooltip('show');
+        }
+    </script>
+    </form>
+</body>
+</html>

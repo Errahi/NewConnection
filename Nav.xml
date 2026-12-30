@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Manager txt="TENTATIVE REPORT" lk="main.aspx">
+   <!-- <stag txt="" lk="Viewreportprogressive.aspx"></stag>
+ <stag txt="Statement Showing Purchase/Despatch/Balance of Mustard District/Mandi Wise" lk="ViewreportprogressiveMust.aspx"></stag>
+  <stag txt="Statement Showing Purchase/Despatch/Balance of Wheat District Wise" lk="ViewReportProgressiveDistrict.aspx"></stag>
+  <stag txt="Statement Showing Purchase/Despatch/Balance of Mustard District Wise" lk="ViewReportProgressiveDistrictMust.aspx"></stag>
+  <stag txt="Statement Showing Funds of Wheat" lk="ViewReportFunds.aspx"></stag>
+  <stag txt="Statement Showing Funds of Mustard" lk="ViewReportFundsMust.aspx"></stag>
+  <stag txt="Statement Showing Daily Report of  Bardana Wheat" lk="ViewReportBardana.aspx"></stag>
+  <stag txt="Statement Showing Daily Report of  Bardana Mustard" lk="ViewReportBardanaMust.aspx"></stag> -->
+</Manager>

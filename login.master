@@ -1,0 +1,74 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="login.master.cs" Inherits="login" %>
+<%@ Register Assembly="AT.Web.UI.Controls" Namespace="AT.Web.UI.Controls" TagPrefix="at" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <link href="PopUpControl/Css/PopUp.css" rel="stylesheet" type="text/css" />
+
+    <script src="Scripts/jquery.min.js" language="javascript" type="text/javascript"></script>
+
+    <script src="PopUpControl/JQuery/PopUp.js" language="javascript" type="text/javascript"></script>
+
+    <link href="stylesheet1.css" type="text/css" />
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <title>Untitled Document</title>
+    <style type="text/css">
+<!--
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+-->
+</style>
+    <style type="text/css">
+<!--
+.style1 {color: #666666}
+-->
+</style>
+    <link href="StyleSheet1.css" rel="stylesheet" type="text/css" />
+    <link href="stylesheet.css" rel="stylesheet" type="text/css" />
+
+    <script type="text/javascript" language="JavaScript1.2" src="stm31.js"></script>
+
+</head>
+<body>
+    <form style="background-color: ThreeDLighShadow" id="form1" runat="server">
+    <at:SessionKeepAlive ID="SessionKeepAlive1"   runat="server" />
+        <table align="center" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <td align="center" style="height: 180px; width: 100%">
+                    <asp:ImageButton ID="ImageButton1" Width="100%" Height="100%" ImageUrl="~/images/light copy.jpg"
+                        runat="server" />
+                </td>
+                <%--<td valign=top>
+        <asp:Image ID="Image1" runat="server" Height="160px" ImageUrl="~/images/light copy.jpg"
+            Width="1003px" /></td>--%>
+            </tr>
+        </table>
+        <table align="center" style="width: 900px; border: 1px solid #ffcc66;">
+            <tr>
+                <td valign="Top" style="height: 305px">
+                    <table border="0" cellspacing="0" cellpadding="0" style="width: 100%;">
+                        <tr>
+                            <td valign="top" colspan="3">
+                                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                </asp:ContentPlaceHolder>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="height: 18px; background-image: url(images/foter.jpg);" colspan="3">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

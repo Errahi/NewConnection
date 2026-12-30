@@ -1,0 +1,480 @@
+﻿
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1">
+    <title>
+        New Connection Request
+    </title>
+    <style type="text/css">
+        .datatable {
+            width: 99%;
+        }
+    </style>
+    <link href="css/NewConStyle.css" rel="Stylesheet" type="text/css" />
+    <link href="css/CalendarControl.css" rel="stylesheet" type="text/css" />
+    <link href="css/wss.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="navbar-inner">
+                <div style="width: 45%; float: left;">
+                    <img src="bootstrap/img/uhbvn_small.png">
+                    <h2 style="float:right; margin-right:68px;">
+                        Uttar Haryana Bijli Vitran
+                        Nigam
+                    </h2>
+
+                </div>
+                <div style="width: 50%; float: right;">
+                    <img src="bootstrap/img/dhbvn_small.png">
+                    <h2 style="float:right; margin-right:84px;">Dakshin Haryana Bijli Vitran Nigam </h2>
+                </div>
+            </div>
+        </div>
+        <div class="clear"></div>
+        <div class="wrapper">
+            <!-- left navigation starts -->
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td class="content_td">
+                        <!-- page content starts -->
+                        <div class="page_content">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td id="centralcolumn">
+                                        <!--Page Title Starts-->
+                                        <div class="title_container">
+                                            <h1 style="margin-left:370px;">
+                                                A & A Application Form
+                                            </h1>
+                                        </div>
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0" class="datatable">
+                                            <tr class="td_header_rounded">
+                                                <td class="left">&nbsp;</td>
+                                                <td class="center"><span><span id="lblGeneralInfo">General Information</span></span></td>
+                                                <td class="right">&nbsp;</td>
+                                            </tr>
+                                        </table>
+                                        <table class="datatable BorderThin" id="Table1" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr class="td_even">
+                                                    <td><span class="right"><span id="ConsumerCategoryResource"> Circle :</span><span class="red">*</span></span></td>
+                                                    <td>
+                                                        <span class="left">
+                                                            <select tabindex="1" id="ddlCircle" class="select_field">
+                                                                <option value="0">--- Select some option ---</option>
+                                                            </select>
+                                                        </span>
+                                                    </td>
+                                                    <td><span class="right"><span id="Others">SubDivision:</span></span></td>
+                                                    <td>
+                                                        <select tabindex="2" id="ddlSubDivision" class="select_field">
+                                                            <option value="0">--- Select some option ---</option>
+                                                        </select>
+                                                    </td>
+                                                    <td><span class="right"> Application For: <span style="color: Red;" class="error">*</span></span></td>
+                                                    <td>
+                                                        <span class="left">
+                                                            <select id="ddlNewConnReConn" class="select_field"
+                                                                    tabindex="3">
+                                                                <option value="1">New connection</option>
+                                                                <option value="2">Reconnection</option>
+                                                                <option value="3">Extension of Load</option>
+                                                                <option value="3">Reduction of Load</option>
+                                                                <option value="4">Change of name</option>
+                                                            </select>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                                <tr class="td_odd">
+                                                    <td><span class="right"><span>Date:</span><span class="red">*</span></span></td>
+                                                    <td>
+                                                        <span class="left">
+                                                            <input type="text" id="txtDate" disabled="disabled" value="" />
+                                                        </span>
+                                                    </td>
+                                                    <td><span class="right"><span>Category:</span><span class="red">*</span> </span></td>
+
+                                                    <td>
+                                                        <span class="left">
+                                                            <select id="ddlCategoryOfConnection" class="select_field"
+                                                                    tabindex="4">
+                                                                <option value="0">--- Select some category ---</option>
+                                                                <option value="DS">Domestic (DS)</option>
+                                                                <option value="NDS">Non-Domestic (NDS)</option>
+                                                                <option value="AP">Agriculture Pump (AP)</option>
+                                                                <%--
+                                                                <option value="Other">Other (Industry, Bulk Supply. Street light, PWW etc.)</option>--%>
+                                                                <option value="HT Industry">HT Industry</option>
+                                                                <option value="LT Industry">LT Industry</option>
+                                                                <option value="BS">Bulk Supply</option>
+                                                                <option value="RT">Railway Traction</option>
+                                                                <option value="IHDL">Independent Hording or Decorative Light</option>
+                                                                <option value="SL">Street Light</option>
+                                                                <option value="PWW">Public Water Wrok</option>
+                                                            </select>
+                                                        </span>
+                                                    </td>
+                                                    <td>Type of Supply<span style="color: Red;" class="error">*</span></td>
+                                                    <td>
+                                                        <select id="ddlTypeOfConnection" tabindex="5" class="select_field">
+                                                            <option value="2">Permanent</option>
+                                                            <option value="1">Temporary</option>
+
+                                                        </select>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0" class="datatable">
+                                            <tr class="td_header_rounded">
+                                                <td class="left">&nbsp;</td>
+                                                <td class="center"><span><span>Applicant Particulars Details</span></span></td>
+                                                <td class="right">&nbsp;</td>
+                                            </tr>
+                                        </table>
+                                        <table class="datatable BorderThin" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr class="td_even">
+                                                    <td><span class="right"><span>Type of Applicant<span style="color: Red;" class="error">*</span>:</span></span></td>
+                                                    <td>
+                                                        <span class="left">
+                                                            <select id="ddlProfession" onchange="return FillProfession();" tabindex="6">
+                                                                <option value="0">--- Select some option ---</option>
+                                                                <option value="Individual">Individual</option>
+                                                                <option value="Govt Department or Institution">Govt Department or Institution</option>
+                                                                <option value="Private Institution or establishment">Private Institution or establishment</option>
+                                                            </select>
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="left">
+                                                            Type<span style="color: Red;" class="error">*</span>
+                                                        </span>
+
+                                                    </td>
+                                                    <td>
+                                                        <select id="ddlIntialType" onchange="return FillProfession();" tabindex="7">
+                                                            <option value="0">--- Select some option ---</option>
+                                                            <option value="Government Employee">Person</option>
+                                                            <option value="Other">firm</option>
+                                                            <option value="Other">Company</option>
+                                                            <option value="Other">trust</option>
+                                                        </select>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span id="lblLaneOrStreet" class="right" style="display:inline-block;width:100%;"><span id="FirstNameResource">Applicant/Company Name:</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td width="10%">
+                                                        <span id="Label4" class="left">
+                                                            <select name="ddlFirstName" id="ddlFirstName" class="select_field">
+                                                                <option value="-1">-- Select --</option>
+                                                                <option value="1">Mr</option>
+                                                                <option value="2">Mrs</option>
+                                                                <option value="3">Ms</option>
+                                                                <option value="4">M/S</option>
+                                                            </select>
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span id="Label14" class="left">
+                                                            <input id="inpApplicantName" class="inp_field validname UserName" maxlength="98" onblur="return ValidateName(this);" name="experience" tabindex="8" />
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                                <tr class="td_odd">
+                                                    <td class="label_holder">
+                                                        <span class="right"><span id="OccupationResource">Name in case of Companies:</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="left">
+                                                            <input maxlength="25" id="inpDesigntName" tabindex="9" />
+                                                        </span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="right"><span id="OccupationResource">Father/Husband/Director/Partner:</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="left">
+                                                            <input maxlength="25" id="inpFathersName" tabindex="9" />
+                                                        </span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="right"><span>Identity Proof of the Applicant   :</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td colspan="2" class="label_holder">
+                                                        <span class="left">
+                                                            <input maxlength="25" id="inpIdentityName" tabindex="9" />
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <table class="datatable BorderThin" width="100%" id="RegistrationFirstTable" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr class="td_even">
+                                                    <td colspan="6"><strong><span><span>Address at which supply is required(Please enter complete details)</span></span></strong></td>
+                                                </tr>
+                                                <tr id="trbillingAddress2" class="td_odd">
+                                                    <td class="label_holder">
+                                                        <span class="right"><span>Plot/Flat No/House No:</span><span class="red">*</span> </span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="left"><input id="txtFullAddress" name="supplyPlot" type="text" class="inp_field" size="20" /></span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="right"><span>Address Line1:</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="left"><input name="txtSupplyAddress1" type="text" maxlength="50" id="txtStreetName" class="inp_field" size="20" /></span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="right"><span>Landmark:</span></span>
+                                                    </td>
+                                                    <td>
+                                                        <span id="Label29" class="left"><input name="txtSupplyLandMark" type="text" maxlength="30" id="txtConnLandMark" class="inp_field" size="20" /></span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span class="right"><span>City/Village:</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td colspan="5">
+                                                        <span class="left"><input name="txtSupplyCityVillage" type="text" maxlength="50" id="txtCity" class="inp_field" size="20" /></span>
+                                                    </td>
+                                                </tr>
+                                                <tr class="td_odd">
+                                                    <td class="label_holder"><span id="lblEmail" class="right"><span id="PinCodeResource">PinCode:</span><span class="red">*</span></span></td>
+                                                    <td>
+                                                        <span id="Label23" class="left"><input name="txtSupplyPincode" type="text" maxlength="6" id="txtPinCode" class="inp_field" size="20" /></span>
+                                                    </td>
+                                                    <td class="label_holder">
+                                                        <span id="Label12432" class="right"><span id="emailResource">Email:</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td>
+                                                        <span id="Label24" class="left"><input name="txtSupplyEmail" type="text" maxlength="50" id="inpEmailID" class="inp_field" size="20" /></span>
+                                                        <div id="dvEmailLoader" style="display: none; margin: padding: 0 0px 0 65px; position: absolute;">
+                                                            <img id="img3" style="margin-left: 350px;" src="bootstrap/img/Dashloader.gif" />
+                                                            <strong>checking....</strong>
+                                                        </div>
+                                                    </td>
+                                                    <td class="label_holder"><span id="Label30" class="right"><span id="mobileNumber">Mobile:</span></span></td>
+                                                    <td>
+                                                        <span id="Label225" class="left"><input name="txtSupplyMobileNumber" type="text" maxlength="10" id="txtTelephonePermanent" class="inp_field" size="20" /></span>
+                                                    </td>
+
+                                                    <td class="label_holder"><span id="Label38" class="right"><span id="Label39"> Authorized Area [Y/N]:</span></span></td>
+                                                    <td>
+                                                        <span id="Label40" class="left"><input name="txtConnAthorizedArea" type="text" maxlength="12" id="txtConnAthorizedArea" class="inp_field" size="20" /></span>
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table width="100%" border="0" id="RegistrationFirstTable" cellpadding="0" cellspacing="0" class="datatable">
+                                            <tr class="td_header_rounded">
+                                                <td class="left">&nbsp;</td>
+                                                <td class="center"><span><span id="BillingDetailsResource">Billing Details</span></span></td>
+                                                <td class="right">&nbsp;</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="datatable BorderThin">
+                                            <tr class="td_even">
+                                                <td><label class="left"><input name="addressCheck" type="checkbox" id="addressCheck" value="checkbox" onclick="changeMeterAddress();" /></label></td>
+                                                <td colspan="7"><h3><span id="BillingAddressSameResource">Click here if billing Address same as Meter Address</span> </h3></td>
+                                            </tr>
+                                        </table>
+                                        <table class="datatable BorderThin" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr class="td_odd">
+                                                    <td class="label_holder"><span id="lblRequestType" class="right"><span id="BillingPlotResource">Plot/ Flat No/ Survey No / House No / Building Name:</span><span class="red">*</span></span></td>
+                                                    <td>
+                                                        <input name="txtHousePermanent" type="text" id="txtBillingPlot" class="inp_field" size="20" />
+                                                    </td>
+                                                    <td class="label_holder"><label class="right"><span id="BillingAddressLine1Resource">Address Line1:</span><span class="red">*</span></label></td>
+                                                    <td colspan="5">
+                                                        <input name="txtBillingAddress" type="text" id="txtStreetPermanent" class="inp_field" size="20" />
+                                                    </td>
+
+                                                </tr>
+                                                <tr class="td_even">
+
+                                                    <td class="label_holder">
+                                                        <span id="lblDisconnectionRequestDate" class="right"><span id="BillingCityVillageResource">City/Village:</span><span class="red">*</span></span>
+                                                    </td>
+                                                    <td colspan="5">
+                                                        <span id="Label6" class="left"><input name="txtCityPermanent" type="text" id="txtBillingCityVillage" class="inp_field" size="20" /></span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0" class="datatable ">
+                                            <tr class="td_header_rounded">
+                                                <td class="left">&nbsp;</td>
+                                                <td class="center"><span><span id="RequestedLoadContractDemandResource">Applied Load Details</span></span></td>
+                                                <td class="right">&nbsp;</td>
+                                            </tr>
+                                        </table>
+                                        <table class="datatable BorderThin" id="RegistrationFirstTable" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr class="td_odd">
+                                                    <td width="30" class="label_holder"><span class="right"><span>  Connected Load [KW]:</span><span class="red">*</span></span></td>
+                                                    <td width="20">
+                                                        <input name="txtConnectionLoad" type="text" maxlength="6" id="txtConnectionLoad" class="inp_field" onkeypress="return validatealphanumeric(event);" tabindex="23" />
+                                                    </td>
+                                                    <td width="30" class="label_holder"><span class="right"><span>   Contract Demand [KVA] :</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtConnLoadKWKVA" onkeypress="return validatealphanumeric(event);" class="inp_field" maxlength="10" tabindex="24" /></td>
+                                                </tr>
+                                                <tr class="td_even">
+                                                    <td width="30" class="label_holder"><span class="right"><span> Purpose  of Supply:</span><span class="red">*</span></span></td>
+                                                    <td width="20">
+                                                        <input id="txtPurposeSupply" tabindex="25" />
+                                                    </td>
+                                                    <td>
+                                                        Supply Metering Equipment
+                                                    </td>
+                                                    <td width="48%" class="normal_link">
+                                                        &nbsp;
+                                                        <select name="ddlSupplyEquipment" id="ddlSupplyEquipment" class="select_field">
+                                                            <option value="1">Yes</option>
+                                                            <option value="2">No</option>
+                                                        </select>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0" class="datatable ">
+                                            <tr class="td_header_rounded">
+                                                <td class="left">&nbsp;</td>
+                                                <td class="center"><span><span id="Span1">Document</span></span></td>
+                                                <td class="right">&nbsp;</td>
+                                            </tr>
+                                        </table>
+                                        <table class="datatable BorderThin" id="Table2" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr class="td_odd">
+                                                    <td width="30" class="label_holder"><span class="right"><span>User Photo:</span><span class="red">*</span></span></td>
+                                                    <td width="20">
+                                                        <input id="txtUploadFile" type="file" onchange="return getUserPic(this);" /><br />
+                                                    </td>
+                                                    <td width="30" class="label_holder"><span class="right"><span>Signature:</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtSignature" type="file" onchange="return getSignPic(this);" /></td>
+
+                                                </tr>
+                                                <tr class="td_even">
+                                                    <td width="30" class="label_holder"><span class="right"><span> Proof Of Ownership:</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtOwnership" type="file" /></td>
+                                                    <td width="30" class="label_holder"><span class="right"><span> Proof Of Identity:</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtIdentityFile" type="file" /></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0" class="datatable ">
+                                            <tr class="td_header_rounded">
+                                                <td class="left">&nbsp;</td>
+                                                <td class="center"><span><span id="Span2">If Details of Connection on the same premise/property/other connections in the name of Applicant(Optional)</span></span></td>
+                                                <td class="right">&nbsp;</td>
+                                            </tr>
+                                        </table>
+                                        <table class="datatable BorderThin" id="Table3" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr class="td_odd">
+                                                    <td width="30" class="label_holder"><span class="right"><span>Account Holder:</span><span class="red">*</span></span></td>
+                                                    <td width="20">
+                                                        <input id="txtAccountHolder" tabindex="26" /><br />
+                                                    </td>
+                                                    <td width="30" class="label_holder"><span class="right"><span>Account Number:</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtAccountNumber" tabindex="27" /></td>
+                                                </tr>
+                                                <tr class="td_even">
+                                                    <td width="30" class="label_holder"><span class="right"><span> Address:</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtExisAccAddress" tabindex="28" /></td>
+                                                    <td width="30" class="label_holder"><span class="right"><span>Category:</span><span class="red">*</span></span></td>
+                                                    <td width="20"> <input id="txtCategory" tabindex="29" /></td>
+                                                </tr>
+                                                <tr class="td_even">
+                                                    <td width="30" class="label_holder"><span class="right"><span> Connected Load [KW]:</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtExistConnLoad" tabindex="30" /></td>
+                                                    <td width="30" class="label_holder"><span class="right"><span>Contract Demand [KVA]:</span><span class="red">*</span></span></td>
+                                                    <td width="20"><input id="txtExistContractDemand" tabindex="31" /></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+
+
+                            </table>
+
+
+
+
+                            <div class="datatable_holder_2">
+                                <table width="100%" border="0" cellpadding="0" cellspacing="0" class="datatable">
+                                    <tr>
+                                        <td colspan="3">
+                                            <h2>I/we make the following declaration; </h2>
+                                            <ul>
+                                                <li>The information provided in this application is true to my knowledge.</li>
+                                                <li>I/We agree to abide by all the Rules & Regulations of the Nigam & HERC.</li>
+                                                <li>I/We will deposit electricity dues and old dues if any , as per the applicable electricity tariff and other charges failing which the supply of electricity will be liable to be disconnected. </li>
+                                                <li>I/We will own the responsibility of security and safety of the meter, cut-out and the installation </li>
+                                                <li>I/We am/are the owner(s) / legal occupier of the premises in which supply of electricity is hereby requisitioned for which true copies of documents are submitted.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table width="100%" border="0" cellpadding="0" cellspacing="0" class="datatable">
+                                    <tr>
+                                        <td width="5">
+                                            <label class="right">
+                                                <input name="chkAgreementCondition" type="checkbox" id="chkAgreementCondition" />
+                                            </label>
+                                        </td>
+                                        <td width="280">
+                                            <h2><span id="TermsAndConditionResource">I/ we agree to the terms and conditions</span></h2>
+                                        </td>
+                                        <td width="55">
+                                            <h2><span id="PlaceResource">Place:</span>&nbsp;<span class="red">*</span></h2>
+                                        </td>
+                                        <!--<td>
+                                            <label class="left">
+                                                <input name="txtPlace" type="text" id="txtPlace" name="txtPlace" type="text" value="" class="inp_field" size="40" />
+                                            </label>
+                                        </td>-->
+                                    </tr>
+                                </table>
+                            </div>
+
+
+
+
+
+                    </td>
+                </tr>
+            </table>
+            <div class="button_holder">
+                <button id="SubmitButton" type="submit" onclick="return validateForm()">
+                    <em>
+                        <span id="btnSubmit">Submit</span>
+                    </em>
+                </button>
+            </div>
+            <div class="separator"></div>
+        </div>
+        </td>
+        </tr>
+        </table>
+
+    </div>	  <!-- Content Container end here -->
+    </div><div class="clear"></div>
+    <!-- wrapper ends here -->
+    <!-- this div to push footer bottom -->
+</body>
+</html>

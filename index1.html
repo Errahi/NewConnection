@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Department of Industries and Commerce</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="css/styled.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed" rel="stylesheet">
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+</head>
+
+<body>
+<div class="Dashboard container">
+<h1>EoDB – Usage Dashboard</h1>
+
+<div class="row">
+  <div class="col-xs-12">
+    <h3>Department of Industries and Commerce</h3>
+  </div>
+  <div class="col-xs-12">
+      <form method="post">
+        <div class="DP"> 
+        <div class="col-md-2 col-sm-2" style="position:relative; display: inline-table; padding-left:0px;">
+          <input type="text" style="" name="" value="" id="datepicker">
+            <span style="" class="calendar"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+          </div>
+        <span class="to">  to </span>
+            <div class="col-md-2 col-sm-2" style="position:relative; display: inline-table;">
+          <input type="text" name="" value="" id="datepicker2">
+            <span style="" class="calendar"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+        </div>
+          <input type="submit" class="btn btn-warning btn-sucess" value="Filter" />
+          <span class="margin-left:30px;"> ( Results between 01-04-2017 and 04-05-2017) </span> 
+        </div>
+      </form>
+  </div>
+</div>
+
+
+<div class="tab">
+  <button class="tablinks" onclick="openCity(event, 'Firm')" id="defaultOpen">Firm</button>
+  <button class="tablinks" onclick="openCity(event, 'Society')">Society</button>
+  <button class="tablinks" onclick="openCity(event, 'Boilers')">Boilers</button>
+</div>
+
+<div class="all-tabs">
+  <div id="Firm" class="tabcontent">
+      <div class="col-lg-12">
+              <div class="registration">
+              </div>
+
+              <div class="application">
+                <h6>Applications Received</h6>
+              </div>
+
+              <div class="approved">
+                  <h6>Approved</h6>
+              </div>
+
+              <div class="approved four">
+                  <h6>Pending</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="registration">
+                  <h6>Registration of Firm</h6>
+              </div>
+
+              <div class="application">
+                <span>100</span>
+              </div>
+
+              <div class="approved">
+                  <span>95</span>
+                  <span class="db-green">90</span>
+                  <span class="db-orage">5</span>
+              </div>
+
+              <div class="approved four">
+                  <span>5</span>
+                  <span class="db-green">3</span>
+                  <span class="db-orage">1</span>
+                  <span class="db-red">1</span>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="registration">
+                  <h6>Change of Name</h6>
+              </div>
+
+              <div class="application">
+                <span>125</span>
+              </div>
+
+              <div class="approved">
+                  <span>100</span>
+                  <span class="db-green">90</span>
+                  <span class="db-orage">10</span>
+              </div>
+
+              <div class="approved four">
+                  <span>25</span>
+                  <span class="db-green">20</span>
+                  <span class="db-orage">3</span>
+                  <span class="db-red">2</span>
+              </div>
+            </div>             
+  </div>
+
+  <div id="Society" class="tabcontent">
+      <div class="col-lg-12">
+              <div class="registration">
+              </div>
+
+              <div class="application">
+                <h6>Applications Received</h6>
+              </div>
+
+              <div class="approved">
+                  <h6>Approved</h6>
+              </div>
+
+              <div class="approved four">
+                  <h6>Pending</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="registration">
+                  <h6>Registration of Society</h6>
+              </div>
+
+              <div class="application">
+                <span>100</span>
+              </div>
+
+              <div class="approved">
+                  <span>95</span>
+                  <span class="db-green">90</span>
+                  <span class="db-orage">5</span>
+              </div>
+
+              <div class="approved four">
+                  <span>5</span>
+                  <span class="db-green">3</span>
+                  <span class="db-orage">1</span>
+                  <span class="db-red">1</span>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="registration">
+                  <h6>Change of Name</h6>
+              </div>
+
+              <div class="application">
+                <span>125</span>
+              </div>
+
+              <div class="approved">
+                  <span>100</span>
+                  <span class="db-green">90</span>
+                  <span class="db-orage">10</span>
+              </div>
+
+              <div class="approved four">
+                  <span>25</span>
+                  <span class="db-green">20</span>
+                  <span class="db-orage">3</span>
+                  <span class="db-red">2</span>
+              </div>
+            </div>
+  </div>
+
+
+  <div id="Boilers" class="tabcontent">
+    <div class="col-lg-12">
+              <div class="registration">
+              </div>
+
+              <div class="application">
+                <h6>Applications Received</h6>
+              </div>
+
+              <div class="approved">
+                  <h6>Approved</h6>
+              </div>
+
+              <div class="approved four">
+                  <h6>Pending</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="registration">
+                  <h6>Registration of Boilers</h6>
+              </div>
+
+              <div class="application">
+                <span>100</span>
+              </div>
+
+              <div class="approved">
+                  <span>95</span>
+                  <span class="db-green">90</span>
+                  <span class="db-orage">5</span>
+              </div>
+
+              <div class="approved four">
+                  <span>5</span>
+                  <span class="db-green">3</span>
+                  <span class="db-orage">1</span>
+                  <span class="db-red">1</span>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="registration">
+                  <h6>Change of Name</h6>
+              </div>
+
+              <div class="application">
+                <span>125</span>
+              </div>
+
+              <div class="approved">
+                  <span>100</span>
+                  <span class="db-green">90</span>
+                  <span class="db-orage">10</span>
+              </div>
+
+              <div class="approved four">
+                  <span>25</span>
+                  <span class="db-green">20</span>
+                  <span class="db-orage">3</span>
+                  <span class="db-red">2</span>
+              </div>
+            </div>
+  </div>
+</div>
+
+
+
+
+<!-- buttons -->
+<div class="row">
+      <div class="col-lg-12">
+        <div class="button-section">
+           <a href="#" class="db-blue">Legends</a>
+           <a href="#" class="db-skyblue">Total</a>
+           <a href="#" class="db-green">Within Time</a>
+           <a href="#" class="db-orage">Pending With Applicant</a>
+           <a href="#" class="db-red">Beyond time</a>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+function openCity(evt, cityName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+    document.getElementById(cityName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+
+// Get the element with id="defaultOpen" and click on it
+document.getElementById("defaultOpen").click();
+</script>
+
+<script>
+  $( function() {
+    $( "#datepicker" ).datepicker();
+  } );
+
+  $( function() {
+    $( "#datepicker2" ).datepicker();
+  } );
+  </script>
+
+</body>
+</html>
