@@ -1,0 +1,355 @@
+
+/* Style For Textbox */
+.txtBox{
+
+ height:14px;
+direction:ltr;
+
+ font-size:12px;
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+ color:#4d4c4c;
+ padding-left:10px;
+ padding-right:10px;
+ padding-left:15px;
+
+ }
+ .txtBox1
+ {
+
+ height:14px;
+direction:ltr;
+
+
+ font-size:12px;
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+ color:#4d4c4c;
+ padding-left:10px;
+ padding-right:10px;
+ padding-left:15px;
+ }
+  .modalBackground 
+{
+background-color: Gray;
+filter: alpha(opacity=70);
+opacity: 0.70;
+
+}
+.color
+{
+color:#E1E1E1
+}
+ 
+ /*.header
+ {
+	 font-size:14px;
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+ font-weight:600;
+color:#c93754;
+ }*/
+/*  .header1
+ {
+	 font-size:14px;
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+ font-weight:600;
+color:White; 
+ }*/
+  
+   .header
+ {
+	 font-size:12px;
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+ font-weight:600;
+color:#ffffff;
+ }
+/* Style For Label */
+.label{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#4d4c4c;
+direction:ltr;
+
+
+border:thin;
+border-bottom-color:#494f51;
+}
+
+/* Style For Combobox */
+.combo{
+ color:#4d4c4c;
+
+ font-size: 11px;
+ font-family: Verdana, Arial, Helvetica;
+ border: 1px solid #494f51;
+	height: 20px;
+}
+.button
+{
+	height:22px;
+	width:65px;
+ /*border:1px;
+border-color:#026c8f;
+color:#1687ad;*/
+}
+.image
+{
+background:url(images/girl image.jpg)	
+}
+.td
+{
+font : bold 10px verdana;
+background-color:#646464;
+
+color:White;
+
+}
+
+.td_1
+{
+font : bold 10px verdana;
+background-color:#6a7793;
+
+color:#000000;
+
+}
+
+/*.td
+{
+	background-position:left
+ border-bottom-width:thin;
+ border-bottom-color:#F7F6F4;
+border-bottom-style:groove;
+ border-left-width:thin;
+ border-left-color:#F7F6F4;
+ border-left-style:groove; 
+ border-right-width:thin;
+ border-right-color:#F7F6F4;
+border-right-style:groove; 
+ border-top-width:thin;
+ border-top-color:#F7F6F4;
+ border-top-style:groove;
+ background-color:#F7F6F4;
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+ font-weight:bold;
+ color:#c93754; 
+}*/
+ .table
+{
+	border-bottom-width: 1px;
+	border-bottom-color: #0080bc;
+	border-bottom-style: solid;
+	border-left-width: 1px;
+	border-left-color: #0080bc;
+	border-left-style: solid;
+	border-right-width: 1px;
+	border-right-color: #0080bc;
+	border-right-style: solid;
+	border-top-width: 1px;
+	border-top-color: #0080bc;
+	border-top-style: solid;
+}
+.tableHead
+{
+
+ border-top-width:1px;
+ border-top-color:#0080bc;
+ border-top-style:solid;
+ border-left-width:1px;
+ border-left-color:#0080bc;
+  border-left-style:solid;
+ border-right-width:1px;
+ border-right-color:#0080bc;
+border-right-style:solid;
+
+}
+.tdImage
+{
+	background:url(images/girl image.jpg);
+	background-repeat:no-repeat;
+	vertical-align:middle;
+	background-position:center
+	
+		
+}
+.tdImageStudentGroup
+{
+	background:url(images/group-students.gif);
+	background-repeat:no-repeat;
+	vertical-align:middle;
+	background-position:center
+	
+		
+}
+
+.tdFooter
+{
+ border-bottom-width:thin;
+ border-bottom-color:#c93754;
+  border-bottom-style:groove;
+}
+.tdHeader
+{
+ border-top-width:thin;
+ border-top-color:#c93754;
+  border-top-style:groove;
+}
+	.tableBottom
+{
+
+ border-left-width:1px;
+ border-left-color:#0080bc;
+  border-left-style:solid;
+ border-right-width:1px;
+ border-right-color:#0080bc;
+border-right-style:solid;
+	 border-bottom-width:1px;
+ border-bottom-color:#0080bc;
+  border-bottom-style:solid;
+}
+.onlytable
+{
+	border:1px solid black;
+}
+ TABLE.grdlabel {
+	        BACKGROUND-COLOR: #ece9d8;
+	        border:1px solid #2d3c01;
+	margin-left: 5px;
+}
+        TABLE.grdlabel TR {
+	        BACKGROUND-COLOR: #ffffff;
+	       Color:#000000;
+        }
+        TABLE.grdlabel TH {
+	        BACKGROUND-COLOR: #f26970;
+	        PADDING:4px;
+	         font:bold 10px verdana;
+	        color:White;
+	        border:0px;
+        }
+        
+         TABLE.grdlabel TH a {
+	        BACKGROUND-COLOR: #2d3c01;
+	        PADDING:4px;
+	         font:bold 10px verdana;
+	        color:White;
+	        border:0px;
+        }
+        TABLE.grdlabel TD {
+	        PADDING:4px;
+	        font:10px verdana;
+	        Color:#000000;
+	        border:0px;
+	        
+	        
+	         
+        }
+        
+         TABLE.grdlabel a {
+	        PADDING:4px;
+	        font:10px verdana;
+	     Color:#0f30ec;
+	        
+	      
+	         
+        }
+        
+         TABLE.grdlabel a:hover
+         {
+			color:#bcb176;
+         }
+         TABLE.grdlabel  TR.alternate
+         {
+       color: black;
+       background-color:#ece9d8;
+ 
+           }
+          TABLE.grdlabel TR.footerrow
+         {
+      
+        BACKGROUND-COLOR: #fba54f;
+       
+          }
+          .Align
+          {
+			text-align:left;
+
+		
+          }
+          
+          
+          
+          TABLE.grdlabel2 {
+	        BACKGROUND-COLOR: #ece9d8;
+	        border:1px solid #2d3c01;
+	 
+	        
+	        
+        }
+        TABLE.grdlabel2 TR {
+	        BACKGROUND-COLOR: #ffffff;
+	       Color:#000000;
+        }
+        TABLE.grdlabel2 TH {
+	        BACKGROUND-COLOR: #f26970;
+	        PADDING:4px;
+	         font:bold 10px verdana;
+	        color:White;
+	        border:0px;
+        }
+        
+         TABLE.grdlabel2 TH a {
+	        BACKGROUND-COLOR: #2d3c01;
+	        PADDING:4px;
+	         font:bold 10px verdana;
+	        color:White;
+	        border:0px;
+        }
+        TABLE.grdlabel2 TD {
+	        PADDING:2px;
+	        font:11px verdana;
+	        Color:#000000;
+	        border:1px;
+	        
+	        
+	         
+        }
+        
+         TABLE.grdlabel2 a {
+	        PADDING:4px;
+	        font:10px verdana;
+	     Color:#0f30ec;
+	        
+	      
+	         
+        }
+        
+         TABLE.grdlabel2 a:hover
+         {
+			color:#bcb176;
+         }
+         TABLE.grdlabel2  TR.alternate
+         {
+       color: black;
+       background-color:#ece9d8;
+ 
+           }
+        
+          .Align
+          {
+			text-align:left;
+
+		
+          }
+          #txtMode
+          {
+			visibility:hidden;
+          }
+          #txtModeNMod
+          {
+			visibility:hidden;
+          }
+          #txtcheck
+          {
+			visibility:hidden;
+          }
+          
+          

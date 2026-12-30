@@ -1,0 +1,39 @@
+﻿#wrapper
+{
+	width:800px;
+	height:800px;
+	display:block;
+	float:left;
+}
+
+
+
+.header
+{
+	width:800px;
+	height:200px;
+	display:block;
+	float:left;
+}
+.right
+{
+	margin-top:15px;
+	width:300px;
+	height:200px;
+	display:block;
+	float:right;
+}
+.left
+{
+	width:500px;
+	height:200px;
+	display:block;
+	float:left;
+}
+.modalBackground 
+{
+background-color: Gray;
+filter: alpha(opacity=70);
+opacity: 0.70;
+
+}

@@ -1,0 +1,63 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="Site" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+       <meta name="description" content="This is page-header (.page-header &gt; h1)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--basic styles-->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="themes/font-awesome/css/font-awesome.min.css" />
+    <!--[if IE 7]>
+		  <link rel="stylesheet" href="themes/font-awesome/css/font-awesome-ie7.min.css" />
+		<![endif]-->
+    <!--page specific plugin styles-->
+    <link rel="stylesheet" href="themes/css/prettify.css" />
+    <!--fonts-->
+    <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:400,300" />
+    <!--ace styles-->
+    <link rel="stylesheet" href="themes/css/w8.min.css" />
+    <link rel="stylesheet" href="themes/css/w8-responsive.min.css" />
+    <link rel="stylesheet" href="themes/css/w8-skins.min.css" />
+
+</head>
+<body>
+    <form id="form1" runat="server">
+     <asp:ScriptManager ID="ScriptManager1" AsyncPostBackTimeout="5600000" runat="server">
+    </asp:ScriptManager>
+     <div class="navbar navbar-inverse">
+        <div class="navbar-inner">
+            <div class="container-fluid">
+                <a href="javascript:void(0);" class="brand"><small><i class="icon-unlock-alt"></i>Uttar
+                    Haryana Bijli Vitran Nigam </small></a>
+                <!--/.brand-->
+                <asp:HiddenField ID="hdnLoginid" runat="server" ClientIDMode="Static" />
+                <ul class="nav ace-nav pull-right">
+                    <li class="light-blue user-profile"><a data-toggle="dropdown" href="javascript:void(0);"
+                        class="user-menu dropdown-toggle">
+                        <img class="nav-user-photo" src="themes/images/user.png" alt="Jason's Photo" />
+                        <span id="user_info"><small>Welcome </small>
+                            
+                        </span><i class="icon-caret-down"></i></a>                       
+                    </li>
+                </ul>
+                <!--/.w8-nav-->
+            </div>
+            <!--/.container-fluid-->
+        </div>
+        <!--/.navbar-inner-->
+    </div>
+    <div style="width:95%;margin-left:auto;margin-right:auto;" >
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+    </div>
+    </form>
+</body>
+</html>
