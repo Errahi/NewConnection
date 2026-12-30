@@ -1,0 +1,129 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data.SqlClient;
+using System.Data;
+using System.Configuration;
+using ClosedXML;
+using ClosedXML.Excel;
+using System.IO;
+
+public partial class ReportPending : System.Web.UI.Page
+{
+   static string Databasename = ConfigurationManager.ConnectionStrings["cnnew"].ToString();
+    SqlConnection con = new SqlConnection(Databasename);
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        
+    }
+    public void BindData()
+    {
+        try
+        {
+            con.Open();
+            string fromdate1 = txtFromDate.Text;
+            DateTime fromDate = DateTime.ParseExact(fromdate1, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+            string todate1 = txtFromDate.Text;
+            DateTime ToDate = DateTime.ParseExact(todate1, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+
+            SqlCommand cmd = new SqlCommand("RptPHEDPendingAbstract", con);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@ReportType", 1);
+            cmd.Parameters.AddWithValue("@fromDate", fromDate);
+            cmd.Parameters.AddWithValue("@toDate", ToDate);
+            cmd.ExecuteNonQuery();
+            SqlDataReader reader = cmd.ExecuteReader();
+
+
+            DataTable dt = new DataTable();
+            dt.Load(reader);
+            if (dt.Rows.Count > 0)
+            {
+                grdView.DataSource = dt;
+                grdView.DataBind();
+
+            }
+            con.Close();
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+
+    protected void btnsubmit_Click(object sender, EventArgs e)
+    {
+       
+            BindData();
+        
+    }
+    //public DataTable getData()
+    //{
+    //    //Creating DataTable  
+    //    DataTable dt = new DataTable();
+    //    //Setiing Table Name  
+    //    dt.TableName = "RptPHEDPendingAbstract";
+    //    //Add Columns  
+    //    //dt.Columns.Add("ID", typeof(int));
+    //    //dt.Columns.Add("Name", typeof(string));
+    //    //dt.Columns.Add("City", typeof(string));
+    //    ////Add Rows in DataTable  
+    //    //dt.Rows.Add(1, "Anoop Kumar Sharma", "Delhi");
+    //    //dt.Rows.Add(2, "Andrew", "U.P.");
+    //    dt.AcceptChanges();
+    //    return dt;
+    //}
+    //public void ExportDataTableToExcel()
+    //{
+    //    DataTable dataTable = getData();
+
+    //    XLWorkbook workbook = new XLWorkbook();
+    //    // Add worksheet with data
+    //    var worksheet = workbook.Worksheets.Add(dataTable, "Sheet1");
+
+    //    // Formattings Sheet
+    //    worksheet.Table(0).Theme = XLTableTheme.TableStyleLight20;
+    //    worksheet.Row(1).Style.Font.Bold = true;
+    //    worksheet.SheetView.FreezeRows(1);
+    //    worksheet.Columns().AdjustToContents(10.0, 50.0);
+
+    //    // Convert workbook into stream to download
+    //    var stream = new MemoryStream();
+    //    workbook.SaveAs(stream);
+
+    //    // Download ExcelFile from Bynary Data
+    //    HttpContext.Current.Response.Clear();
+    //    HttpContext.Current.Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    //    HttpContext.Current.Response.AddHeader("content-disposition", "attachment; filename=ReportPendingDetails.xlsx");
+    //    HttpContext.Current.Response.BinaryWrite(stream.ToArray());
+
+    //    HttpContext.Current.Response.Flush();
+    //    HttpContext.Current.Response.SuppressContent = true;
+    //    HttpContext.Current.ApplicationInstance.CompleteRequest();
+    //}
+
+    protected void btnexportexcel_Click(object sender, EventArgs e)
+    {
+        //ExportDataTableToExcel();
+        if (grdView.Visible)
+        {
+            Response.AddHeader("content-disposition", "attachment; filename=ReportPendingDetails.xls");
+            Response.ContentType = "application/excel";
+            StringWriter sWriter = new StringWriter();
+            HtmlTextWriter hTextWriter = new HtmlTextWriter(sWriter);
+            grdView.RenderControl(hTextWriter);
+            Response.Write(sWriter.ToString());
+            Response.End();
+        }
+        else
+        {
+            Response.Write("<Script>alert('First data should be displayed.')</script>");
+        }
+    }
+    public override void VerifyRenderingInServerForm(Control control)
+    {
+    }
+}
