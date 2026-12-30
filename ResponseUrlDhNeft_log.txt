@@ -1,0 +1,1847 @@
+﻿
+
+***************7/6/2023 4:30:01 PM**********************************
+20230706115406125|2531251|1|ID:2531251 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T33-621-37|07/06/2023 16:29
+
+***************8/4/2023 10:02:30 AM**********************************
+20230803160535955|2579776|1|ID:2579776 Dear Consumer, Payment of Rs 17500.00 was AUTHORIZED by your Bank|17500.00|1|G21-823-36|08/04/2023 09:52
+
+***************8/7/2023 11:02:36 AM**********************************
+
+***************8/7/2023 11:04:24 AM**********************************
+
+***************8/7/2023 2:00:05 PM**********************************
+
+***************8/7/2023 2:00:05 PM**********************************
+
+***************8/7/2023 2:00:05 PM**********************************
+
+***************8/7/2023 2:08:37 PM**********************************
+
+***************8/7/2023 2:24:48 PM**********************************
+
+***************8/7/2023 2:25:25 PM**********************************
+
+***************8/7/2023 2:25:50 PM**********************************
+
+***************8/7/2023 2:26:10 PM**********************************
+
+***************8/7/2023 2:27:07 PM**********************************
+
+***************8/7/2023 2:27:40 PM**********************************
+
+***************8/7/2023 2:28:15 PM**********************************
+
+***************8/7/2023 3:25:26 PM**********************************
+_registraion__applicationnumber System.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2522797).
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Microsoft.ApplicationBlocks.Data.SqlHelper.ExecuteDataset(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters)
+   at ResponseUrlDhNeft.BillDeskResponse() in d:\NewconnectionDH\Applicationform\ResponseUrlDhNeft.aspx.cs:line 350
+ClientConnectionId:ae44ded0-6d33-47f2-856a-078189d9ba61
+Error Number:2601,State:1,Class:14
+
+***************8/7/2023 3:25:26 PM**********************************
+
+***************8/7/2023 3:25:26 PM**********************************
+_registraion__applicationnumber System.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2518393).
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Microsoft.ApplicationBlocks.Data.SqlHelper.ExecuteDataset(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters)
+   at ResponseUrlDhNeft.BillDeskResponse() in d:\NewconnectionDH\Applicationform\ResponseUrlDhNeft.aspx.cs:line 350
+ClientConnectionId:ae44ded0-6d33-47f2-856a-078189d9ba61
+Error Number:2601,State:1,Class:14
+
+***************8/7/2023 3:25:26 PM**********************************
+
+***************8/7/2023 3:25:40 PM**********************************
+_registraion__applicationnumber 
+
+***************8/7/2023 3:25:40 PM**********************************
+
+***************8/7/2023 3:25:41 PM**********************************
+_registraion__applicationnumber 
+
+***************8/7/2023 3:25:41 PM**********************************
+
+***************8/7/2023 3:25:41 PM**********************************
+_registraion__applicationnumber 
+
+***************8/7/2023 3:25:41 PM**********************************
+
+***************8/7/2023 3:25:41 PM**********************************
+_registraion__applicationnumber System.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2584590).
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Microsoft.ApplicationBlocks.Data.SqlHelper.ExecuteDataset(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters)
+   at ResponseUrlDhNeft.BillDeskResponse() in d:\NewconnectionDH\Applicationform\ResponseUrlDhNeft.aspx.cs:line 350
+ClientConnectionId:49853a0c-c257-4ef7-92f7-81696a7247c8
+Error Number:2601,State:1,Class:14
+
+***************8/7/2023 3:25:41 PM**********************************
+
+***************8/7/2023 4:00:06 PM**********************************
+_registraion__applicationnumber 
+
+***************8/7/2023 4:00:06 PM**********************************
+
+****BLANK*********8/7/2023 5:31:36 PM**********************************
+
+****BLANK*********8/7/2023 5:35:35 PM**********************************
+
+****BLANK*********8/7/2023 5:48:50 PM**********************************
+
+***************8/7/2023 6:00:05 PM**********************************
+20230804135457271|2581829|1|ID:2581829 Dear Consumer, Payment of Rs 102500.00 was AUTHORIZED by your Bank|102500.00|1|B22-823-27|08/07/2023 18:00
+
+***************8/7/2023 6:00:06 PM**********************************
+20230804135457271_registraion B22-823-27_applicationnumber System.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2581829).
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Microsoft.ApplicationBlocks.Data.SqlHelper.ExecuteDataset(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters)
+   at ResponseUrlDhNeft.BillDeskResponse()
+ClientConnectionId:67f62e9f-c2b3-4d3c-94ad-2869ce171aaa
+Error Number:2601,State:1,Class:14
+
+***************8/7/2023 6:00:06 PM**********************************
+20230807153857461|2587324|1|ID:2587324 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|H22-119-447|08/07/2023 18:00
+
+***************8/7/2023 6:00:06 PM**********************************
+20230807153857461_registraion H22-119-447_applicationnumber System.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2587324).
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Microsoft.ApplicationBlocks.Data.SqlHelper.ExecuteDataset(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters)
+   at ResponseUrlDhNeft.BillDeskResponse()
+ClientConnectionId:67f62e9f-c2b3-4d3c-94ad-2869ce171aaa
+Error Number:2601,State:1,Class:14
+
+***************8/7/2023 8:00:19 PM**********************************
+20230807160004095|2587393|1|ID:2587393 Dear Consumer, Payment of Rs 116216.00 was AUTHORIZED by your Bank|116216.00|3|F43-1218-712|08/07/2023 20:00
+
+***************8/7/2023 8:00:19 PM**********************************
+20230807160004095_registraion F43-1218-712_applicationnumber 
+
+***************8/8/2023 12:00:50 PM**********************************
+20230807143814440|2587096|1|ID:2587096 Dear Consumer, Payment of Rs 1050391.00 was AUTHORIZED by your Bank|1050391.00|3|G21-722-255|08/08/2023 12:00
+
+***************8/8/2023 2:00:06 PM**********************************
+20230807121802996|2586400|1|ID:2586400 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-87|08/08/2023 14:00
+
+***************8/8/2023 4:00:05 PM**********************************
+20230804164108621|2582464|1|ID:2582464 Dear Consumer, Payment of Rs 102500.00 was AUTHORIZED by your Bank|102500.00|1|F42-823-38|08/08/2023 16:00
+
+***************8/8/2023 6:00:05 PM**********************************
+20230808144215014|2590300|1|ID:2590300 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-721-328|08/08/2023 18:00
+
+***************8/8/2023 8:00:04 PM**********************************
+20230802152456614|2576957|1|ID:2576957 Dear Consumer, Payment of Rs 59525.00 was AUTHORIZED by your Bank|59525.00|1|T13-823-7|08/08/2023 20:00
+
+***************8/8/2023 10:00:09 PM**********************************
+20230808154311582|2590543|1|ID:2590543 Dear Consumer, Payment of Rs 176000.00 was AUTHORIZED by your Bank|176000.00|3|T23-723-3|08/08/2023 22:00
+
+***************8/9/2023 12:00:07 PM**********************************
+20230808092846372|2588646|1|ID:2588646 Dear Consumer, Payment of Rs 268264.00 was AUTHORIZED by your Bank|268264.00|3|B21-1218-651|08/09/2023 12:00
+
+***************8/9/2023 2:03:16 PM**********************************
+20230808154505772|2590555|1|ID:2590555 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1021-67|08/09/2023 14:03
+
+***************8/9/2023 4:00:05 PM**********************************
+20230809105339742|2592170|1|ID:2592170 Dear Consumer, Payment of Rs 199660.00 was AUTHORIZED by your Bank|199660.00|3|R36-821-134|08/09/2023 16:00
+
+***************8/10/2023 2:44:53 PM**********************************
+20230808114212663|2589312|1|ID:2589312 Dear Consumer, Payment of Rs 24125.00 was AUTHORIZED by your Bank|24125.00|1|H51-823-188|08/10/2023 14:44
+
+***************8/10/2023 2:44:53 PM**********************************
+20230808114212663_registraion H51-823-188_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589312).
+The statement has been terminated.
+
+***************8/10/2023 2:45:08 PM**********************************
+20230808111641249|2589149|1|ID:2589149 Dear Consumer, Payment of Rs 6075.00 was AUTHORIZED by your Bank|6075.00|1|H52-823-706|08/10/2023 14:45
+
+***************8/10/2023 2:45:09 PM**********************************
+20230808111641249_registraion H52-823-706_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589149).
+The statement has been terminated.
+
+***************8/10/2023 2:45:24 PM**********************************
+20230808113655672|2589284|1|ID:2589284 Dear Consumer, Payment of Rs 16200.00 was AUTHORIZED by your Bank|16200.00|1|H51-823-187|08/10/2023 14:45
+
+***************8/10/2023 2:45:24 PM**********************************
+20230808113655672_registraion H51-823-187_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589284).
+The statement has been terminated.
+
+***************8/10/2023 2:45:39 PM**********************************
+20230809124639746|2592851|1|ID:2592851 Dear Consumer, Payment of Rs 194208.00 was AUTHORIZED by your Bank|194208.00|3|N26-1121-1|08/10/2023 14:45
+
+***************8/10/2023 2:45:39 PM**********************************
+20230809124639746_registraion N26-1121-1_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2592851).
+The statement has been terminated.
+
+***************8/10/2023 2:45:54 PM**********************************
+20230808114527716|2589333|1|ID:2589333 Dear Consumer, Payment of Rs 136077.00 was AUTHORIZED by your Bank|136077.00|3|F42-1218-853|08/10/2023 14:45
+
+***************8/10/2023 2:45:54 PM**********************************
+20230808114527716_registraion F42-1218-853_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589333).
+The statement has been terminated.
+
+***************8/10/2023 2:46:09 PM**********************************
+20230808114427971|2589326|1|ID:2589326 Dear Consumer, Payment of Rs 126072.00 was AUTHORIZED by your Bank|126072.00|3|F42-1218-840|08/10/2023 14:46
+
+***************8/10/2023 2:46:09 PM**********************************
+20230808114427971_registraion F42-1218-840_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589326).
+The statement has been terminated.
+
+***************8/10/2023 2:46:24 PM**********************************
+20230808143150397|2590244|1|ID:2590244 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-11|08/10/2023 14:46
+
+***************8/10/2023 2:46:24 PM**********************************
+20230808143150397_registraion T23-1221-11_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2590244).
+The statement has been terminated.
+
+***************8/10/2023 2:46:40 PM**********************************
+20230807150214790|2587193|1|ID:2587193 Dear Consumer, Payment of Rs 208698.00 was AUTHORIZED by your Bank|208698.00|3|B21-1218-378|08/10/2023 14:46
+
+***************8/10/2023 2:46:40 PM**********************************
+20230807150214790_registraion B21-1218-378_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2587193).
+The statement has been terminated.
+
+***************8/10/2023 2:46:55 PM**********************************
+20230809131125122|2593023|1|ID:2593023 Dear Consumer, Payment of Rs 212495.00 was AUTHORIZED by your Bank|212495.00|3|J34-1218-317|08/10/2023 14:46
+
+***************8/10/2023 2:46:55 PM**********************************
+20230809131125122_registraion J34-1218-317_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2593023).
+The statement has been terminated.
+
+***************8/10/2023 2:47:10 PM**********************************
+20230809111019461|2592261|1|ID:2592261 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-213|08/10/2023 14:47
+
+***************8/10/2023 2:47:10 PM**********************************
+20230809111019461_registraion T23-1121-213_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2592261).
+The statement has been terminated.
+
+***************8/10/2023 2:47:25 PM**********************************
+20230809160544785|2593915|1|ID:2593915 Dear Consumer, Payment of Rs 455100.00 was AUTHORIZED by your Bank|455100.00|1|G28-823-95|08/10/2023 14:47
+
+***************8/10/2023 2:47:25 PM**********************************
+20230809160544785_registraion G28-823-95_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2593915).
+The statement has been terminated.
+
+***************8/10/2023 2:47:40 PM**********************************
+20230808110346534|2589088|1|ID:2589088 Dear Consumer, Payment of Rs 135137.00 was AUTHORIZED by your Bank|135137.00|3|J32-218-560|08/10/2023 14:47
+
+***************8/10/2023 6:00:07 PM**********************************
+20230808111641249|2589149|1|ID:2589149 Dear Consumer, Payment of Rs 6075.00 was AUTHORIZED by your Bank|6075.00|1|H52-823-706|08/10/2023 18:00
+
+***************8/10/2023 6:00:07 PM**********************************
+20230808111641249_registraion H52-823-706_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589149).
+The statement has been terminated.
+
+***************8/10/2023 6:00:08 PM**********************************
+20230808113655672|2589284|1|ID:2589284 Dear Consumer, Payment of Rs 16200.00 was AUTHORIZED by your Bank|16200.00|1|H51-823-187|08/10/2023 18:00
+
+***************8/10/2023 6:00:08 PM**********************************
+20230808113655672_registraion H51-823-187_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589284).
+The statement has been terminated.
+
+***************8/10/2023 6:00:09 PM**********************************
+20230809124639746|2592851|1|ID:2592851 Dear Consumer, Payment of Rs 194208.00 was AUTHORIZED by your Bank|194208.00|3|N26-1121-1|08/10/2023 18:00
+
+***************8/10/2023 6:00:09 PM**********************************
+20230809124639746_registraion N26-1121-1_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2592851).
+The statement has been terminated.
+
+***************8/10/2023 6:00:10 PM**********************************
+20230808114527716|2589333|1|ID:2589333 Dear Consumer, Payment of Rs 136077.00 was AUTHORIZED by your Bank|136077.00|3|F42-1218-853|08/10/2023 18:00
+
+***************8/10/2023 6:00:10 PM**********************************
+20230808114527716_registraion F42-1218-853_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589333).
+The statement has been terminated.
+
+***************8/10/2023 6:00:11 PM**********************************
+20230808114427971|2589326|1|ID:2589326 Dear Consumer, Payment of Rs 126072.00 was AUTHORIZED by your Bank|126072.00|3|F42-1218-840|08/10/2023 18:00
+
+***************8/10/2023 6:00:11 PM**********************************
+20230808114427971_registraion F42-1218-840_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589326).
+The statement has been terminated.
+
+***************8/10/2023 6:00:11 PM**********************************
+20230808143150397|2590244|1|ID:2590244 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-11|08/10/2023 18:00
+
+***************8/10/2023 6:00:11 PM**********************************
+20230808143150397_registraion T23-1221-11_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2590244).
+The statement has been terminated.
+
+***************8/10/2023 6:00:11 PM**********************************
+20230809131125122|2593023|1|ID:2593023 Dear Consumer, Payment of Rs 212495.00 was AUTHORIZED by your Bank|212495.00|3|J34-1218-317|08/10/2023 18:00
+
+***************8/10/2023 6:00:11 PM**********************************
+20230809131125122_registraion J34-1218-317_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2593023).
+The statement has been terminated.
+
+***************8/10/2023 6:00:11 PM**********************************
+20230810152652419|2605674|1|ID:2605674 Dear Consumer, Payment of Rs 143598.00 was AUTHORIZED by your Bank|143598.00|3|N26-519-3|08/10/2023 18:00
+
+***************8/10/2023 6:00:11 PM**********************************
+20230810152652419_registraion N26-519-3_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2605674).
+The statement has been terminated.
+
+***************8/10/2023 6:00:11 PM**********************************
+20230809150602131|2593645|1|ID:2593645 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-921-4|08/10/2023 18:00
+
+***************8/10/2023 6:00:11 PM**********************************
+20230809150602131_registraion T23-921-4_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2593645).
+The statement has been terminated.
+
+***************8/10/2023 8:00:08 PM**********************************
+20230810165715766|2606173|1|ID:2606173 Dear Consumer, Payment of Rs 50450.00 was AUTHORIZED by your Bank|50450.00|1|N21-823-194|08/10/2023 20:00
+
+***************8/10/2023 10:00:06 PM**********************************
+20230807160335715|2587403|1|ID:2587403 Dear Consumer, Payment of Rs 104315.00 was AUTHORIZED by your Bank|104315.00|1|G22-823-106|08/10/2023 22:00
+
+***************8/11/2023 12:00:05 AM**********************************
+20230807164442832|2587593|1|ID:2587593 Dear Consumer, Payment of Rs 61355.00 was AUTHORIZED by your Bank|61355.00|1|G22-823-108|08/11/2023 00:00
+
+***************8/11/2023 2:00:15 AM**********************************
+20230809193920356|2594699|1|ID:2594699 Dear Consumer, Payment of Rs 402500.00 was AUTHORIZED by your Bank|402500.00|1|G12-823-123|08/11/2023 02:00
+
+***************8/11/2023 12:00:07 PM**********************************
+20230810204500869|2607355|1|ID:2607355 Dear Consumer, Payment of Rs 174172.00 was AUTHORIZED by your Bank|174172.00|3|N26-1221-11|08/11/2023 12:00
+
+***************8/11/2023 2:00:05 PM**********************************
+20230811102331290|2608308|1|ID:2608308 Dear Consumer, Payment of Rs 148280.00 was AUTHORIZED by your Bank|148280.00|3|H22-1218-1301|08/11/2023 14:00
+
+***************8/11/2023 4:00:05 PM**********************************
+20230811104452032|2608454|1|ID:2608454 Dear Consumer, Payment of Rs 148301.00 was AUTHORIZED by your Bank|148301.00|3|R34-620-249|08/11/2023 16:00
+
+***************8/11/2023 4:00:05 PM**********************************
+20230809135701313|2593327|1|ID:2593327 Dear Consumer, Payment of Rs 1460732.00 was AUTHORIZED by your Bank|1460732.00|3|F19-623-207|08/11/2023 16:00
+
+***************8/11/2023 6:00:06 PM**********************************
+20230810185441110|2606921|1|ID:2606921 Dear Consumer, Payment of Rs 151100.00 was AUTHORIZED by your Bank|151100.00|1|N15-823-108|08/11/2023 18:00
+
+***************8/11/2023 6:00:06 PM**********************************
+20230810185441110_registraion N15-823-108_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2606921).
+The statement has been terminated.
+
+***************8/11/2023 6:00:06 PM**********************************
+20230811112126769|2608689|1|ID:2608689 Dear Consumer, Payment of Rs 47425.00 was AUTHORIZED by your Bank|47425.00|1|H32-823-149|08/11/2023 18:00
+
+***************8/11/2023 6:00:07 PM**********************************
+20230811112126769_registraion H32-823-149_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2608689).
+The statement has been terminated.
+
+***************8/11/2023 6:00:07 PM**********************************
+20230808114407216|2589322|1|ID:2589322 Dear Consumer, Payment of Rs 44350.00 was AUTHORIZED by your Bank|44350.00|1|F37-823-37|08/11/2023 18:00
+
+***************8/11/2023 6:00:07 PM**********************************
+20230808114407216_registraion F37-823-37_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2589322).
+The statement has been terminated.
+
+***************8/11/2023 6:00:07 PM**********************************
+20230809153255779|2593768|1|ID:2593768 Dear Consumer, Payment of Rs 170422.00 was AUTHORIZED by your Bank|170422.00|3|N26-221-2|08/11/2023 18:00
+
+***************8/11/2023 6:00:07 PM**********************************
+20230809153255779_registraion N26-221-2_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2593768).
+The statement has been terminated.
+
+***************8/11/2023 6:00:07 PM**********************************
+20230809172050064|2594232|1|ID:2594232 Dear Consumer, Payment of Rs 148662.00 was AUTHORIZED by your Bank|148662.00|3|N26-319-3|08/11/2023 18:00
+
+***************8/11/2023 6:00:07 PM**********************************
+20230809172050064_registraion N26-319-3_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2594232).
+The statement has been terminated.
+
+***************8/11/2023 6:00:07 PM**********************************
+20230811104353861|2608444|1|ID:2608444 Dear Consumer, Payment of Rs 492000.00 was AUTHORIZED by your Bank|492000.00|1|H51-823-257|08/11/2023 18:00
+
+***************8/11/2023 6:00:07 PM**********************************
+20230811104353861_registraion H51-823-257_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2608444).
+The statement has been terminated.
+
+***************8/11/2023 6:00:07 PM**********************************
+20230810191822399|2607019|1|ID:2607019 Dear Consumer, Payment of Rs 194000.00 was AUTHORIZED by your Bank|194000.00|3|T24-723-27|08/11/2023 18:00
+
+***************8/11/2023 6:00:07 PM**********************************
+20230810191822399_registraion T24-723-27_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2607019).
+The statement has been terminated.
+
+***************8/11/2023 6:00:07 PM**********************************
+20230807161456229|2587454|1|ID:2587454 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|T12-823-83|08/11/2023 18:00
+
+***************8/11/2023 8:00:07 PM**********************************
+20230808213702471|2591507|1|ID:2591507 Dear Consumer, Payment of Rs 47875.00 was AUTHORIZED by your Bank|47875.00|1|R42-823-123|08/11/2023 20:00
+
+***************8/11/2023 8:00:12 PM**********************************
+20230805175719854|2584374|1|ID:2584374 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-155|08/11/2023 20:00
+
+***************8/11/2023 8:00:13 PM**********************************
+20230805190347714|2584526|1|ID:2584526 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-172|08/11/2023 20:00
+
+***************8/11/2023 10:00:05 PM**********************************
+20230811105710835|2608538|1|ID:2608538 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|G28-823-126|08/11/2023 22:00
+
+***************8/12/2023 12:00:06 AM**********************************
+20230808213958251|2591514|1|ID:2591514 Dear Consumer, Payment of Rs 1250.00 was AUTHORIZED by your Bank|1250.00|1|R42-823-125|08/12/2023 00:00
+
+***************8/12/2023 2:00:16 AM**********************************
+20230809121812642|2592676|1|ID:2592676 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|G14-823-133|08/12/2023 02:00
+
+***************8/12/2023 6:00:05 AM**********************************
+20230809121632335|2592666|1|ID:2592666 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|G31-823-146|08/12/2023 06:00
+
+***************8/12/2023 6:00:06 AM**********************************
+20230805182734883|2584457|1|ID:2584457 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-163|08/12/2023 06:00
+
+***************8/12/2023 8:00:05 AM**********************************
+20230808213838646|2591512|1|ID:2591512 Dear Consumer, Payment of Rs 1250.00 was AUTHORIZED by your Bank|1250.00|1|R42-823-124|08/12/2023 08:00
+
+***************8/12/2023 10:00:10 AM**********************************
+20230811143205172|2610009|1|ID:2610009 Dear Consumer, Payment of Rs 25625.00 was AUTHORIZED by your Bank|25625.00|1|F35-823-115|08/12/2023 10:00
+
+***************8/12/2023 10:00:11 AM**********************************
+20230805184903013|2584498|1|ID:2584498 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-169|08/12/2023 10:00
+
+***************8/12/2023 12:00:05 PM**********************************
+20230811152525295|2610290|1|ID:2610290 Dear Consumer, Payment of Rs 154125.00 was AUTHORIZED by your Bank|154125.00|1|G26-823-117|08/12/2023 12:00
+
+***************8/12/2023 2:00:05 PM**********************************
+20230811104108557|2608426|1|ID:2608426 Dear Consumer, Payment of Rs 1490750.00 was AUTHORIZED by your Bank|1490750.00|1|G22-823-107|08/12/2023 14:00
+
+***************8/12/2023 4:00:06 PM**********************************
+20230811165311935|2610755|1|ID:2610755 Dear Consumer, Payment of Rs 218262.00 was AUTHORIZED by your Bank|218262.00|3|R43-723-298|08/12/2023 16:00
+
+***************8/12/2023 6:00:06 PM**********************************
+20230805172640354|2584301|1|ID:2584301 Dear Consumer, Payment of Rs 1875.00 was AUTHORIZED by your Bank|1875.00|1|J32-823-149|08/12/2023 18:00
+
+***************8/12/2023 8:00:07 PM**********************************
+20230805173233621|2584312|1|ID:2584312 Dear Consumer, Payment of Rs 1875.00 was AUTHORIZED by your Bank|1875.00|1|J32-823-150|08/12/2023 20:00
+
+***************8/12/2023 10:00:05 PM**********************************
+20230805181610829|2584421|1|ID:2584421 Dear Consumer, Payment of Rs 750.00 was AUTHORIZED by your Bank|750.00|1|J32-823-160|08/12/2023 22:00
+
+***************8/13/2023 12:00:05 AM**********************************
+20230805173820204|2584331|1|ID:2584331 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-152|08/13/2023 00:00
+
+***************8/13/2023 2:00:14 AM**********************************
+20230805184519602|2584492|1|ID:2584492 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-168|08/13/2023 02:00
+
+***************8/13/2023 4:00:05 AM**********************************
+20230805185650399|2584517|1|ID:2584517 Dear Consumer, Payment of Rs 750.00 was AUTHORIZED by your Bank|750.00|1|J32-823-171|08/13/2023 04:00
+
+***************8/13/2023 6:00:05 AM**********************************
+20230805174657920|2584349|1|ID:2584349 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-153|08/13/2023 06:00
+
+***************8/13/2023 8:00:09 AM**********************************
+20230805180728969|2584397|1|ID:2584397 Dear Consumer, Payment of Rs 750.00 was AUTHORIZED by your Bank|750.00|1|J32-823-158|08/13/2023 08:00
+
+***************8/13/2023 10:00:08 AM**********************************
+20230805182354684|2584446|1|ID:2584446 Dear Consumer, Payment of Rs 750.00 was AUTHORIZED by your Bank|750.00|1|J32-823-162|08/13/2023 10:00
+
+***************8/13/2023 12:00:04 PM**********************************
+20230805181116938|2584405|1|ID:2584405 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-159|08/13/2023 12:00
+
+***************8/13/2023 2:00:05 PM**********************************
+20230805175328985|2584364|1|ID:2584364 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-154|08/13/2023 14:00
+
+***************8/13/2023 4:00:05 PM**********************************
+20230805180146698|2584384|1|ID:2584384 Dear Consumer, Payment of Rs 750.00 was AUTHORIZED by your Bank|750.00|1|J32-823-156|08/13/2023 16:00
+
+***************8/13/2023 6:00:05 PM**********************************
+20230805181955252|2584437|1|ID:2584437 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-161|08/13/2023 18:00
+
+***************8/13/2023 8:00:08 PM**********************************
+20230810173009988|2606446|1|ID:2606446 Dear Consumer, Payment of Rs 969000.00 was AUTHORIZED by your Bank|969000.00|1|R42-823-139|08/13/2023 20:00
+
+***************8/13/2023 10:00:05 PM**********************************
+20230811153751670|2610350|1|ID:2610350 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-821-395|08/13/2023 22:00
+
+***************8/14/2023 8:00:06 AM**********************************
+20230805183439482|2584475|1|ID:2584475 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-165|08/14/2023 08:00
+
+****BLANK*********8/14/2023 9:24:24 AM**********************************
+
+***************8/14/2023 10:01:29 AM**********************************
+20230805185257612|2584507|1|ID:2584507 Dear Consumer, Payment of Rs 750.00 was AUTHORIZED by your Bank|750.00|1|J32-823-170|08/14/2023 10:01
+
+***************8/14/2023 12:00:10 PM**********************************
+20230805183044434|2584464|1|ID:2584464 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-164|08/14/2023 12:00
+
+***************8/14/2023 2:00:06 PM**********************************
+20230805184151578|2584482|1|ID:2584482 Dear Consumer, Payment of Rs 1000.00 was AUTHORIZED by your Bank|1000.00|1|J32-823-166|08/14/2023 14:00
+
+***************8/14/2023 4:00:16 PM**********************************
+20230811134449905|2609723|1|ID:2609723 Dear Consumer, Payment of Rs 269227.00 was AUTHORIZED by your Bank|269227.00|3|T15-821-128|08/14/2023 16:00
+
+***************8/14/2023 6:00:07 PM**********************************
+20230811134351472|2609717|1|ID:2609717 Dear Consumer, Payment of Rs 293485.00 was AUTHORIZED by your Bank|293485.00|3|T15-720-68|08/14/2023 18:00
+
+***************8/14/2023 6:00:07 PM**********************************
+20230811134351472_registraion T15-720-68_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2609717).
+The statement has been terminated.
+
+***************8/14/2023 6:00:07 PM**********************************
+20230814101323740|2615120|1|ID:2615120 Dear Consumer, Payment of Rs 102500.00 was AUTHORIZED by your Bank|102500.00|1|H45-823-98|08/14/2023 18:00
+
+***************8/14/2023 6:00:07 PM**********************************
+20230814101323740_registraion H45-823-98_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2615120).
+The statement has been terminated.
+
+***************8/14/2023 6:00:07 PM**********************************
+20230814113340888|2615525|1|ID:2615525 Dear Consumer, Payment of Rs 300000.00 was AUTHORIZED by your Bank|300000.00|3|F33-823-27|08/14/2023 18:00
+
+***************8/14/2023 6:00:07 PM**********************************
+20230814113340888_registraion F33-823-27_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2615525).
+The statement has been terminated.
+
+***************8/14/2023 6:00:07 PM**********************************
+20230812130251977|2612498|1|ID:2612498 Dear Consumer, Payment of Rs 153750.00 was AUTHORIZED by your Bank|153750.00|1|R32-823-105|08/14/2023 18:00
+
+***************8/14/2023 6:00:07 PM**********************************
+20230812130251977_registraion R32-823-105_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2612498).
+The statement has been terminated.
+
+***************8/14/2023 6:00:07 PM**********************************
+20230813130952532|2614022|1|ID:2614022 Dear Consumer, Payment of Rs 154487.00 was AUTHORIZED by your Bank|154487.00|1|H12-823-203|08/14/2023 18:00
+
+***************8/14/2023 6:00:07 PM**********************************
+20230813130952532_registraion H12-823-203_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2614022).
+The statement has been terminated.
+
+***************8/14/2023 6:00:07 PM**********************************
+20230812110736474|2612053|1|ID:2612053 Dear Consumer, Payment of Rs 102500.00 was AUTHORIZED by your Bank|102500.00|1|B22-823-58|08/14/2023 18:00
+
+***************8/14/2023 6:00:08 PM**********************************
+20230812110736474_registraion B22-823-58_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2612053).
+The statement has been terminated.
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814081723038|2614802|1|ID:2614802 Dear Consumer, Payment of Rs 181425.00 was AUTHORIZED by your Bank|181425.00|1|H53-823-329|08/14/2023 18:00
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814081723038_registraion H53-823-329_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2614802).
+The statement has been terminated.
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814111730833|2615405|1|ID:2615405 Dear Consumer, Payment of Rs 335645.00 was AUTHORIZED by your Bank|335645.00|3|H22-1218-1935|08/14/2023 18:00
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814111730833_registraion H22-1218-1935_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2615405).
+The statement has been terminated.
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814110512666|2615375|1|ID:2615375 Dear Consumer, Payment of Rs 267759.00 was AUTHORIZED by your Bank|267759.00|3|T15-920-118|08/14/2023 18:00
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814110512666_registraion T15-920-118_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2615375).
+The statement has been terminated.
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814144406575|2616733|1|ID:2616733 Dear Consumer, Payment of Rs 82000.00 was AUTHORIZED by your Bank|82000.00|1|H45-823-96|08/14/2023 18:00
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814144406575_registraion H45-823-96_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2616733).
+The statement has been terminated.
+
+***************8/14/2023 6:00:08 PM**********************************
+20230813121950113|2613919|1|ID:2613919 Dear Consumer, Payment of Rs 107625.00 was AUTHORIZED by your Bank|107625.00|1|B11-823-165|08/14/2023 18:00
+
+***************8/14/2023 6:00:08 PM**********************************
+20230813121950113_registraion B11-823-165_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2613919).
+The statement has been terminated.
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814111730443|2615403|1|ID:2615403 Dear Consumer, Payment of Rs 154487.00 was AUTHORIZED by your Bank|154487.00|1|F43-823-84|08/14/2023 18:00
+
+***************8/14/2023 6:00:08 PM**********************************
+20230814111730443_registraion F43-823-84_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2615403).
+The statement has been terminated.
+
+***************8/14/2023 6:00:09 PM**********************************
+20230814142254949|2616629|1|ID:2616629 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-94|08/14/2023 18:00
+
+***************8/14/2023 6:00:09 PM**********************************
+20230814142254949_registraion T23-1121-94_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2616629).
+The statement has been terminated.
+
+***************8/14/2023 6:00:09 PM**********************************
+20230810165006612|2606107|1|ID:2606107 Dear Consumer, Payment of Rs 7375.00 was AUTHORIZED by your Bank|7375.00|1|G26-823-136|08/14/2023 18:00
+
+***************8/14/2023 6:00:09 PM**********************************
+20230810165006612_registraion G26-823-136_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2606107).
+The statement has been terminated.
+
+***************8/16/2023 12:00:18 PM**********************************
+20230809123826171|2592790|1|ID:2592790 Dear Consumer, Payment of Rs 292200.00 was AUTHORIZED by your Bank|292200.00|3|R32-623-246|08/16/2023 12:00
+
+***************8/16/2023 2:00:16 PM**********************************
+20230816112210041|2620273|1|ID:2620273 Dear Consumer, Payment of Rs 2000.00 was AUTHORIZED by your Bank|2000.00|1|F45-823-72|08/16/2023 14:00
+
+***************8/16/2023 4:00:12 PM**********************************
+20230811133608382|2609671|1|ID:2609671 Dear Consumer, Payment of Rs 113803.00 was AUTHORIZED by your Bank|113803.00|3|J34-1218-866|08/16/2023 16:00
+
+***************8/16/2023 6:00:10 PM**********************************
+20230816112047104|2620265|1|ID:2620265 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|F21-823-45|08/16/2023 18:00
+
+***************8/16/2023 6:00:10 PM**********************************
+20230816112047104_registraion F21-823-45_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2620265).
+The statement has been terminated.
+
+***************8/16/2023 6:00:10 PM**********************************
+20230814114801556|2615620|1|ID:2615620 Dear Consumer, Payment of Rs 20505.00 was AUTHORIZED by your Bank|20505.00|1|G22-823-121|08/16/2023 18:00
+
+***************8/16/2023 6:00:10 PM**********************************
+20230814114801556_registraion G22-823-121_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2615620).
+The statement has been terminated.
+
+***************8/16/2023 6:00:10 PM**********************************
+20230816102106777|2619978|1|ID:2619978 Dear Consumer, Payment of Rs 34850.00 was AUTHORIZED by your Bank|34850.00|1|G31-823-170|08/16/2023 18:00
+
+***************8/16/2023 6:00:10 PM**********************************
+20230816102106777_registraion G31-823-170_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2619978).
+The statement has been terminated.
+
+***************8/16/2023 6:00:11 PM**********************************
+20230814120336309|2615710|1|ID:2615710 Dear Consumer, Payment of Rs 32755.00 was AUTHORIZED by your Bank|32755.00|3|T31-1218-655|08/16/2023 18:00
+
+***************8/16/2023 6:00:11 PM**********************************
+20230814120336309_registraion T31-1218-655_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2615710).
+The statement has been terminated.
+
+***************8/16/2023 6:00:11 PM**********************************
+20230816134923179|2621104|1|ID:2621104 Dear Consumer, Payment of Rs 18730.00 was AUTHORIZED by your Bank|18730.00|1|G22-823-368|08/16/2023 18:00
+
+***************8/16/2023 6:00:11 PM**********************************
+20230816134923179_registraion G22-823-368_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2621104).
+The statement has been terminated.
+
+***************8/16/2023 6:00:11 PM**********************************
+20230816132527953|2620967|1|ID:2620967 Dear Consumer, Payment of Rs 88150.00 was AUTHORIZED by your Bank|88150.00|1|G26-823-216|08/16/2023 18:00
+
+***************8/16/2023 6:00:11 PM**********************************
+20230816132527953_registraion G26-823-216_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2620967).
+The statement has been terminated.
+
+***************8/16/2023 6:00:11 PM**********************************
+20230810094114434|2595211|1|ID:2595211 Dear Consumer, Payment of Rs 301350.00 was AUTHORIZED by your Bank|301350.00|1|F42-823-121|08/16/2023 18:00
+
+***************8/16/2023 6:00:11 PM**********************************
+20230810094114434_registraion F42-823-121_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2595211).
+The statement has been terminated.
+
+***************8/16/2023 6:00:12 PM**********************************
+20230809124123760|2592811|1|ID:2592811 Dear Consumer, Payment of Rs 70387.00 was AUTHORIZED by your Bank|70387.00|4|B21-723-221|08/16/2023 18:00
+
+***************8/16/2023 6:00:12 PM**********************************
+20230809124123760_registraion B21-723-221_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2592811).
+The statement has been terminated.
+
+***************8/16/2023 6:00:12 PM**********************************
+20230811141948288|2609928|1|ID:2609928 Dear Consumer, Payment of Rs 102500.00 was AUTHORIZED by your Bank|102500.00|1|G51-823-72|08/16/2023 18:00
+
+***************8/16/2023 6:00:12 PM**********************************
+20230811141948288_registraion G51-823-72_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2609928).
+The statement has been terminated.
+
+***************8/16/2023 6:00:12 PM**********************************
+20230811160717797|2610506|1|ID:2610506 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-167|08/16/2023 18:00
+
+***************8/16/2023 8:00:13 PM**********************************
+20230816143129002|2621291|1|ID:2621291 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-134|08/16/2023 20:00
+
+***************8/17/2023 12:00:06 AM**********************************
+20230814111536742|2615393|1|ID:2615393 Dear Consumer, Payment of Rs 76775.00 was AUTHORIZED by your Bank|76775.00|1|G41-823-81|08/17/2023 00:00
+
+***************8/17/2023 2:00:11 AM**********************************
+20230814111802756|2615408|1|ID:2615408 Dear Consumer, Payment of Rs 32425.00 was AUTHORIZED by your Bank|32425.00|1|G45-823-9|08/17/2023 02:00
+
+***************8/17/2023 8:00:06 AM**********************************
+20230816122338542|2620615|1|ID:2620615 Dear Consumer, Payment of Rs 215250.00 was AUTHORIZED by your Bank|215250.00|1|G31-823-258|08/17/2023 08:00
+
+***************8/17/2023 10:00:14 AM**********************************
+20230814142655712|2616646|1|ID:2616646 Dear Consumer, Payment of Rs 20000.00 was AUTHORIZED by your Bank|20000.00|1|G21-823-173|08/17/2023 10:00
+
+***************8/17/2023 12:00:12 PM**********************************
+20230814144840451|2616755|1|ID:2616755 Dear Consumer, Payment of Rs 20000.00 was AUTHORIZED by your Bank|20000.00|1|G21-823-256|08/17/2023 12:00
+
+***************8/17/2023 2:00:12 PM**********************************
+20230812165420722|2613089|1|ID:2613089 Dear Consumer, Payment of Rs 164365.00 was AUTHORIZED by your Bank|164365.00|3|T24-623-147|08/17/2023 14:00
+
+***************8/17/2023 2:00:12 PM**********************************
+20230811110558440|2608589|1|ID:2608589 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|F23-823-72|08/17/2023 14:00
+
+***************8/17/2023 4:00:14 PM**********************************
+20230817111357733|2623253|1|ID:2623253 Dear Consumer, Payment of Rs 191685.00 was AUTHORIZED by your Bank|191685.00|4|N24-423-221|08/17/2023 16:00
+
+***************8/17/2023 6:00:13 PM**********************************
+20230817110705589|2623219|1|ID:2623219 Dear Consumer, Payment of Rs 8100.00 was AUTHORIZED by your Bank|8100.00|1|H51-823-423|08/17/2023 18:00
+
+***************8/17/2023 6:00:13 PM**********************************
+20230817110705589_registraion H51-823-423_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2623219).
+The statement has been terminated.
+
+***************8/17/2023 6:00:13 PM**********************************
+20230816164457125|2621737|1|ID:2621737 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-114|08/17/2023 18:00
+
+***************8/17/2023 6:00:13 PM**********************************
+20230816164457125_registraion T23-1221-114_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2621737).
+The statement has been terminated.
+
+***************8/17/2023 6:00:13 PM**********************************
+20230816124112097|2620718|1|ID:2620718 Dear Consumer, Payment of Rs 47425.00 was AUTHORIZED by your Bank|47425.00|1|N15-823-174|08/17/2023 18:00
+
+***************8/17/2023 6:00:13 PM**********************************
+20230816124112097_registraion N15-823-174_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2620718).
+The statement has been terminated.
+
+***************8/17/2023 6:00:13 PM**********************************
+20230811105944966|2608550|1|ID:2608550 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|F37-823-65|08/17/2023 18:00
+
+***************8/17/2023 6:00:13 PM**********************************
+20230811105944966_registraion F37-823-65_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2608550).
+The statement has been terminated.
+
+***************8/17/2023 6:00:13 PM**********************************
+20230811111039879|2608617|1|ID:2608617 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|F37-823-67|08/17/2023 18:00
+
+***************8/17/2023 6:00:13 PM**********************************
+20230811111039879_registraion F37-823-67_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2608617).
+The statement has been terminated.
+
+***************8/17/2023 6:00:13 PM**********************************
+20230811110449264|2608582|1|ID:2608582 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|F40-823-65|08/17/2023 18:00
+
+***************8/17/2023 6:00:14 PM**********************************
+20230811110449264_registraion F40-823-65_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2608582).
+The statement has been terminated.
+
+***************8/17/2023 6:00:14 PM**********************************
+20230814150000699|2616816|1|ID:2616816 Dear Consumer, Payment of Rs 47425.00 was AUTHORIZED by your Bank|47425.00|1|F12-823-101|08/17/2023 18:00
+
+***************8/17/2023 6:00:14 PM**********************************
+20230814150000699_registraion F12-823-101_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2616816).
+The statement has been terminated.
+
+***************8/17/2023 6:00:14 PM**********************************
+20230811110309737|2608575|1|ID:2608575 Dear Consumer, Payment of Rs 32300.00 was AUTHORIZED by your Bank|32300.00|1|F16-823-205|08/17/2023 18:00
+
+***************8/17/2023 6:00:14 PM**********************************
+20230811110309737_registraion F16-823-205_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2608575).
+The statement has been terminated.
+
+***************8/17/2023 6:00:14 PM**********************************
+20230816155212919|2621557|1|ID:2621557 Dear Consumer, Payment of Rs 225500.00 was AUTHORIZED by your Bank|225500.00|1|H22-823-171|08/17/2023 18:00
+
+***************8/17/2023 6:00:14 PM**********************************
+20230816155212919_registraion H22-823-171_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2621557).
+The statement has been terminated.
+
+***************8/17/2023 6:00:14 PM**********************************
+20230817112431932|2623315|1|ID:2623315 Dear Consumer, Payment of Rs 1705174.00 was AUTHORIZED by your Bank|1705174.00|3|H11-623-592|08/17/2023 18:00
+
+***************8/17/2023 6:00:14 PM**********************************
+20230817112431932_registraion H11-623-592_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2623315).
+The statement has been terminated.
+
+***************8/17/2023 6:00:14 PM**********************************
+20230817125727837|2623816|1|ID:2623816 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-209|08/17/2023 18:00
+
+***************8/17/2023 6:00:14 PM**********************************
+20230817125727837_registraion T23-1121-209_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2623816).
+The statement has been terminated.
+
+***************8/17/2023 6:00:14 PM**********************************
+20230817131012352|2623899|1|ID:2623899 Dear Consumer, Payment of Rs 113327.00 was AUTHORIZED by your Bank|113327.00|3|R37-821-167|08/17/2023 18:00
+
+***************8/17/2023 6:00:14 PM**********************************
+20230817131012352_registraion R37-821-167_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2623899).
+The statement has been terminated.
+
+***************8/17/2023 6:00:15 PM**********************************
+20230817112943506|2623339|1|ID:2623339 Dear Consumer, Payment of Rs 59555.00 was AUTHORIZED by your Bank|59555.00|1|H52-823-1463|08/17/2023 18:00
+
+***************8/17/2023 6:00:15 PM**********************************
+20230817112943506_registraion H52-823-1463_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2623339).
+The statement has been terminated.
+
+***************8/17/2023 6:00:15 PM**********************************
+20230816133447235|2621016|1|ID:2621016 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T33-119-326|08/17/2023 18:00
+
+***************8/17/2023 6:00:15 PM**********************************
+20230816133447235_registraion T33-119-326_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2621016).
+The statement has been terminated.
+
+***************8/17/2023 8:00:14 PM**********************************
+20230817102222812|2623006|1|ID:2623006 Dear Consumer, Payment of Rs 113775.00 was AUTHORIZED by your Bank|113775.00|1|G33-823-149|08/17/2023 20:00
+
+***************8/17/2023 10:00:07 PM**********************************
+20230817101122411|2622959|1|ID:2622959 Dear Consumer, Payment of Rs 153750.00 was AUTHORIZED by your Bank|153750.00|1|F43-823-110|08/17/2023 22:00
+
+***************8/18/2023 8:00:12 AM**********************************
+20230811110858983|2608603|1|ID:2608603 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|F24-823-75|08/18/2023 08:00
+
+***************8/18/2023 2:00:13 PM**********************************
+20230817180554170|2625112|1|ID:2625112 Dear Consumer, Payment of Rs 3050.00 was AUTHORIZED by your Bank|3050.00|1|T32-823-113|08/18/2023 14:00
+
+***************8/18/2023 4:02:59 PM**********************************
+20230814170123124|2617419|1|ID:2617419 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-248|08/18/2023 16:02
+
+***************8/18/2023 6:00:13 PM**********************************
+20230818120356735|2626462|1|ID:2626462 Dear Consumer, Payment of Rs 107273.00 was AUTHORIZED by your Bank|107273.00|3|F45-1117-8|08/18/2023 18:00
+
+***************8/18/2023 8:00:14 PM**********************************
+20230818125253179|2626762|1|ID:2626762 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|H22-1221-238|08/18/2023 20:00
+
+***************8/18/2023 10:00:07 PM**********************************
+20230817222610084|2625659|1|ID:2625659 Dear Consumer, Payment of Rs 590000.00 was AUTHORIZED by your Bank|590000.00|3|F34-623-142|08/18/2023 22:00
+
+***************8/19/2023 12:00:06 AM**********************************
+20230818132958259|2626980|1|ID:2626980 Dear Consumer, Payment of Rs 142786.00 was AUTHORIZED by your Bank|142786.00|3|R34-621-169|08/19/2023 00:00
+
+***************8/19/2023 2:00:11 AM**********************************
+20230817134550762|2624069|1|ID:2624069 Dear Consumer, Payment of Rs 260350.00 was AUTHORIZED by your Bank|260350.00|1|G31-823-294|08/19/2023 02:00
+
+***************8/19/2023 4:00:14 AM**********************************
+20230814141305352|2616578|1|ID:2616578 Dear Consumer, Payment of Rs 720200.00 was AUTHORIZED by your Bank|720200.00|3|J11-623-256|08/19/2023 04:00
+
+***************8/19/2023 4:00:15 AM**********************************
+20230817142758983|2624262|1|ID:2624262 Dear Consumer, Payment of Rs 23225.00 was AUTHORIZED by your Bank|23225.00|1|G43-823-38|08/19/2023 04:00
+
+***************8/19/2023 6:00:05 AM**********************************
+20230817143554702|2624300|1|ID:2624300 Dear Consumer, Payment of Rs 2325.00 was AUTHORIZED by your Bank|2325.00|1|G43-823-40|08/19/2023 06:00
+
+***************8/19/2023 8:00:10 AM**********************************
+20230818131333077|2626888|1|ID:2626888 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-297|08/19/2023 08:00
+
+***************8/19/2023 10:00:07 AM**********************************
+20230818131212681|2626878|1|ID:2626878 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-59|08/19/2023 10:00
+
+***************8/19/2023 12:00:08 PM**********************************
+20230818133348226|2627000|1|ID:2627000 Dear Consumer, Payment of Rs 59555.00 was AUTHORIZED by your Bank|59555.00|1|H52-823-1549|08/19/2023 12:00
+
+***************8/19/2023 2:00:09 PM**********************************
+20230818151936031|2627423|1|ID:2627423 Dear Consumer, Payment of Rs 512500.00 was AUTHORIZED by your Bank|512500.00|1|G23-823-363|08/19/2023 14:00
+
+***************8/19/2023 4:00:09 PM**********************************
+20230817183824543|2625229|1|ID:2625229 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|G21-823-309|08/19/2023 16:00
+
+***************8/19/2023 6:00:07 PM**********************************
+20230817102400405|2623017|1|ID:2623017 Dear Consumer, Payment of Rs 154125.00 was AUTHORIZED by your Bank|154125.00|1|R41-823-259|08/19/2023 18:00
+
+***************8/19/2023 8:00:10 PM**********************************
+20230818150637673|2627377|1|ID:2627377 Dear Consumer, Payment of Rs 421100.00 was AUTHORIZED by your Bank|421100.00|4|T31-723-36|08/19/2023 20:00
+
+***************8/19/2023 10:00:05 PM**********************************
+20230818164200758|2627800|1|ID:2627800 Dear Consumer, Payment of Rs 51275.00 was AUTHORIZED by your Bank|51275.00|1|F13-823-196|08/19/2023 22:00
+
+***************8/20/2023 12:00:05 AM**********************************
+20230817182606742|2625190|1|ID:2625190 Dear Consumer, Payment of Rs 20000.00 was AUTHORIZED by your Bank|20000.00|1|G12-823-235|08/20/2023 00:00
+
+***************8/21/2023 8:00:05 AM**********************************
+20230817221501753|2625650|1|ID:2625650 Dear Consumer, Payment of Rs 720000.00 was AUTHORIZED by your Bank|720000.00|3|F33-723-61|08/21/2023 08:00
+
+****BLANK*********8/21/2023 11:29:51 AM**********************************
+
+****BLANK*********8/21/2023 1:04:06 PM**********************************
+
+***************8/21/2023 2:01:05 PM**********************************
+20230818173753426|2628028|1|ID:2628028 Dear Consumer, Payment of Rs 205355.00 was AUTHORIZED by your Bank|205355.00|4|F32-823-8|08/21/2023 14:01
+
+***************8/21/2023 2:01:06 PM**********************************
+20230821093003954|2631280|1|ID:2631280 Dear Consumer, Payment of Rs 400000.00 was AUTHORIZED by your Bank|400000.00|3|H53-823-74|08/21/2023 14:01
+
+***************8/21/2023 2:01:06 PM**********************************
+20230817182810826|2625198|1|ID:2625198 Dear Consumer, Payment of Rs 62550.00 was AUTHORIZED by your Bank|62550.00|1|G26-823-240|08/21/2023 14:01
+
+***************8/21/2023 2:01:06 PM**********************************
+20230821103657540|2631523|1|ID:2631523 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1021-85|08/21/2023 14:01
+
+***************8/21/2023 4:00:24 PM**********************************
+20230821125244935|2632258|1|ID:2632258 Dear Consumer, Payment of Rs 174250.00 was AUTHORIZED by your Bank|174250.00|1|H44-823-930|08/21/2023 16:00
+
+***************8/21/2023 4:00:24 PM**********************************
+20230821124201733|2632187|1|ID:2632187 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-302|08/21/2023 16:00
+
+***************8/21/2023 4:00:24 PM**********************************
+20230821124328536|2632192|1|ID:2632192 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-340|08/21/2023 16:00
+
+***************8/21/2023 4:00:24 PM**********************************
+20230821120330804|2631990|1|ID:2631990 Dear Consumer, Payment of Rs 142878.00 was AUTHORIZED by your Bank|142878.00|3|R34-821-376|08/21/2023 16:00
+
+***************8/21/2023 6:00:18 PM**********************************
+20230821133545792|2632497|1|ID:2632497 Dear Consumer, Payment of Rs 136733.00 was AUTHORIZED by your Bank|136733.00|3|F15-1218-542|08/21/2023 18:00
+
+***************8/21/2023 6:00:18 PM**********************************
+20230821115803749|2631953|1|ID:2631953 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T33-119-379|08/21/2023 18:00
+
+***************8/21/2023 6:00:18 PM**********************************
+20230818163200911|2627751|1|ID:2627751 Dear Consumer, Payment of Rs 1675048.00 was AUTHORIZED by your Bank|1675048.00|3|F11-623-34|08/21/2023 18:00
+
+***************8/21/2023 6:00:18 PM**********************************
+20230817103957958|2623085|1|ID:2623085 Dear Consumer, Payment of Rs 11125.00 was AUTHORIZED by your Bank|11125.00|1|G23-823-340|08/21/2023 18:00
+
+***************8/21/2023 6:00:18 PM**********************************
+20230817102711904|2623025|1|ID:2623025 Dear Consumer, Payment of Rs 14200.00 was AUTHORIZED by your Bank|14200.00|1|G31-823-305|08/21/2023 18:00
+
+***************8/21/2023 6:00:19 PM**********************************
+20230817105011185|2623132|1|ID:2623132 Dear Consumer, Payment of Rs 7075.00 was AUTHORIZED by your Bank|7075.00|1|G23-823-341|08/21/2023 18:00
+
+***************8/21/2023 8:00:15 PM**********************************
+20230821081914519|2631185|1|ID:2631185 Dear Consumer, Payment of Rs 179375.00 was AUTHORIZED by your Bank|179375.00|1|G31-823-363|08/21/2023 20:00
+
+***************8/21/2023 8:00:15 PM**********************************
+20230814124746498|2616039|1|ID:2616039 Dear Consumer, Payment of Rs 12150.00 was AUTHORIZED by your Bank|12150.00|1|H43-823-540|08/21/2023 20:00
+
+***************8/21/2023 8:00:15 PM**********************************
+20230814125125260|2616071|1|ID:2616071 Dear Consumer, Payment of Rs 6075.00 was AUTHORIZED by your Bank|6075.00|1|H43-823-541|08/21/2023 20:00
+
+***************8/21/2023 8:00:15 PM**********************************
+20230814125612065|2616094|1|ID:2616094 Dear Consumer, Payment of Rs 24125.00 was AUTHORIZED by your Bank|24125.00|1|H43-823-542|08/21/2023 20:00
+
+***************8/21/2023 8:00:15 PM**********************************
+20230814130140775|2616126|1|ID:2616126 Dear Consumer, Payment of Rs 16200.00 was AUTHORIZED by your Bank|16200.00|1|H43-823-544|08/21/2023 20:00
+
+***************8/21/2023 8:00:16 PM**********************************
+20230814130441536|2616143|1|ID:2616143 Dear Consumer, Payment of Rs 12150.00 was AUTHORIZED by your Bank|12150.00|1|H43-823-545|08/21/2023 20:00
+
+***************8/21/2023 8:00:16 PM**********************************
+20230814125925436|2616113|1|ID:2616113 Dear Consumer, Payment of Rs 24125.00 was AUTHORIZED by your Bank|24125.00|1|H43-823-543|08/21/2023 20:00
+
+***************8/21/2023 8:00:16 PM**********************************
+20230814130646257|2616149|1|ID:2616149 Dear Consumer, Payment of Rs 12150.00 was AUTHORIZED by your Bank|12150.00|1|H43-823-546|08/21/2023 20:00
+
+***************8/21/2023 8:00:16 PM**********************************
+20230814130905864|2616169|1|ID:2616169 Dear Consumer, Payment of Rs 26325.00 was AUTHORIZED by your Bank|26325.00|1|H43-823-547|08/21/2023 20:00
+
+***************8/21/2023 8:00:16 PM**********************************
+20230814131144495|2616187|1|ID:2616187 Dear Consumer, Payment of Rs 42350.00 was AUTHORIZED by your Bank|42350.00|1|H43-823-548|08/21/2023 20:00
+
+***************8/21/2023 8:00:16 PM**********************************
+20230814122213950|2615858|1|ID:2615858 Dear Consumer, Payment of Rs 24125.00 was AUTHORIZED by your Bank|24125.00|1|H43-823-533|08/21/2023 20:00
+
+***************8/21/2023 8:00:17 PM**********************************
+20230814123054874|2615915|1|ID:2615915 Dear Consumer, Payment of Rs 10125.00 was AUTHORIZED by your Bank|10125.00|1|H43-823-536|08/21/2023 20:00
+
+***************8/21/2023 8:00:17 PM**********************************
+20230814123505293|2615951|1|ID:2615951 Dear Consumer, Payment of Rs 14175.00 was AUTHORIZED by your Bank|14175.00|1|H43-823-537|08/21/2023 20:00
+
+***************8/21/2023 8:00:17 PM**********************************
+20230814124407174|2616009|1|ID:2616009 Dear Consumer, Payment of Rs 16200.00 was AUTHORIZED by your Bank|16200.00|1|H43-823-539|08/21/2023 20:00
+
+***************8/21/2023 8:00:17 PM**********************************
+20230814124008955|2615984|1|ID:2615984 Dear Consumer, Payment of Rs 10125.00 was AUTHORIZED by your Bank|10125.00|1|H43-823-538|08/21/2023 20:00
+
+***************8/22/2023 10:00:21 AM**********************************
+20230821155514621|2633126|1|ID:2633126 Dear Consumer, Payment of Rs 205000.00 was AUTHORIZED by your Bank|205000.00|1|G31-823-334|08/22/2023 10:00
+
+***************8/22/2023 2:00:20 PM**********************************
+20230817104032098|2623087|1|ID:2623087 Dear Consumer, Payment of Rs 7150.00 was AUTHORIZED by your Bank|7150.00|1|T24-823-107|08/22/2023 14:00
+
+***************8/22/2023 2:00:20 PM**********************************
+20230818123313147|2626649|1|ID:2626649 Dear Consumer, Payment of Rs 426559.00 was AUTHORIZED by your Bank|426559.00|3|G51-623-257|08/22/2023 14:00
+
+***************8/22/2023 2:00:20 PM**********************************
+20230821120820743|2632009|1|ID:2632009 Dear Consumer, Payment of Rs 167075.00 was AUTHORIZED by your Bank|167075.00|1|B11-823-242|08/22/2023 14:00
+
+***************8/22/2023 2:00:20 PM**********************************
+20230821135630447|2632597|1|ID:2632597 Dear Consumer, Payment of Rs 35325.00 was AUTHORIZED by your Bank|35325.00|1|B25-823-113|08/22/2023 14:00
+
+***************8/22/2023 2:00:20 PM**********************************
+20230821155703230|2633131|1|ID:2633131 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|H61-719-1|08/22/2023 14:00
+
+***************8/22/2023 4:00:15 PM**********************************
+20230822122250414|2635131|1|ID:2635131 Dear Consumer, Payment of Rs 104045.00 was AUTHORIZED by your Bank|104045.00|3|T33-621-37|08/22/2023 16:00
+
+***************8/22/2023 4:00:15 PM**********************************
+20230818104527080|2626093|1|ID:2626093 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|F24-823-123|08/22/2023 16:00
+
+***************8/22/2023 4:00:15 PM**********************************
+20230821144328066|2632800|1|ID:2632800 Dear Consumer, Payment of Rs 1404365.00 was AUTHORIZED by your Bank|1404365.00|3|F33-723-72|08/22/2023 16:00
+
+***************8/22/2023 6:00:15 PM**********************************
+20230820170907989|2630789|1|ID:2630789 Dear Consumer, Payment of Rs 154487.00 was AUTHORIZED by your Bank|154487.00|1|B24-823-178|08/22/2023 18:00
+
+***************8/22/2023 6:00:15 PM**********************************
+20230822125458936|2635312|1|ID:2635312 Dear Consumer, Payment of Rs 11125.00 was AUTHORIZED by your Bank|11125.00|1|H12-823-355|08/22/2023 18:00
+
+***************8/22/2023 6:00:15 PM**********************************
+20230822112540716|2634801|1|ID:2634801 Dear Consumer, Payment of Rs 69025.00 was AUTHORIZED by your Bank|69025.00|1|G28-823-219|08/22/2023 18:00
+
+***************8/22/2023 6:00:15 PM**********************************
+20230822155721860|2636168|1|ID:2636168 Dear Consumer, Payment of Rs 132950.00 was AUTHORIZED by your Bank|132950.00|1|G14-823-260|08/22/2023 18:00
+
+***************8/22/2023 6:00:15 PM**********************************
+20230817154845959|2624619|1|ID:2624619 Dear Consumer, Payment of Rs 5050.00 was AUTHORIZED by your Bank|5050.00|1|J31-823-149|08/22/2023 18:00
+
+***************8/22/2023 6:00:16 PM**********************************
+20230817154144135|2624592|1|ID:2624592 Dear Consumer, Payment of Rs 5050.00 was AUTHORIZED by your Bank|5050.00|1|J34-823-297|08/22/2023 18:00
+
+***************8/22/2023 8:00:15 PM**********************************
+20230822142700726|2635774|1|ID:2635774 Dear Consumer, Payment of Rs 153750.00 was AUTHORIZED by your Bank|153750.00|1|F35-823-276|08/22/2023 20:00
+
+***************8/23/2023 12:00:14 PM**********************************
+20230822132045321|2635450|1|ID:2635450 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|H22-119-1454|08/23/2023 12:00
+
+***************8/23/2023 12:00:14 PM**********************************
+20230822184245873|2636737|1|ID:2636737 Dear Consumer, Payment of Rs 153750.00 was AUTHORIZED by your Bank|153750.00|1|H44-823-1038|08/23/2023 12:00
+
+***************8/23/2023 2:00:18 PM**********************************
+20230822141819512|2635724|1|ID:2635724 Dear Consumer, Payment of Rs 265277.00 was AUTHORIZED by your Bank|265277.00|3|F15-1218-671|08/23/2023 14:00
+
+***************8/23/2023 2:00:18 PM**********************************
+20230822154910714|2636133|1|ID:2636133 Dear Consumer, Payment of Rs 203125.00 was AUTHORIZED by your Bank|203125.00|1|F15-823-441|08/23/2023 14:00
+
+***************8/23/2023 2:00:18 PM**********************************
+20230822152626210|2636031|1|ID:2636031 Dear Consumer, Payment of Rs 18025.00 was AUTHORIZED by your Bank|18025.00|1|G26-823-305|08/23/2023 14:00
+
+***************8/23/2023 2:00:18 PM**********************************
+20230823115257676|2637861|1|ID:2637861 Dear Consumer, Payment of Rs 217965.00 was AUTHORIZED by your Bank|217965.00|3|B21-1218-782|08/23/2023 14:00
+
+***************8/23/2023 2:00:18 PM**********************************
+20230823120207559|2637908|1|ID:2637908 Dear Consumer, Payment of Rs 183291.00 was AUTHORIZED by your Bank|183291.00|3|R34-821-408|08/23/2023 14:00
+
+***************8/23/2023 4:00:16 PM**********************************
+20230823115156001|2637856|1|ID:2637856 Dear Consumer, Payment of Rs 10500.00 was AUTHORIZED by your Bank|10500.00|3|T31-1118-72|08/23/2023 16:00
+
+***************8/23/2023 4:00:16 PM**********************************
+20230822161253971|2636240|1|ID:2636240 Dear Consumer, Payment of Rs 235750.00 was AUTHORIZED by your Bank|235750.00|1|B12-823-411|08/23/2023 16:00
+
+***************8/23/2023 4:00:16 PM**********************************
+20230822162518407|2636286|1|ID:2636286 Dear Consumer, Payment of Rs 701100.00 was AUTHORIZED by your Bank|701100.00|1|G31-823-417|08/23/2023 16:00
+
+***************8/23/2023 6:00:12 PM**********************************
+20230823145031856|2638771|1|ID:2638771 Dear Consumer, Payment of Rs 153099.00 was AUTHORIZED by your Bank|153099.00|3|R34-719-115|08/23/2023 18:00
+
+***************8/23/2023 6:00:12 PM**********************************
+20230823161549276|2639117|1|ID:2639117 Dear Consumer, Payment of Rs 411000.00 was AUTHORIZED by your Bank|411000.00|3|H11-723-520|08/23/2023 18:00
+
+***************8/23/2023 6:00:13 PM**********************************
+20230823125124332|2638177|1|ID:2638177 Dear Consumer, Payment of Rs 163684.00 was AUTHORIZED by your Bank|163684.00|3|R34-821-29|08/23/2023 18:00
+
+***************8/23/2023 6:00:13 PM**********************************
+20230821102058776|2631457|1|ID:2631457 Dear Consumer, Payment of Rs 59525.00 was AUTHORIZED by your Bank|59525.00|1|G27-823-238|08/23/2023 18:00
+
+***************8/23/2023 6:00:13 PM**********************************
+20230821102756116|2631488|1|ID:2631488 Dear Consumer, Payment of Rs 40825.00 was AUTHORIZED by your Bank|40825.00|1|G27-823-239|08/23/2023 18:00
+
+***************8/23/2023 8:00:22 PM**********************************
+20230821162419731|2633226|1|ID:2633226 Dear Consumer, Payment of Rs 1320000.00 was AUTHORIZED by your Bank|1320000.00|1|G31-823-383|08/23/2023 20:00
+
+***************8/24/2023 12:00:17 PM**********************************
+20230821171106260|2633446|1|ID:2633446 Dear Consumer, Payment of Rs 25625.00 was AUTHORIZED by your Bank|25625.00|1|F42-823-305|08/24/2023 12:00
+
+***************8/24/2023 2:00:44 PM**********************************
+20230824112108609|2640691|1|ID:2640691 Dear Consumer, Payment of Rs 184978.00 was AUTHORIZED by your Bank|184978.00|4|F32-723-233|08/24/2023 14:00
+
+***************8/24/2023 2:00:44 PM**********************************
+20230824103846564|2640460|1|ID:2640460 Dear Consumer, Payment of Rs 169908.00 was AUTHORIZED by your Bank|169908.00|3|F42-1218-99|08/24/2023 14:00
+
+****BLANK*********8/24/2023 3:11:24 PM**********************************
+
+***************8/24/2023 4:00:13 PM**********************************
+20230823134316569|2638459|1|ID:2638459 Dear Consumer, Payment of Rs 338250.00 was AUTHORIZED by your Bank|338250.00|1|H43-823-877|08/24/2023 16:00
+
+***************8/24/2023 4:00:13 PM**********************************
+20230823134316569_registration H43-823-877_applicationnumber The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+The statement has been terminated.
+
+***************8/24/2023 4:00:13 PM**********************************
+20230824120623125|2640934|1|ID:2640934 Dear Consumer, Payment of Rs 358750.00 was AUTHORIZED by your Bank|358750.00|1|G23-823-475|08/24/2023 16:00
+
+***************8/24/2023 4:00:13 PM**********************************
+20230824120623125_registration G23-823-475_applicationnumber The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+The statement has been terminated.
+
+****BLANK*********8/24/2023 4:30:09 PM**********************************
+
+****BLANK*********8/24/2023 4:48:25 PM**********************************
+
+****BLANK*********8/24/2023 4:53:36 PM**********************************
+
+****BLANK*********8/24/2023 5:04:56 PM**********************************
+
+****BLANK*********8/24/2023 5:08:09 PM**********************************
+
+***************8/24/2023 5:09:09 PM**********************************
+20230823134316569|2638459|1|ID:2638459 Dear Consumer, Payment of Rs 338250.00 was AUTHORIZED by your Bank|338250.00|1|H43-823-877|08/24/2023 16:00
+
+***************8/24/2023 5:09:09 PM**********************************
+20230823134316569_registration H43-823-877_applicationnumber The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+The statement has been terminated.
+
+****BLANK*********8/24/2023 5:10:13 PM**********************************
+
+***************8/24/2023 5:14:00 PM**********************************
+20230823134316569|2638459|1|ID:2638459 Dear Consumer, Payment of Rs 338250.00 was AUTHORIZED by your Bank|338250.00|1|H43-823-877|08/24/2023 16:00
+
+***************8/24/2023 5:14:00 PM**********************************
+20230823134316569_registration H43-823-877_applicationnumber The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+The statement has been terminated.
+
+***************8/24/2023 5:44:04 PM**********************************
+20230823134316569|2638459|1|ID:2638459 Dear Consumer, Payment of Rs 338250.00 was AUTHORIZED by your Bank|338250.00|1|H43-823-877|08/24/2023 16:00
+
+***************8/24/2023 5:44:04 PM**********************************
+20230823134316569_registration H43-823-877_applicationnumber The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+The statement has been terminated.
+
+***************8/24/2023 6:00:16 PM**********************************
+20230823143643346|2638697|1|ID:2638697 Dear Consumer, Payment of Rs 296500.00 was AUTHORIZED by your Bank|296500.00|3|G27-723-264|08/24/2023 18:00
+
+***************8/24/2023 6:00:17 PM**********************************
+20230824112045073|2640688|1|ID:2640688 Dear Consumer, Payment of Rs 185491.00 was AUTHORIZED by your Bank|185491.00|3|R34-821-242|08/24/2023 18:00
+
+***************8/24/2023 6:00:17 PM**********************************
+20230823143538554|2638688|1|ID:2638688 Dear Consumer, Payment of Rs 483000.00 was AUTHORIZED by your Bank|483000.00|1|G17-823-132|08/24/2023 18:00
+
+***************8/24/2023 6:00:17 PM**********************************
+20230822202503245|2636931|1|ID:2636931 Dear Consumer, Payment of Rs 175275.00 was AUTHORIZED by your Bank|175275.00|1|H43-823-860|08/24/2023 18:00
+
+***************8/24/2023 6:00:17 PM**********************************
+20230824111905372|2640678|1|ID:2640678 Dear Consumer, Payment of Rs 138375.00 was AUTHORIZED by your Bank|138375.00|1|F40-823-167|08/24/2023 18:00
+
+***************8/24/2023 6:00:17 PM**********************************
+20230824134916238|2641517|1|ID:2641517 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-47|08/24/2023 18:00
+
+***************8/24/2023 6:00:17 PM**********************************
+20230824135000332|2641521|1|ID:2641521 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-46|08/24/2023 18:00
+
+***************8/24/2023 6:11:32 PM**********************************
+20230823134316569|2638459|1|ID:2638459 Dear Consumer, Payment of Rs 338250.00 was AUTHORIZED by your Bank|338250.00|1|H43-823-877|08/24/2023 16:00
+
+***************8/24/2023 6:31:46 PM**********************************
+20230824135000332|2641521|1|ID:2641521 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-46|08/24/2023 18:00
+
+***************8/24/2023 6:33:42 PM**********************************
+20230824134916238|2641517|1|ID:2641517 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-47|08/24/2023 18:00
+
+****BLANK*********8/24/2023 6:35:08 PM**********************************
+
+***************8/24/2023 7:13:04 PM**********************************
+20230824111905372|2640678|1|ID:2640678 Dear Consumer, Payment of Rs 138375.00 was AUTHORIZED by your Bank|138375.00|1|F40-823-167|08/24/2023 18:00
+
+***************8/24/2023 7:18:57 PM**********************************
+20230822202503245|2636931|1|ID:2636931 Dear Consumer, Payment of Rs 175275.00 was AUTHORIZED by your Bank|175275.00|1|H43-823-860|08/24/2023 18:00
+
+***************8/24/2023 7:20:35 PM**********************************
+20230823143538554|2638688|1|ID:2638688 Dear Consumer, Payment of Rs 483000.00 was AUTHORIZED by your Bank|483000.00|1|G17-823-132|08/24/2023 18:00
+
+***************8/24/2023 7:28:57 PM**********************************
+20230824112045073|2640688|1|ID:2640688 Dear Consumer, Payment of Rs 185491.00 was AUTHORIZED by your Bank|185491.00|3|R34-821-242|08/24/2023 18:00
+
+***************8/24/2023 7:39:10 PM**********************************
+20230824112045073|2640688|1|ID:2640688 Dear Consumer, Payment of Rs 185491.00 was AUTHORIZED by your Bank|185491.00|3|R34-821-242|08/24/2023 18:00
+
+***************8/24/2023 7:40:40 PM**********************************
+20230823143643346|2638697|1|ID:2638697 Dear Consumer, Payment of Rs 296500.00 was AUTHORIZED by your Bank|296500.00|3|G27-723-264|08/24/2023 18:00
+
+***************8/24/2023 7:44:13 PM**********************************
+20230824120623125|2640934|1|ID:2640934 Dear Consumer, Payment of Rs 358750.00 was AUTHORIZED by your Bank|358750.00|1|G23-823-475|08/24/2023 16:00
+
+***************8/24/2023 7:46:36 PM**********************************
+20230824112108609|2640691|1|ID:2640691 Dear Consumer, Payment of Rs 184978.00 was AUTHORIZED by your Bank|184978.00|4|F32-723-233|08/24/2023 14:00
+
+***************8/24/2023 7:46:36 PM**********************************
+20230824112108609_registration F32-723-233_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2640691).
+The statement has been terminated.
+
+***************8/24/2023 7:51:18 PM**********************************
+20230824103846564|2640460|1|ID:2640460 Dear Consumer, Payment of Rs 169908.00 was AUTHORIZED by your Bank|169908.00|3|F42-1218-99|08/24/2023 14:00
+
+***************8/24/2023 7:53:42 PM**********************************
+20230824103846564|2640460|1|ID:2640460 Dear Consumer, Payment of Rs 169908.00 was AUTHORIZED by your Bank|169908.00|3|F42-1218-99|08/24/2023 14:00
+
+***************8/24/2023 7:53:42 PM**********************************
+20230824103846564_registration F42-1218-99_applicationnumber Cannot insert duplicate key row in object 'dbo.BillDesk' with unique index 'Billdesk_TxnNo'. The duplicate key value is (2640460).
+The statement has been terminated.
+
+***************8/24/2023 7:54:04 PM**********************************
+20230823125124332|2638177|1|ID:2638177 Dear Consumer, Payment of Rs 163684.00 was AUTHORIZED by your Bank|163684.00|3|R34-821-29|08/23/2023 18:00
+
+***************8/24/2023 7:54:58 PM**********************************
+20230823161549276|2639117|1|ID:2639117 Dear Consumer, Payment of Rs 411000.00 was AUTHORIZED by your Bank|411000.00|3|H11-723-520|08/23/2023 18:00
+
+***************8/24/2023 7:55:27 PM**********************************
+20230823145031856|2638771|1|ID:2638771 Dear Consumer, Payment of Rs 153099.00 was AUTHORIZED by your Bank|153099.00|3|R34-719-115|08/23/2023 18:00
+
+***************8/25/2023 8:00:08 AM**********************************
+20230824120235754|2640910|1|ID:2640910 Dear Consumer, Payment of Rs 59555.00 was AUTHORIZED by your Bank|59555.00|1|F33-823-219|08/25/2023 08:00
+
+***************8/25/2023 10:00:14 AM**********************************
+20230822113916034|2634883|1|ID:2634883 Dear Consumer, Payment of Rs 2950.00 was AUTHORIZED by your Bank|2950.00|1|G28-823-220|08/25/2023 10:00
+
+***************8/25/2023 12:00:28 PM**********************************
+20230824122420402|2641032|1|ID:2641032 Dear Consumer, Payment of Rs 133308.00 was AUTHORIZED by your Bank|133308.00|3|R34-821-202|08/25/2023 12:00
+
+***************8/25/2023 2:00:25 PM**********************************
+20230825113356637|2643891|1|ID:2643891 Dear Consumer, Payment of Rs 2950.00 was AUTHORIZED by your Bank|2950.00|1|N24-823-805|08/25/2023 14:00
+
+***************8/25/2023 2:00:25 PM**********************************
+20230824153533813|2642002|1|ID:2642002 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|H22-119-983|08/25/2023 14:00
+
+***************8/25/2023 2:00:26 PM**********************************
+20230825103723105|2643634|1|ID:2643634 Dear Consumer, Payment of Rs 160080.00 was AUTHORIZED by your Bank|160080.00|3|R34-821-320|08/25/2023 14:00
+
+***************8/25/2023 2:00:26 PM**********************************
+20230825104618296|2643666|1|ID:2643666 Dear Consumer, Payment of Rs 149211.00 was AUTHORIZED by your Bank|149211.00|3|R34-821-172|08/25/2023 14:00
+
+***************8/25/2023 2:00:26 PM**********************************
+20230821103551616|2631515|1|ID:2631515 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-207|08/25/2023 14:00
+
+***************8/25/2023 2:00:26 PM**********************************
+20230825114833076|2643992|1|ID:2643992 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-821-535|08/25/2023 14:00
+
+***************8/25/2023 2:00:27 PM**********************************
+20230825114755293|2643990|1|ID:2643990 Dear Consumer, Payment of Rs 144236.00 was AUTHORIZED by your Bank|144236.00|3|F43-1218-414|08/25/2023 14:00
+
+***************8/25/2023 2:00:27 PM**********************************
+20230825123707418|2644292|1|ID:2644292 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-821-249|08/25/2023 14:00
+
+***************8/25/2023 2:00:27 PM**********************************
+20230825124619380|2644340|1|ID:2644340 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-95|08/25/2023 14:00
+
+****BLANK*********8/25/2023 3:39:08 PM**********************************
+
+****BLANK*********8/25/2023 3:55:20 PM**********************************
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114527441|2643975|1|ID:2643975 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-215|08/25/2023 16:00
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114527441_registration T23-1221-215_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114714086|2643985|1|ID:2643985 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-214|08/25/2023 16:00
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114714086_registration T23-1221-214_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114442026|2643967|1|ID:2643967 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-211|08/25/2023 16:00
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114442026_registration T23-1221-211_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825120822642|2644102|1|ID:2644102 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-921-164|08/25/2023 16:00
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825120822642_registration T23-921-164_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114614479|2643980|1|ID:2643980 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-213|08/25/2023 16:00
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114614479_registration T23-1221-213_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 4:00:23 PM**********************************
+20230825114353639|2643963|1|ID:2643963 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-251|08/25/2023 16:00
+
+***************8/25/2023 4:00:24 PM**********************************
+20230825114353639_registration T23-1221-251_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 4:00:24 PM**********************************
+20230825122657364|2644215|1|ID:2644215 Dear Consumer, Payment of Rs 600047.20 was AUTHORIZED by your Bank|600047.20|3|G14-623-230|08/25/2023 16:00
+
+***************8/25/2023 4:00:24 PM**********************************
+20230825122657364_registration G14-623-230_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 4:00:24 PM**********************************
+20230825134526769|2644665|1|ID:2644665 Dear Consumer, Payment of Rs 340551.00 was AUTHORIZED by your Bank|340551.00|3|H61-1218-136|08/25/2023 16:00
+
+***************8/25/2023 4:00:24 PM**********************************
+20230825134526769_registration H61-1218-136_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 6:00:21 PM**********************************
+20230825102742211|2643598|1|ID:2643598 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1021-69|08/25/2023 18:00
+
+***************8/25/2023 6:00:21 PM**********************************
+20230825102742211_registration T23-1021-69_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 6:00:21 PM**********************************
+20230825124446562|2644331|1|ID:2644331 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-85|08/25/2023 18:00
+
+***************8/25/2023 6:00:21 PM**********************************
+20230825124446562_registration T23-1221-85_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 6:00:21 PM**********************************
+20230823130030772|2638211|1|ID:2638211 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|J12-823-615|08/25/2023 18:00
+
+***************8/25/2023 6:00:21 PM**********************************
+20230823130030772_registration J12-823-615_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 6:00:21 PM**********************************
+20230824104051247|2640475|1|ID:2640475 Dear Consumer, Payment of Rs 245697.00 was AUTHORIZED by your Bank|245697.00|4|R41-723-316|08/25/2023 18:00
+
+***************8/25/2023 6:00:21 PM**********************************
+20230824104051247_registration R41-723-316_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 6:00:21 PM**********************************
+20230825134249094|2644654|1|ID:2644654 Dear Consumer, Payment of Rs 62525.00 was AUTHORIZED by your Bank|62525.00|1|R42-823-292|08/25/2023 18:00
+
+***************8/25/2023 6:00:22 PM**********************************
+20230825134249094_registration R42-823-292_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 6:00:22 PM**********************************
+20230825125900361|2644428|1|ID:2644428 Dear Consumer, Payment of Rs 16250.00 was AUTHORIZED by your Bank|16250.00|1|G21-823-487|08/25/2023 18:00
+
+***************8/25/2023 6:00:22 PM**********************************
+20230825125900361_registration G21-823-487_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 6:00:22 PM**********************************
+20230825131141822|2644492|1|ID:2644492 Dear Consumer, Payment of Rs 381365.00 was AUTHORIZED by your Bank|381365.00|3|J32-723-112|08/25/2023 18:00
+
+***************8/25/2023 6:00:22 PM**********************************
+20230825131141822_registration J32-723-112_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 8:00:16 PM**********************************
+20230824110339676|2640591|1|ID:2640591 Dear Consumer, Payment of Rs 1975.00 was AUTHORIZED by your Bank|1975.00|4|G22-823-106|08/25/2023 20:00
+
+***************8/25/2023 8:00:16 PM**********************************
+20230824110339676_registration G22-823-106_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 8:00:16 PM**********************************
+20230824110936727|2640618|1|ID:2640618 Dear Consumer, Payment of Rs 1600.00 was AUTHORIZED by your Bank|1600.00|4|G22-823-108|08/25/2023 20:00
+
+***************8/25/2023 8:00:16 PM**********************************
+20230824110936727_registration G22-823-108_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+***************8/25/2023 8:00:16 PM**********************************
+20230824123630367|2641114|1|ID:2641114 Dear Consumer, Payment of Rs 256250.00 was AUTHORIZED by your Bank|256250.00|1|B12-823-449|08/25/2023 20:00
+
+***************8/25/2023 8:00:16 PM**********************************
+20230824123630367_registration B12-823-449_applicationnumber Column 'RegistrationNo' does not belong to table Table.
+
+****BLANK*********8/28/2023 9:41:50 AM**********************************
+
+***************8/28/2023 2:01:12 PM**********************************
+20230824121542594|2640990|1|ID:2640990 Dear Consumer, Payment of Rs 143256.00 was AUTHORIZED by your Bank|143256.00|3|R34-821-258|08/28/2023 14:01
+
+***************8/28/2023 2:01:13 PM**********************************
+20230828095820486|2649035|1|ID:2649035 Dear Consumer, Payment of Rs 330723.00 was AUTHORIZED by your Bank|330723.00|4|F42-723-40|08/28/2023 14:01
+
+***************8/28/2023 2:01:13 PM**********************************
+20230824144745696|2641789|1|ID:2641789 Dear Consumer, Payment of Rs 153750.00 was AUTHORIZED by your Bank|153750.00|1|F35-823-296|08/28/2023 14:01
+
+***************8/28/2023 2:01:13 PM**********************************
+20230828102208145|2649118|1|ID:2649118 Dear Consumer, Payment of Rs 200884.00 was AUTHORIZED by your Bank|200884.00|3|R34-821-369|08/28/2023 14:01
+
+***************8/28/2023 4:00:49 PM**********************************
+20230824115737203|2640882|1|ID:2640882 Dear Consumer, Payment of Rs 124686.00 was AUTHORIZED by your Bank|124686.00|3|F42-1218-925|08/28/2023 16:00
+
+***************8/28/2023 4:00:50 PM**********************************
+20230824123730624|2641118|1|ID:2641118 Dear Consumer, Payment of Rs 130446.00 was AUTHORIZED by your Bank|130446.00|3|F42-1218-1830|08/28/2023 16:00
+
+***************8/28/2023 4:00:50 PM**********************************
+20230825181547687|2645754|1|ID:2645754 Dear Consumer, Payment of Rs 81887.00 was AUTHORIZED by your Bank|81887.00|1|G32-823-470|08/28/2023 16:00
+
+***************8/28/2023 4:00:50 PM**********************************
+20230828114121777|2649510|1|ID:2649510 Dear Consumer, Payment of Rs 220000.00 was AUTHORIZED by your Bank|220000.00|3|B22-823-58|08/28/2023 16:00
+
+***************8/28/2023 4:00:50 PM**********************************
+20230828125102754|2649911|1|ID:2649911 Dear Consumer, Payment of Rs 154125.00 was AUTHORIZED by your Bank|154125.00|1|G27-823-266|08/28/2023 16:00
+
+***************8/28/2023 4:00:50 PM**********************************
+20230828130017505|2649959|1|ID:2649959 Dear Consumer, Payment of Rs 154125.00 was AUTHORIZED by your Bank|154125.00|1|G27-823-267|08/28/2023 16:00
+
+***************8/28/2023 6:02:34 PM**********************************
+20230823110227720|2637591|1|ID:2637591 Dear Consumer, Payment of Rs 184200.00 was AUTHORIZED by your Bank|184200.00|3|H61-1218-101|08/28/2023 18:02
+
+***************8/28/2023 6:02:34 PM**********************************
+20230828132953754|2650122|1|ID:2650122 Dear Consumer, Payment of Rs 157512.00 was AUTHORIZED by your Bank|157512.00|1|F33-823-332|08/28/2023 18:02
+
+***************8/28/2023 6:02:35 PM**********************************
+20230828115046830|2649551|1|ID:2649551 Dear Consumer, Payment of Rs 149735.00 was AUTHORIZED by your Bank|149735.00|3|B21-1218-533|08/28/2023 18:02
+
+***************8/28/2023 6:02:35 PM**********************************
+20230828152030092|2650662|1|ID:2650662 Dear Consumer, Payment of Rs 12700.00 was AUTHORIZED by your Bank|12700.00|1|H11-823-726|08/28/2023 18:02
+
+***************8/28/2023 6:02:35 PM**********************************
+20230823104448295|2637513|1|ID:2637513 Dear Consumer, Payment of Rs 131937.00 was AUTHORIZED by your Bank|131937.00|3|F15-1218-506|08/28/2023 18:02
+
+***************8/28/2023 6:02:35 PM**********************************
+20230828134129252|2650182|1|ID:2650182 Dear Consumer, Payment of Rs 76875.00 was AUTHORIZED by your Bank|76875.00|1|B23-823-296|08/28/2023 18:02
+
+***************8/28/2023 8:00:37 PM**********************************
+20230828161644531|2650939|1|ID:2650939 Dear Consumer, Payment of Rs 307500.00 was AUTHORIZED by your Bank|307500.00|1|G27-823-320|08/28/2023 20:00
+
+***************8/28/2023 10:00:08 PM**********************************
+20230823111841853|2637675|1|ID:2637675 Dear Consumer, Payment of Rs 1073750.00 was AUTHORIZED by your Bank|1073750.00|1|G23-823-452|08/28/2023 22:00
+
+***************8/29/2023 2:00:28 PM**********************************
+20230829112355118|2652719|1|ID:2652719 Dear Consumer, Payment of Rs 156650.00 was AUTHORIZED by your Bank|156650.00|4|H74-723-235|08/29/2023 14:00
+
+***************8/29/2023 2:00:28 PM**********************************
+20230829112644386|2652745|1|ID:2652745 Dear Consumer, Payment of Rs 230550.00 was AUTHORIZED by your Bank|230550.00|3|T23-623-271|08/29/2023 14:00
+
+***************8/29/2023 2:00:29 PM**********************************
+20230829101907147|2652372|1|ID:2652372 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-199|08/29/2023 14:00
+
+***************8/29/2023 2:00:29 PM**********************************
+20230828191051529|2651559|1|ID:2651559 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T15-821-21|08/29/2023 14:00
+
+***************8/29/2023 4:00:23 PM**********************************
+20230828163348277|2651007|1|ID:2651007 Dear Consumer, Payment of Rs 199157.00 was AUTHORIZED by your Bank|199157.00|3|R34-921-99|08/29/2023 16:00
+
+***************8/29/2023 4:00:23 PM**********************************
+20230828141719283|2650355|1|ID:2650355 Dear Consumer, Payment of Rs 4825.00 was AUTHORIZED by your Bank|4825.00|1|F23-823-190|08/29/2023 16:00
+
+***************8/29/2023 6:00:21 PM**********************************
+20230829090803333|2652143|1|ID:2652143 Dear Consumer, Payment of Rs 133600.00 was AUTHORIZED by your Bank|133600.00|3|R34-821-295|08/29/2023 18:00
+
+***************8/29/2023 6:00:21 PM**********************************
+20230826123354594|2646875|1|ID:2646875 Dear Consumer, Payment of Rs 162526.00 was AUTHORIZED by your Bank|162526.00|3|R34-519-232|08/29/2023 18:00
+
+***************8/29/2023 6:00:22 PM**********************************
+20230828172212927|2651239|1|ID:2651239 Dear Consumer, Payment of Rs 60500.00 was AUTHORIZED by your Bank|60500.00|1|F33-823-316|08/29/2023 18:00
+
+***************8/29/2023 6:00:22 PM**********************************
+20230828143654974|2650435|1|ID:2650435 Dear Consumer, Payment of Rs 230500.00 was AUTHORIZED by your Bank|230500.00|3|F45-623-94|08/29/2023 18:00
+
+***************8/29/2023 6:00:22 PM**********************************
+20230828115901639|2649594|1|ID:2649594 Dear Consumer, Payment of Rs 17885.00 was AUTHORIZED by your Bank|17885.00|3|F47-623-62|08/29/2023 18:00
+
+***************8/29/2023 8:00:16 PM**********************************
+20230829171442980|2654474|1|ID:2654474 Dear Consumer, Payment of Rs 14475.00 was AUTHORIZED by your Bank|14475.00|1|G22-823-750|08/29/2023 20:00
+
+***************8/29/2023 8:00:17 PM**********************************
+20230825133603714|2644622|1|ID:2644622 Dear Consumer, Payment of Rs 207150.00 was AUTHORIZED by your Bank|207150.00|1|F35-823-328|08/29/2023 20:00
+
+***************8/29/2023 8:00:17 PM**********************************
+20230828150547151|2650584|1|ID:2650584 Dear Consumer, Payment of Rs 6650.00 was AUTHORIZED by your Bank|6650.00|1|H24-823-162|08/29/2023 20:00
+
+***************8/30/2023 12:00:19 PM**********************************
+20230828145414748|2650521|1|ID:2650521 Dear Consumer, Payment of Rs 154487.00 was AUTHORIZED by your Bank|154487.00|1|F33-823-334|08/30/2023 12:00
+
+***************8/30/2023 2:00:15 PM**********************************
+20230829113028659|2652776|1|ID:2652776 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|F42-823-437|08/30/2023 14:00
+
+***************8/30/2023 4:00:12 PM**********************************
+20230830110501337|2655307|1|ID:2655307 Dear Consumer, Payment of Rs 132950.00 was AUTHORIZED by your Bank|132950.00|1|G41-823-197|08/30/2023 16:00
+
+***************8/30/2023 4:00:13 PM**********************************
+20230830120845983|2655477|1|ID:2655477 Dear Consumer, Payment of Rs 712429.00 was AUTHORIZED by your Bank|712429.00|3|G21-323-306|08/30/2023 16:00
+
+***************8/30/2023 6:00:11 PM**********************************
+20230829121402162|2653045|1|ID:2653045 Dear Consumer, Payment of Rs 205000.00 was AUTHORIZED by your Bank|205000.00|1|F42-823-438|08/30/2023 18:00
+
+***************8/30/2023 6:00:11 PM**********************************
+20230830115538592|2655447|1|ID:2655447 Dear Consumer, Payment of Rs 190550.00 was AUTHORIZED by your Bank|190550.00|3|G28-723-160|08/30/2023 18:00
+
+****BLANK*********8/31/2023 11:22:14 AM**********************************
+
+***************8/31/2023 12:00:38 PM**********************************
+20230831094729659|2656461|1|ID:2656461 Dear Consumer, Payment of Rs 51250.00 was AUTHORIZED by your Bank|51250.00|1|G31-823-576|08/31/2023 12:00
+
+***************8/31/2023 2:01:04 PM**********************************
+20230828193324642|2651615|1|ID:2651615 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|N12-823-345|08/31/2023 14:01
+
+***************8/31/2023 2:01:05 PM**********************************
+20230829155139959|2654138|1|ID:2654138 Dear Consumer, Payment of Rs 336469.00 was AUTHORIZED by your Bank|336469.00|3|B11-823-242|08/31/2023 14:01
+
+***************8/31/2023 2:01:05 PM**********************************
+20230831114711169|2656673|1|ID:2656673 Dear Consumer, Payment of Rs 167558.00 was AUTHORIZED by your Bank|167558.00|3|R34-821-164|08/31/2023 14:01
+
+***************8/31/2023 4:00:23 PM**********************************
+20230831122225142|2656916|1|ID:2656916 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1021-194|08/31/2023 16:00
+
+***************8/31/2023 4:00:23 PM**********************************
+20230831113937421|2656638|1|ID:2656638 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-359|08/31/2023 16:00
+
+***************8/31/2023 4:00:23 PM**********************************
+20230831133751749|2657352|1|ID:2657352 Dear Consumer, Payment of Rs 18024.00 was AUTHORIZED by your Bank|18024.00|3|H44-723-148|08/31/2023 16:00
+
+***************8/31/2023 4:00:24 PM**********************************
+20230831134635260|2657405|1|ID:2657405 Dear Consumer, Payment of Rs 236900.00 was AUTHORIZED by your Bank|236900.00|3|T21-821-122|08/31/2023 16:00
+
+***************8/31/2023 6:00:26 PM**********************************
+20230829182550714|2654674|1|ID:2654674 Dear Consumer, Payment of Rs 190834.00 was AUTHORIZED by your Bank|190834.00|3|R34-821-175|08/31/2023 18:00
+
+***************8/31/2023 6:00:26 PM**********************************
+20230831115012133|2656712|1|ID:2656712 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-334|08/31/2023 18:00
+
+***************8/31/2023 6:00:26 PM**********************************
+20230831160427811|2658035|1|ID:2658035 Dear Consumer, Payment of Rs 110938.00 was AUTHORIZED by your Bank|110938.00|3|B25-618-133|08/31/2023 18:00
+
+***************8/31/2023 6:00:26 PM**********************************
+20230831145204547|2657729|1|ID:2657729 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-60|08/31/2023 18:00
+
+***************8/31/2023 8:00:21 PM**********************************
+20230831191441950|2658709|1|ID:2658709 Dear Consumer, Payment of Rs 466000.00 was AUTHORIZED by your Bank|466000.00|3|T11-723-244|08/31/2023 20:00
+
+***************9/1/2023 2:00:11 PM**********************************
+20230831163556392|2658167|1|ID:2658167 Dear Consumer, Payment of Rs 888000.00 was AUTHORIZED by your Bank|888000.00|3|G28-823-95|09/01/2023 14:00
+
+***************9/1/2023 2:00:11 PM**********************************
+20230831174802895|2658454|1|ID:2658454 Dear Consumer, Payment of Rs 410000.00 was AUTHORIZED by your Bank|410000.00|1|G31-823-594|09/01/2023 14:00
+
+***************9/1/2023 2:00:11 PM**********************************
+20230901101505775|2659355|1|ID:2659355 Dear Consumer, Payment of Rs 127262.00 was AUTHORIZED by your Bank|127262.00|1|F33-823-384|09/01/2023 14:00
+
+***************9/1/2023 2:00:11 PM**********************************
+20230831205133264|2658936|1|ID:2658936 Dear Consumer, Payment of Rs 2800.00 was AUTHORIZED by your Bank|2800.00|1|H74-823-328|09/01/2023 14:00
+
+***************9/1/2023 2:00:11 PM**********************************
+20230901122219007|2659876|1|ID:2659876 Dear Consumer, Payment of Rs 7801.00 was AUTHORIZED by your Bank|7801.00|4|H54-823-91|09/01/2023 14:00
+
+***************9/1/2023 4:00:14 PM**********************************
+20230901105026751|2659480|1|ID:2659480 Dear Consumer, Payment of Rs 94450.00 was AUTHORIZED by your Bank|94450.00|1|N15-923-2|09/01/2023 16:00
+
+***************9/1/2023 4:00:14 PM**********************************
+20230901125233391|2660018|1|ID:2660018 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-821-174|09/01/2023 16:00
+
+***************9/1/2023 4:00:14 PM**********************************
+20230901121448328|2659842|1|ID:2659842 Dear Consumer, Payment of Rs 7075.00 was AUTHORIZED by your Bank|7075.00|1|G31-923-14|09/01/2023 16:00
+
+***************9/1/2023 4:00:15 PM**********************************
+20230831154505851|2657959|1|ID:2657959 Dear Consumer, Payment of Rs 11125.00 was AUTHORIZED by your Bank|11125.00|1|G31-823-584|09/01/2023 16:00
+
+***************9/1/2023 6:00:50 PM**********************************
+20230831153831307|2657926|1|ID:2657926 Dear Consumer, Payment of Rs 11125.00 was AUTHORIZED by your Bank|11125.00|1|G31-823-582|09/01/2023 18:00
+
+***************9/1/2023 6:00:51 PM**********************************
+20230901100237241|2659307|1|ID:2659307 Dear Consumer, Payment of Rs 1020000.00 was AUTHORIZED by your Bank|1020000.00|1|F33-823-358|09/01/2023 18:00
+
+***************9/1/2023 6:00:51 PM**********************************
+20230831122911278|2656955|1|ID:2656955 Dear Consumer, Payment of Rs 141917.00 was AUTHORIZED by your Bank|141917.00|3|R34-219-4|09/01/2023 18:00
+
+***************9/1/2023 6:00:51 PM**********************************
+20230901140340611|2660292|1|ID:2660292 Dear Consumer, Payment of Rs 26250.00 was AUTHORIZED by your Bank|26250.00|1|F33-923-6|09/01/2023 18:00
+
+***************9/1/2023 6:00:51 PM**********************************
+20230901145336197|2660491|1|ID:2660491 Dear Consumer, Payment of Rs 338250.00 was AUTHORIZED by your Bank|338250.00|1|H43-923-17|09/01/2023 18:00
+
+***************9/1/2023 8:00:33 PM**********************************
+20230901172556548|2660960|1|ID:2660960 Dear Consumer, Payment of Rs 17100.00 was AUTHORIZED by your Bank|17100.00|1|G22-823-731|09/01/2023 20:00
+
+***************9/1/2023 8:00:34 PM**********************************
+20230829123239928|2653166|1|ID:2653166 Dear Consumer, Payment of Rs 7075.00 was AUTHORIZED by your Bank|7075.00|1|H11-823-754|09/01/2023 20:00
+
+***************9/1/2023 8:00:34 PM**********************************
+20230829135736774|2653647|1|ID:2653647 Dear Consumer, Payment of Rs 5050.00 was AUTHORIZED by your Bank|5050.00|1|H11-823-763|09/01/2023 20:00
+
+***************9/1/2023 8:00:34 PM**********************************
+20230829140218958|2653665|1|ID:2653665 Dear Consumer, Payment of Rs 5050.00 was AUTHORIZED by your Bank|5050.00|1|H11-823-764|09/01/2023 20:00
+
+***************9/1/2023 8:00:34 PM**********************************
+20230829135115219|2653615|1|ID:2653615 Dear Consumer, Payment of Rs 5050.00 was AUTHORIZED by your Bank|5050.00|1|H11-823-762|09/01/2023 20:00
+
+***************9/2/2023 2:00:15 PM**********************************
+20230901164915935|2660846|1|ID:2660846 Dear Consumer, Payment of Rs 358750.00 was AUTHORIZED by your Bank|358750.00|1|F42-923-16|09/02/2023 14:00
+
+***************9/2/2023 2:00:15 PM**********************************
+20230901160435775|2660704|1|ID:2660704 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1221-347|09/02/2023 14:00
+
+***************9/2/2023 2:00:15 PM**********************************
+20230901145124753|2660486|1|ID:2660486 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1021-110|09/02/2023 14:00
+
+***************9/2/2023 4:00:08 PM**********************************
+20230901160623587|2660709|1|ID:2660709 Dear Consumer, Payment of Rs 51637.00 was AUTHORIZED by your Bank|51637.00|1|B11-923-3|09/02/2023 16:00
+
+***************9/2/2023 4:00:08 PM**********************************
+20230901133944315|2660212|1|ID:2660212 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T33-719-95|09/02/2023 16:00
+
+***************9/2/2023 4:00:08 PM**********************************
+20230902134114275|2662130|1|ID:2662130 Dear Consumer, Payment of Rs 200514.00 was AUTHORIZED by your Bank|200514.00|3|R34-921-3|09/02/2023 16:00
+
+***************9/2/2023 4:00:08 PM**********************************
+20230901174343851|2661008|1|ID:2661008 Dear Consumer, Payment of Rs 24850.00 was AUTHORIZED by your Bank|24850.00|1|H11-923-9|09/02/2023 16:00
+
+***************9/2/2023 4:00:09 PM**********************************
+20230901174300440|2661007|1|ID:2661007 Dear Consumer, Payment of Rs 66250.00 was AUTHORIZED by your Bank|66250.00|1|H11-923-10|09/02/2023 16:00
+
+***************9/2/2023 6:00:13 PM**********************************
+20230902152631146|2662338|1|ID:2662338 Dear Consumer, Payment of Rs 112750.00 was AUTHORIZED by your Bank|112750.00|1|B22-823-149|09/02/2023 18:00
+
+***************9/2/2023 6:00:13 PM**********************************
+20230831164158552|2658189|1|ID:2658189 Dear Consumer, Payment of Rs 7020000.00 was AUTHORIZED by your Bank|7020000.00|1|G12-823-430|09/02/2023 18:00
+
+***************9/2/2023 8:00:15 PM**********************************
+20230829155500068|2654147|1|ID:2654147 Dear Consumer, Payment of Rs 266500.00 was AUTHORIZED by your Bank|266500.00|1|G31-823-562|09/02/2023 20:00
+
+***************9/2/2023 8:00:15 PM**********************************
+20230902120339702|2661841|1|ID:2661841 Dear Consumer, Payment of Rs 2515625.00 was AUTHORIZED by your Bank|2515625.00|1|F35-923-21|09/02/2023 20:00
+
+***************9/4/2023 4:00:54 PM**********************************
+20230904121941575|2664299|1|ID:2664299 Dear Consumer, Payment of Rs 314514.00 was AUTHORIZED by your Bank|314514.00|3|B21-618-213|09/04/2023 16:00
+
+***************9/4/2023 4:00:54 PM**********************************
+20230904131830413|2664557|1|ID:2664557 Dear Consumer, Payment of Rs 99006.00 was AUTHORIZED by your Bank|99006.00|3|F45-1218-924|09/04/2023 16:00
+
+***************9/4/2023 6:00:27 PM**********************************
+20230904154201468|2665063|1|ID:2665063 Dear Consumer, Payment of Rs 154125.00 was AUTHORIZED by your Bank|154125.00|1|G22-923-1|09/04/2023 18:00
+
+***************9/4/2023 6:00:27 PM**********************************
+20230904154359516|2665074|1|ID:2665074 Dear Consumer, Payment of Rs 153750.00 was AUTHORIZED by your Bank|153750.00|1|R43-823-790|09/04/2023 18:00
+
+***************9/4/2023 6:00:27 PM**********************************
+20230904105301329|2663927|1|ID:2663927 Dear Consumer, Payment of Rs 56530.00 was AUTHORIZED by your Bank|56530.00|1|F34-923-54|09/04/2023 18:00
+
+***************9/5/2023 12:00:16 PM**********************************
+20230904151658971|2664975|1|ID:2664975 Dear Consumer, Payment of Rs 151100.00 was AUTHORIZED by your Bank|151100.00|1|F40-823-226|09/05/2023 12:00
+
+***************9/5/2023 2:00:29 PM**********************************
+20230901160412330|2660702|1|ID:2660702 Dear Consumer, Payment of Rs 127262.00 was AUTHORIZED by your Bank|127262.00|1|F34-923-16|09/05/2023 14:00
+
+***************9/5/2023 2:00:29 PM**********************************
+20230904122649190|2664320|1|ID:2664320 Dear Consumer, Payment of Rs 47425.00 was AUTHORIZED by your Bank|47425.00|1|F15-923-67|09/05/2023 14:00
+
+***************9/5/2023 2:00:29 PM**********************************
+20230829154924423|2654126|1|ID:2654126 Dear Consumer, Payment of Rs 303550.00 was AUTHORIZED by your Bank|303550.00|3|H74-723-221|09/05/2023 14:00
+
+***************9/5/2023 2:00:30 PM**********************************
+20230904122810168|2664328|1|ID:2664328 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-203|09/05/2023 14:00
+
+***************9/5/2023 2:00:30 PM**********************************
+20230904123110770|2664343|1|ID:2664343 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T23-1121-250|09/05/2023 14:00
+
+***************9/5/2023 2:00:30 PM**********************************
+20230904105822487|2663950|1|ID:2663950 Dear Consumer, Payment of Rs 157512.00 was AUTHORIZED by your Bank|157512.00|1|H24-823-187|09/05/2023 14:00
+
+***************9/5/2023 2:00:30 PM**********************************
+20230902180600808|2662658|1|ID:2662658 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|H74-923-26|09/05/2023 14:00
+
+***************9/5/2023 2:00:30 PM**********************************
+20230901134024861|2660215|1|ID:2660215 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T33-1021-73|09/05/2023 14:00
+
+***************9/5/2023 4:00:18 PM**********************************
+20230904161732548|2665200|1|ID:2665200 Dear Consumer, Payment of Rs 135438.00 was AUTHORIZED by your Bank|135438.00|3|F45-1218-839|09/05/2023 16:00
+
+***************9/5/2023 4:00:18 PM**********************************
+20230904164715222|2665277|1|ID:2665277 Dear Consumer, Payment of Rs 30000.00 was AUTHORIZED by your Bank|30000.00|4|T25-921-135|09/05/2023 16:00
+
+***************9/5/2023 4:00:18 PM**********************************
+20230905103143098|2666229|1|ID:2666229 Dear Consumer, Payment of Rs 44350.00 was AUTHORIZED by your Bank|44350.00|1|G14-923-41|09/05/2023 16:00
+
+***************9/5/2023 4:00:19 PM**********************************
+20230904151033060|2664946|1|ID:2664946 Dear Consumer, Payment of Rs 184500.00 was AUTHORIZED by your Bank|184500.00|1|T21-923-21|09/05/2023 16:00
+
+***************9/5/2023 4:00:19 PM**********************************
+20230905141039598|2667124|1|ID:2667124 Dear Consumer, Payment of Rs 157150.00 was AUTHORIZED by your Bank|157150.00|1|G31-923-70|09/05/2023 16:00
+
+***************9/5/2023 4:00:19 PM**********************************
+20230905131625650|2666924|1|ID:2666924 Dear Consumer, Payment of Rs 6600.00 was AUTHORIZED by your Bank|6600.00|1|T13-923-41|09/05/2023 16:00
+
+***************9/5/2023 4:00:19 PM**********************************
+20230905122213056|2666675|1|ID:2666675 Dear Consumer, Payment of Rs 6775.00 was AUTHORIZED by your Bank|6775.00|1|T14-923-26|09/05/2023 16:00
+
+***************9/5/2023 6:00:08 PM**********************************
+20230905125447514|2666826|1|ID:2666826 Dear Consumer, Payment of Rs 61500.00 was AUTHORIZED by your Bank|61500.00|1|B22-923-24|09/05/2023 18:00
+
+***************9/5/2023 6:00:09 PM**********************************
+20230905124747273|2666797|1|ID:2666797 Dear Consumer, Payment of Rs 269319.00 was AUTHORIZED by your Bank|269319.00|3|G31-623-147|09/05/2023 18:00
+
+***************9/5/2023 6:00:09 PM**********************************
+20230905135354320|2667060|1|ID:2667060 Dear Consumer, Payment of Rs 101285.00 was AUTHORIZED by your Bank|101285.00|3|R34-819-100|09/05/2023 18:00
+
+***************9/5/2023 6:00:10 PM**********************************
+20230905134628242|2667034|1|ID:2667034 Dear Consumer, Payment of Rs 122000.00 was AUTHORIZED by your Bank|122000.00|1|G31-923-98|09/05/2023 18:00
+
+***************9/5/2023 6:00:10 PM**********************************
+20230905153922370|2667405|1|ID:2667405 Dear Consumer, Payment of Rs 414365.00 was AUTHORIZED by your Bank|414365.00|3|T14-823-149|09/05/2023 18:00
+
+***************9/5/2023 6:00:10 PM**********************************
+20230902123646708|2661949|1|ID:2661949 Dear Consumer, Payment of Rs 310000.00 was AUTHORIZED by your Bank|310000.00|1|H24-923-4|09/05/2023 18:00
+
+***************9/5/2023 6:00:10 PM**********************************
+20230904181757817|2665563|1|ID:2665563 Dear Consumer, Payment of Rs 96650.00 was AUTHORIZED by your Bank|96650.00|1|F34-923-69|09/05/2023 18:00
+
+***************9/5/2023 8:00:10 PM**********************************
+20230902133249964|2662110|1|ID:2662110 Dear Consumer, Payment of Rs 20000.00 was AUTHORIZED by your Bank|20000.00|1|G27-923-12|09/05/2023 20:00
+
+***************9/5/2023 8:00:11 PM**********************************
+20230904120826995|2664255|1|ID:2664255 Dear Consumer, Payment of Rs 5050.00 was AUTHORIZED by your Bank|5050.00|1|J13-923-26|09/05/2023 20:00
+
+***************9/6/2023 2:00:23 PM**********************************
+20230906110225927|2668565|1|ID:2668565 Dear Consumer, Payment of Rs 133600.00 was AUTHORIZED by your Bank|133600.00|3|R34-921-26|09/06/2023 14:00
+
+***************9/6/2023 2:00:23 PM**********************************
+20230905145159219|2667265|1|ID:2667265 Dear Consumer, Payment of Rs 126482.00 was AUTHORIZED by your Bank|126482.00|3|G43-621-31|09/06/2023 14:00
+
+***************9/6/2023 4:00:30 PM**********************************
+20230906132945187|2669167|1|ID:2669167 Dear Consumer, Payment of Rs 19800.00 was AUTHORIZED by your Bank|19800.00|1|G21-923-136|09/06/2023 16:00
+
+***************9/6/2023 4:00:31 PM**********************************
+20230905162342730|2667536|1|ID:2667536 Dear Consumer, Payment of Rs 113716.00 was AUTHORIZED by your Bank|113716.00|3|R41-1219-26|09/06/2023 16:00
+
+***************9/6/2023 4:00:31 PM**********************************
+20230906113049596|2668686|1|ID:2668686 Dear Consumer, Payment of Rs 179428.00 was AUTHORIZED by your Bank|179428.00|3|R42-1121-154|09/06/2023 16:00
+
+***************9/6/2023 4:00:31 PM**********************************
+20230906120706890|2668853|1|ID:2668853 Dear Consumer, Payment of Rs 42300.00 was AUTHORIZED by your Bank|42300.00|1|G31-923-84|09/06/2023 16:00
+
+***************9/6/2023 4:00:32 PM**********************************
+20230906145506934|2669460|1|ID:2669460 Dear Consumer, Payment of Rs 1050000.00 was AUTHORIZED by your Bank|1050000.00|3|H51-823-257|09/06/2023 16:00
+
+***************9/6/2023 6:00:15 PM**********************************
+20230904105232935|2663923|1|ID:2663923 Dear Consumer, Payment of Rs 205026.00 was AUTHORIZED by your Bank|205026.00|3|R34-419-4|09/06/2023 18:00
+
+***************9/6/2023 6:00:15 PM**********************************
+20230904125512019|2664453|1|ID:2664453 Dear Consumer, Payment of Rs 32425.00 was AUTHORIZED by your Bank|32425.00|1|N11-923-25|09/06/2023 18:00
+
+***************9/6/2023 6:00:15 PM**********************************
+20230904131225873|2664527|1|ID:2664527 Dear Consumer, Payment of Rs 11125.00 was AUTHORIZED by your Bank|11125.00|1|N11-923-26|09/06/2023 18:00
+
+***************9/6/2023 6:00:16 PM**********************************
+20230906141151371|2669323|1|ID:2669323 Dear Consumer, Payment of Rs 179375.00 was AUTHORIZED by your Bank|179375.00|1|H52-923-97|09/06/2023 18:00
+
+***************9/6/2023 6:00:16 PM**********************************
+20230906132018902|2669140|1|ID:2669140 Dear Consumer, Payment of Rs 13216.00 was AUTHORIZED by your Bank|13216.00|4|B25-823-113|09/06/2023 18:00
+
+***************9/6/2023 6:00:16 PM**********************************
+20230901110727686|2659533|1|ID:2659533 Dear Consumer, Payment of Rs 16225.00 was AUTHORIZED by your Bank|16225.00|1|H12-923-7|09/06/2023 18:00
+
+***************9/6/2023 6:00:16 PM**********************************
+20230901113136021|2659643|1|ID:2659643 Dear Consumer, Payment of Rs 7075.00 was AUTHORIZED by your Bank|7075.00|1|H74-923-2|09/06/2023 18:00
+
+***************9/6/2023 6:00:16 PM**********************************
+20230905133726198|2667013|1|ID:2667013 Dear Consumer, Payment of Rs 39175.00 was AUTHORIZED by your Bank|39175.00|1|R31-923-32|09/06/2023 18:00
+
+***************9/6/2023 8:00:21 PM**********************************
+20230906110919352|2668586|1|ID:2668586 Dear Consumer, Payment of Rs 298275.00 was AUTHORIZED by your Bank|298275.00|1|G31-923-82|09/06/2023 20:00
+
+***************9/8/2023 12:00:26 PM**********************************
+20230907134815597|2670851|1|ID:2670851 Dear Consumer, Payment of Rs 62550.00 was AUTHORIZED by your Bank|62550.00|1|G27-923-85|09/08/2023 12:00
+
+***************9/8/2023 12:00:26 PM**********************************
+20230906155721288|2669685|1|ID:2669685 Dear Consumer, Payment of Rs 32330.00 was AUTHORIZED by your Bank|32330.00|1|N24-923-93|09/08/2023 12:00
+
+***************9/8/2023 2:00:22 PM**********************************
+20230906093243127|2668348|1|ID:2668348 Dear Consumer, Payment of Rs 153750.00 was AUTHORIZED by your Bank|153750.00|1|H44-923-131|09/08/2023 14:00
+
+***************9/8/2023 2:00:22 PM**********************************
+20230906152023388|2669541|1|ID:2669541 Dear Consumer, Payment of Rs 56525.00 was AUTHORIZED by your Bank|56525.00|1|G34-923-79|09/08/2023 14:00
+
+***************9/8/2023 2:00:22 PM**********************************
+20230908113438874|2671897|1|ID:2671897 Dear Consumer, Payment of Rs 235750.00 was AUTHORIZED by your Bank|235750.00|1|H36-923-16|09/08/2023 14:00
+
+***************9/8/2023 2:00:22 PM**********************************
+20230906121643647|2668900|1|ID:2668900 Dear Consumer, Payment of Rs 76900.00 was AUTHORIZED by your Bank|76900.00|1|F21-923-12|09/08/2023 14:00
+
+***************9/8/2023 2:00:23 PM**********************************
+20230907092023723|2670355|1|ID:2670355 Dear Consumer, Payment of Rs 693115.00 was AUTHORIZED by your Bank|693115.00|3|H52-823-825|09/08/2023 14:00
+
+***************9/8/2023 4:00:14 PM**********************************
+20230907092440442|2670358|1|ID:2670358 Dear Consumer, Payment of Rs 403000.00 was AUTHORIZED by your Bank|403000.00|3|H51-823-539|09/08/2023 16:00
+
+***************9/8/2023 4:00:14 PM**********************************
+20230904125858245|2664473|1|ID:2664473 Dear Consumer, Payment of Rs 88975.00 was AUTHORIZED by your Bank|88975.00|3|F35-1218-238|09/08/2023 16:00
+
+***************9/8/2023 4:00:14 PM**********************************
+20230905090609438|2666022|1|ID:2666022 Dear Consumer, Payment of Rs 83025.00 was AUTHORIZED by your Bank|83025.00|1|H12-923-59|09/08/2023 16:00
+
+***************9/8/2023 4:00:14 PM**********************************
+20230906163309870|2669769|1|ID:2669769 Dear Consumer, Payment of Rs 2300.00 was AUTHORIZED by your Bank|2300.00|1|G42-923-36|09/08/2023 16:00
+
+***************9/8/2023 6:00:07 PM**********************************
+20230908150807681|2672585|1|ID:2672585 Dear Consumer, Payment of Rs 148625.00 was AUTHORIZED by your Bank|148625.00|1|F42-923-147|09/08/2023 18:00
+
+***************9/8/2023 6:00:07 PM**********************************
+20230908125524435|2672217|1|ID:2672217 Dear Consumer, Payment of Rs 5050.00 was AUTHORIZED by your Bank|5050.00|1|G42-923-47|09/08/2023 18:00
+
+***************9/8/2023 6:00:08 PM**********************************
+20230908132132221|2672294|1|ID:2672294 Dear Consumer, Payment of Rs 112137.00 was AUTHORIZED by your Bank|112137.00|1|R41-923-66|09/08/2023 18:00
+
+***************9/8/2023 6:00:08 PM**********************************
+20230908152724782|2672633|1|ID:2672633 Dear Consumer, Payment of Rs 620000.00 was AUTHORIZED by your Bank|620000.00|1|G23-923-57|09/08/2023 18:00
+
+***************9/8/2023 6:00:08 PM**********************************
+20230908135325518|2672393|1|ID:2672393 Dear Consumer, Payment of Rs 137854.00 was AUTHORIZED by your Bank|137854.00|3|T33-820-40|09/08/2023 18:00
+
+***************9/8/2023 6:00:09 PM**********************************
+20230908135407779|2672395|1|ID:2672395 Dear Consumer, Payment of Rs 4941.00 was AUTHORIZED by your Bank|4941.00|3|T33-820-41|09/08/2023 18:00
+
+***************9/8/2023 6:00:09 PM**********************************
+20230904121340319|2664282|1|ID:2664282 Dear Consumer, Payment of Rs 62525.00 was AUTHORIZED by your Bank|62525.00|1|J13-923-27|09/08/2023 18:00
+
+***************9/8/2023 6:00:09 PM**********************************
+20230908132232784|2672300|1|ID:2672300 Dear Consumer, Payment of Rs 20200.00 was AUTHORIZED by your Bank|20200.00|1|N12-923-45|09/08/2023 18:00
+
+***************9/8/2023 6:00:09 PM**********************************
+20230908113625867|2671904|1|ID:2671904 Dear Consumer, Payment of Rs 136101.00 was AUTHORIZED by your Bank|136101.00|3|F42-1218-1708|09/08/2023 18:00
+
+***************9/8/2023 6:00:09 PM**********************************
+20230908132044431|2672290|1|ID:2672290 Dear Consumer, Payment of Rs 16955.00 was AUTHORIZED by your Bank|16955.00|1|H13-923-6|09/08/2023 18:00
+
+***************9/8/2023 6:00:09 PM**********************************
+20230908143333135|2672503|1|ID:2672503 Dear Consumer, Payment of Rs 19800.00 was AUTHORIZED by your Bank|19800.00|1|F13-923-62|09/08/2023 18:00
+
+***************9/8/2023 6:00:10 PM**********************************
+20230908150934378|2672592|1|ID:2672592 Dear Consumer, Payment of Rs 358750.00 was AUTHORIZED by your Bank|358750.00|1|H44-923-159|09/08/2023 18:00
+
+***************9/8/2023 6:00:10 PM**********************************
+20230908135132516|2672386|1|ID:2672386 Dear Consumer, Payment of Rs 136037.00 was AUTHORIZED by your Bank|136037.00|3|F42-1218-1925|09/08/2023 18:00
+
+***************9/9/2023 8:00:19 PM**********************************
+20230909174542148|2674213|1|ID:2674213 Dear Consumer, Payment of Rs 275.00 was AUTHORIZED by your Bank|275.00|1|G13-923-115|09/09/2023 20:00
+
+***************9/9/2023 10:00:09 PM**********************************
+20230909202107029|2674366|1|ID:2674366 Dear Consumer, Payment of Rs 2950.00 was AUTHORIZED by your Bank|2950.00|1|R38-923-44|09/09/2023 22:00
